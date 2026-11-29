@@ -201,5 +201,6 @@ class ClienteControllerTest {
         when(clienteService.updateCliente(id, entrada)).thenReturn(saida);
 
         assertThat(controller.updateCliente(id, entrada)).isSameAs(saida);
+        verify(clienteService).updateCliente(id, entrada);
     }
 }
