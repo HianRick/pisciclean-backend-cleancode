@@ -291,9 +291,10 @@ class ServicoServiceTest {
 
         String resumo = service.create(criarCreateDto(idCliente, idConversa)).getResumoChat();
 
-        assertThat(resumo).startsWith("user: msg5\n");
-        assertThat(resumo).doesNotContain("user: msg4\n");
-        assertThat(resumo).endsWith("user: msg34\n");
+        assertThat(resumo)
+            .startsWith("user: msg5\n")
+            .doesNotContain("user: msg4\n")
+            .endsWith("user: msg34\n");
         assertThat(resumo.split("\n")).hasSize(30);
     }
 
@@ -312,8 +313,9 @@ class ServicoServiceTest {
 
         String resumo = service.create(criarCreateDto(idCliente, idConversa)).getResumoChat();
 
-        assertThat(resumo).hasSize(2503);
-        assertThat(resumo).endsWith("...");
+        assertThat(resumo)
+            .hasSize(2503)
+            .endsWith("...");
     }
 
     // ---------- status ----------
