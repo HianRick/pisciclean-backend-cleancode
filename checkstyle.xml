@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+  "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+  "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!-- Regras focadas nos smells do DIAGNOSTICO.md. Tudo em "error": a falha só
+     bloqueia o build quando a propriedade checkstyle.fail estiver true no pom. -->
+<module name="Checker">
+  <property name="severity" value="error"/>
+  <module name="TreeWalker">
+    <module name="UnusedImports"/>              <!-- CS-06 código morto -->
+    <module name="AvoidStarImport"/>
+    <module name="MethodName">                  <!-- getConteudo_texto, getId_mensagem -->
+      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+    </module>
+    <module name="MemberName"/>
+    <module name="LocalVariableName"/>
+    <module name="ParameterName"/>
+    <module name="ConstantName"/>
+    <module name="NeedBraces"/>
+    <module name="EmptyBlock">
+      <property name="option" value="text"/>
+    </module>
+    <module name="MagicNumber">                 <!-- números mágicos (30, 2500) -->
+      <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+      <property name="ignoreAnnotation" value="true"/>
+    </module>
+    <module name="ParameterNumber">             <!-- listas longas de parâmetros -->
+      <property name="max" value="4"/>
+    </module>
+    <module name="CyclomaticComplexity">
+      <property name="max" value="8"/>
+    </module>
+    <module name="MethodLength">
+      <property name="max" value="30"/>
+    </module>
+  </module>
+</module>
