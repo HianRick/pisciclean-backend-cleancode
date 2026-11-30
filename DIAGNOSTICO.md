@@ -4,7 +4,8 @@
 **Projeto:** Pisciclean — API de Assistência para Manutenção e Limpeza de Piscinas  
 **Integrantes:** Patricia Morais, Hian Rick e Katleen Martins  
 **Repositório do frontend:** https://github.com/patriciamrs/projeto-psciclean  
-**Repositório do backend:** https://github.com/Katleenmm/backend-piscina  
+**Repositório original do backend:** https://github.com/Katleenmm/backend-piscina  
+**Repositório do trabalho de Clean Code:** https://github.com/HianRick/pisciclean-backend-cleancode  
 **Versão original (branch `original`):** commit `6c43824b5ad28168fea1ef32f2d9c9f144392468` (03/12/2025 — "Update README.md")
 
 ### 1. Descrição do software
@@ -59,6 +60,43 @@ Linhas de código Java em `src/main/java` na versão original, excluindo linhas 
 | Complexidade | Não mensurada | Usar as regras de complexidade ciclomática do PMD e registrar os resultados |
 | Comportamento das funcionalidades | Endpoints identificados por inspeção do código e das chamadas feitas pelo app | Testar login, cadastro, edição de conta, criação de serviço e alteração de status antes das mudanças (app + Postman) |
 | Dependências | Listadas no `pom.xml`; há um `package-lock.json` sem uso na raiz e o Spring Security é usado apenas para BCrypt | Revisar necessidade das dependências e remover arquivos sem uso |
+
+#### 2.1 Baseline medido
+
+Após a configuração das ferramentas de qualidade e a implementação
+dos testes de caracterização, foram realizadas as medições iniciais,
+antes da aplicação das refatorações estruturais.
+
+| Indicador | Resultado inicial |
+|---|---:|
+| Violações do Checkstyle | 34 |
+| Cobertura de instruções (JaCoCo) | 89% |
+| Cobertura de branches (JaCoCo) | 80% |
+| Quantidade de testes automatizados | 63 |
+| Complexidade ciclomática | Não mensurada separadamente |
+
+Para a obtenção dos indicadores, foram utilizados os seguintes
+comandos:
+
+```powershell
+.\mvnw.cmd clean test jacoco:report checkstyle:check
+.\mvnw.cmd checkstyle:checkstyle
+```
+
+A cobertura foi medida após a implementação dos testes de
+caracterização, mas antes das alterações estruturais do código.
+
+O Checkstyle foi utilizado para identificar violações de padrões
+de código, enquanto o JaCoCo foi utilizado para medir a cobertura
+dos testes automatizados.
+
+Não foi realizada uma medição específica de complexidade por
+meio do PMD.
+
+**Evidências:**
+
+- [Relatório inicial do Checkstyle](baseline-checkstyle.txt)
+- [Evidências das medições iniciais](docs/evidencias/01-antes-das-refatoracoes/)
 
 ### 3. Catálogo inicial de smells
 
@@ -194,22 +232,54 @@ O desenvolvimento das refatorações será organizado em Pull Requests, seguindo
 
 Cada Pull Request deverá apresentar uma descrição das modificações realizadas, os code smells corrigidos, as técnicas de refatoração aplicadas e as evidências de validação das funcionalidades.
 
+#### 6.1 Ajustes no planejamento
+
+Durante a execução do trabalho, a ordem e a distribuição das
+Pull Requests foram ajustadas de acordo com as dependências
+entre as alterações e a necessidade de preservar o comportamento
+existente por meio dos testes de caracterização.
+
+As refatorações estruturais foram organizadas nas seguintes branches:
+
+| Branch | Smells relacionados |
+|---|---|
+| `refactor/007-dead-code-comments` | CS-06 e CS-07 |
+| `refactor/008-centraliza-mappers` | CS-04 e CS-05 |
+| `refactor/009-unifica-mensagens` | CS-03 |
+| `refactor/010-servico-responsabilidades` | CS-01 e CS-09 |
+| `refactor/011-desacopla-controller` | CS-02 e CS-08 |
+
+A configuração da integração contínua foi reorganizada para
+ocorrer após a integração das refatorações planejadas.
+
+Os detalhes das Pull Requests, incluindo autores, revisores,
+aprovações e evidências, serão apresentados no documento
+[Organização do repositório](docs/05-repositorio.md).
+
 ### 7. Ferramentas utilizadas
 
 Para auxiliar na análise, refatoração e validação do código, serão utilizadas as seguintes ferramentas:
 
-| Ferramenta | Finalidade |
-|---|---|
-| Checkstyle (Maven plugin) | Verificar padrões de código e convenções de nomenclatura. |
-| PMD (Maven plugin) | Identificar código morto, duplicação e medir complexidade ciclomática. |
-| Spotless (google-java-format) | Padronizar a formatação do código. |
-| JUnit 5 | Implementar e executar testes unitários. |
-| Mockito | Simular repositórios e mappers nos testes dos serviços. |
-| JaCoCo | Medir a cobertura de testes (linhas e branches). |
-| GitHub Actions | Automatizar lint, testes, cobertura e validação de commits no repositório. |
-| Husky + commitlint | Validar mensagens de commit (Conventional Commits) no hook `commit-msg`. |
-| Postman | Validar manualmente os endpoints antes e depois das refatorações. |
-| ChatGPT e Claude | Auxiliar na identificação de problemas e sugestões de refatoração; todo código gerado será revisado por um integrante. |
+| Ferramenta | Finalidade | Situação |
+|---|---|---|
+| Checkstyle | Verificar padrões de código e convenções de nomenclatura. | Implementado |
+| PMD | Identificar problemas de código e medir complexidade ciclomática. | Previsto inicialmente, não utilizado |
+| Spotless | Padronizar a formatação do código. | Pendente |
+| JUnit 5 | Implementar e executar testes automatizados. | Implementado |
+| Mockito | Simular dependências nos testes unitários. | Implementado |
+| AssertJ | Validar os resultados dos testes. | Implementado |
+| JaCoCo | Medir a cobertura de testes. | Implementado |
+| H2 | Disponibilizar um banco de dados em memória para os testes. | Implementado |
+| GitHub Actions | Automatizar lint, testes, cobertura e validação de commits. | Pendente |
+| Husky | Gerenciar os hooks do Git. | Implementado |
+| Commitlint | Validar mensagens de commit. | Implementado no hook |
+| SonarQube Cloud | Realizar análise estática e verificações de qualidade nas PRs. | Utilizado |
+| Postman | Validar manualmente os endpoints. | Validação a confirmar |
+| ChatGPT e Claude | Auxiliar na análise, refatoração, testes e documentação. | Utilizados |
+
+Os detalhes das configurações, versões e evidências de utilização
+serão apresentados no documento
+[Ferramentas](docs/03-ferramentas.md).
 
 ## 8. Riscos, limitações e escopo da refatoração
 
@@ -234,7 +304,13 @@ As principais limitações são:
 - **Cobertura parcial de testes:** a meta será atingir aproximadamente 50% de cobertura, priorizando a camada de serviços.
 - **Dependência de serviços externos:** o banco PostgreSQL será simulado com mocks nos testes unitários.
 - **Funcionalidades não consumidas pelo app:** os endpoints de conversas e mensagens não são chamados pela versão atual do aplicativo (o chat chama a OpenAI diretamente), por isso serão validados via testes e Postman.
-
+- **Dependência de serviços externos:** as dependências de
+  persistência são simuladas com Mockito nos testes unitários.
+  Para os testes que carregam o contexto do Spring Boot, foi
+  configurado o H2 como banco de dados em memória, utilizando
+  o perfil de teste `test`, eliminando a necessidade de manter
+  uma instância do PostgreSQL ativa durante a execução da suíte.
+  
 ### 8.3 O que não será refatorado
 
 Para manter o foco nos objetivos da disciplina, algumas partes do sistema permanecerão fora do escopo da refatoração.
@@ -245,6 +321,18 @@ Para manter o foco nos objetivos da disciplina, algumas partes do sistema perman
 - **Funcionalidades existentes:** não serão adicionadas novas funcionalidades nem alteradas as regras de negócio.
 - **Configuração de segurança:** a política atual (`permitAll`) não será reestruturada.
 
+A substituição da representação textual do papel do cliente pelo
+enum `Role` restringiu os valores aceitos a `USER` e `ADMIN`.
+Além disso, o DTO de cadastro passou a utilizar `USER` como
+valor padrão quando o papel informado é nulo.
+
+Essas alterações representam diferenças pontuais em relação ao
+comportamento original e estão associadas à refatoração do
+smell Primitive Obsession (CS-02).
+
+Os demais defeitos funcionais e de segurança identificados
+permaneceram fora do escopo das refatorações.
+
 #### 8.4 Defeitos observados durante o diagnóstico
 
 Os itens abaixo não são code smells, mas foram encontrados durante a análise. Como refatorar não deve alterar o comportamento, só serão corrigidos se a equipe decidir fazê-lo em PR próprio, documentado e justificado no CHANGELOG.
@@ -254,5 +342,8 @@ Os itens abaixo não são code smells, mas foram encontrados durante a análise.
 | Senha gravada em texto puro no cadastro, mas criptografada (BCrypt) na edição | `controllers/ClienteController.java:49,77`; `services/ClienteService.java:59` | Se o cliente alterar a senha, o login passa a falhar, pois o login compara texto puro. |
 | `deleteCliente` não remove o cliente | `services/ClienteService.java:70-75` | O endpoint responde "Cliente apagado com sucesso." sem apagar nada. |
 | Cadastro devolve a entidade completa | `controllers/ClienteController.java:78` | A resposta inclui a senha do cliente. |
+| Campos `login` e `role` invertidos na resposta de autenticação | `ClienteController.java` (versão original) | A resposta de login apresenta os valores desses campos trocados. |
+| Ausência de restrição para cadastro de administradores | `ClienteController.java` (versão original) | O cliente pode informar o papel ADMIN durante o cadastro. |
+| Inconsistência nas validações das operações de mensagens | `ConversaService.java` e `MensagemService.java` (versão original) | As validações de propriedade da conversa e o tratamento de imagens variam conforme o endpoint utilizado. |
 
 O objetivo será preservar as funcionalidades existentes, concentrando as modificações na organização, legibilidade, modularização e manutenibilidade do código.
