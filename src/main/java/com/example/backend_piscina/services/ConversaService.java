@@ -1,13 +1,11 @@
 package com.example.backend_piscina.services;
 
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.dtos.ConversaCreateDTO;
 import com.example.backend_piscina.dtos.ConversaDTO;
 import com.example.backend_piscina.dtos.MensagemCreateDTO;
@@ -19,6 +17,7 @@ import com.example.backend_piscina.mappers.ConversaMapper;
 import com.example.backend_piscina.repositories.ClienteRepository;
 import com.example.backend_piscina.repositories.ConversaRepository;
 import com.example.backend_piscina.repositories.MensagemRepository;
+import com.example.backend_piscina.mappers.MensagemMapper;
 
 @Service
 public class ConversaService {
@@ -27,20 +26,23 @@ public class ConversaService {
     private final ClienteRepository clienteRepository;
     private final ConversaMapper conversaMapper;
     private final MensagemRepository mensagemRepository;
+    private final MensagemMapper mensagemMapper;
 
     public ConversaService(
             ConversaRepository conversaRepository,
             ClienteRepository clienteRepository,
             ConversaMapper conversaMapper,
-            MensagemRepository mensagemRepository 
+            MensagemRepository mensagemRepository,
+            MensagemMapper mensagemMapper
     ) {
         this.conversaRepository = conversaRepository;
         this.clienteRepository = clienteRepository;
         this.conversaMapper = conversaMapper;
-        this.mensagemRepository = mensagemRepository; 
+        this.mensagemRepository = mensagemRepository;
+        this.mensagemMapper = mensagemMapper;
     }
 
-    public ConversaDTO criarConversa(ConversaCreateDTO dto) {
+        public ConversaDTO criarConversa(ConversaCreateDTO dto) {
         Cliente cliente = clienteRepository.findById(dto.idCliente())
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
 
@@ -50,34 +52,22 @@ public class ConversaService {
 
         Conversa saved = conversaRepository.save(conversa);
 
-        ClienteOutputDTO clienteDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
-
-        return new ConversaDTO(saved.getIdConversa(), saved.getDataConversa(), clienteDTO);
+        return conversaMapper.toDTO(saved);
     }
 
-    public ConversaDTO ultimaConversa(UUID idCliente) {
-        Cliente cliente = clienteRepository.findById(idCliente)
+        public ConversaDTO ultimaConversa(UUID idCliente) {
+        clienteRepository.findById(idCliente)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado."));
 
-        List<Conversa> conversas = conversaRepository.findByCliente_IdClienteOrderByDataConversaDesc(idCliente);
-        if (conversas.isEmpty()) return null;
+        List<Conversa> conversas = conversaRepository
+                .findByCliente_IdClienteOrderByDataConversaDesc(idCliente);
 
-        Conversa ultima = conversas.get(0);
+        if (conversas.isEmpty()) {
+                return null;
+        }
 
-        ClienteOutputDTO clienteOutputDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
-
-        return new ConversaDTO(ultima.getIdConversa(), ultima.getDataConversa(), clienteOutputDTO);
-    }
+        return conversaMapper.toDTO(conversas.get(0));
+}
 
     public MensagemDTO salvarMensagem(UUID idConversa, MensagemCreateDTO dto) {
         Conversa conversa = conversaRepository.findById(idConversa)
@@ -95,18 +85,7 @@ public class ConversaService {
 
         Mensagem saved = mensagemRepository.save(msg);
 
-        String imagemBase64 = (saved.getImagem() != null)
-                ? Base64.getEncoder().encodeToString(saved.getImagem())
-                : null;
-
-        return new MensagemDTO(
-                saved.getId_mensagem(),
-                saved.getRemetente(),
-                saved.getConteudo_texto(),
-                imagemBase64,
-                saved.getTimestamp()
-
-        );
+        return mensagemMapper.toDTO(saved);
     }
 
     public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
@@ -119,19 +98,7 @@ public class ConversaService {
 
         return mensagemRepository.findByConversa_IdConversaOrderByTimestampAsc(idConversa)
                 .stream()
-                .map(m -> {
-                    String img64 = (m.getImagem() != null)
-                            ? Base64.getEncoder().encodeToString(m.getImagem())
-                            : null;
-
-                    return new MensagemDTO(
-                            m.getId_mensagem(),
-                            m.getRemetente(),
-                            m.getConteudo_texto(),
-                            img64,         
-                            m.getTimestamp()
-                    );
-                })
+                .map(mensagemMapper::toDTO)
                 .toList();
-    }
+        }
 }

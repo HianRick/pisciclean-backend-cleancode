@@ -1,5 +1,4 @@
 package com.example.backend_piscina.mappers;
-import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.dtos.ConversaDTO;
 import com.example.backend_piscina.entities.Cliente;
 import com.example.backend_piscina.entities.Conversa;
@@ -7,18 +6,18 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ConversaMapper {
+
+    private final ClienteMapper clienteMapper;
+
+    public ConversaMapper(ClienteMapper clienteMapper) {
+        this.clienteMapper = clienteMapper;
+    }
+
     public ConversaDTO toDTO(Conversa conversa) {
         return new ConversaDTO(
                 conversa.getIdConversa(),
                 conversa.getDataConversa(),
-
-                new ClienteOutputDTO(
-                        conversa.getCliente().getIdCliente(),
-                        conversa.getCliente().getLogin(),
-                        conversa.getCliente().getName(),
-                        conversa.getCliente().getTelefone()
-
-                )
+                clienteMapper.toOutputDTO(conversa.getCliente())
         );
     }
 
