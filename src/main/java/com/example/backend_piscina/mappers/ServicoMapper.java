@@ -10,15 +10,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class ServicoMapper {
 
-    public ServicoDTO toDTO(Servico servico) {
-        Cliente cliente = servico.getCliente();
+    private final ClienteMapper clienteMapper;
 
-        ClienteOutputDTO clienteDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
+    public ServicoMapper(ClienteMapper clienteMapper) {
+        this.clienteMapper = clienteMapper;
+    }
+
+    public ServicoDTO toDTO(Servico servico) {
+        ClienteOutputDTO clienteDTO =
+            clienteMapper.toOutputDTO(servico.getCliente());
 
         return new ServicoDTO(
                 servico.getIdServico(),
