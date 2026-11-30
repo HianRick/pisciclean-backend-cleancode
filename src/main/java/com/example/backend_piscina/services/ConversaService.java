@@ -7,7 +7,6 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.dtos.ConversaCreateDTO;
 import com.example.backend_piscina.dtos.ConversaDTO;
 import com.example.backend_piscina.dtos.MensagemCreateDTO;
@@ -40,7 +39,7 @@ public class ConversaService {
         this.mensagemRepository = mensagemRepository; 
     }
 
-    public ConversaDTO criarConversa(ConversaCreateDTO dto) {
+        public ConversaDTO criarConversa(ConversaCreateDTO dto) {
         Cliente cliente = clienteRepository.findById(dto.idCliente())
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
 
@@ -50,34 +49,22 @@ public class ConversaService {
 
         Conversa saved = conversaRepository.save(conversa);
 
-        ClienteOutputDTO clienteDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
-
-        return new ConversaDTO(saved.getIdConversa(), saved.getDataConversa(), clienteDTO);
+        return conversaMapper.toDTO(saved);
     }
 
-    public ConversaDTO ultimaConversa(UUID idCliente) {
-        Cliente cliente = clienteRepository.findById(idCliente)
+        public ConversaDTO ultimaConversa(UUID idCliente) {
+        clienteRepository.findById(idCliente)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado."));
 
-        List<Conversa> conversas = conversaRepository.findByCliente_IdClienteOrderByDataConversaDesc(idCliente);
-        if (conversas.isEmpty()) return null;
+        List<Conversa> conversas = conversaRepository
+                .findByCliente_IdClienteOrderByDataConversaDesc(idCliente);
 
-        Conversa ultima = conversas.get(0);
+        if (conversas.isEmpty()) {
+                return null;
+        }
 
-        ClienteOutputDTO clienteOutputDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
-
-        return new ConversaDTO(ultima.getIdConversa(), ultima.getDataConversa(), clienteOutputDTO);
-    }
+        return conversaMapper.toDTO(conversas.get(0));
+}
 
     public MensagemDTO salvarMensagem(UUID idConversa, MensagemCreateDTO dto) {
         Conversa conversa = conversaRepository.findById(idConversa)
