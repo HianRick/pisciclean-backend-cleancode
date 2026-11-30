@@ -32,6 +32,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.backend_piscina.mappers.ClienteMapper;
+import com.example.backend_piscina.mappers.MensagemMapper;
 
 /**
  * Testes de caracterização do ConversaService (versão original). Protegem os
@@ -58,7 +59,12 @@ class ConversaServiceTest {
     @BeforeEach
     void setUp() {
         service = new ConversaService(
-                conversaRepository, clienteRepository, new ConversaMapper(new ClienteMapper()), mensagemRepository);
+                conversaRepository, 
+                clienteRepository, 
+                new ConversaMapper(new ClienteMapper()),
+                mensagemRepository,
+                new MensagemMapper()
+            );
     }
 
     private Cliente criarCliente(UUID id) {

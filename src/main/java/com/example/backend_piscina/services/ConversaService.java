@@ -1,7 +1,6 @@
 package com.example.backend_piscina.services;
 
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,6 +17,7 @@ import com.example.backend_piscina.mappers.ConversaMapper;
 import com.example.backend_piscina.repositories.ClienteRepository;
 import com.example.backend_piscina.repositories.ConversaRepository;
 import com.example.backend_piscina.repositories.MensagemRepository;
+import com.example.backend_piscina.mappers.MensagemMapper;
 
 @Service
 public class ConversaService {
@@ -26,17 +26,20 @@ public class ConversaService {
     private final ClienteRepository clienteRepository;
     private final ConversaMapper conversaMapper;
     private final MensagemRepository mensagemRepository;
+    private final MensagemMapper mensagemMapper;
 
     public ConversaService(
             ConversaRepository conversaRepository,
             ClienteRepository clienteRepository,
             ConversaMapper conversaMapper,
-            MensagemRepository mensagemRepository 
+            MensagemRepository mensagemRepository,
+            MensagemMapper mensagemMapper
     ) {
         this.conversaRepository = conversaRepository;
         this.clienteRepository = clienteRepository;
         this.conversaMapper = conversaMapper;
-        this.mensagemRepository = mensagemRepository; 
+        this.mensagemRepository = mensagemRepository;
+        this.mensagemMapper = mensagemMapper;
     }
 
         public ConversaDTO criarConversa(ConversaCreateDTO dto) {
@@ -82,18 +85,7 @@ public class ConversaService {
 
         Mensagem saved = mensagemRepository.save(msg);
 
-        String imagemBase64 = (saved.getImagem() != null)
-                ? Base64.getEncoder().encodeToString(saved.getImagem())
-                : null;
-
-        return new MensagemDTO(
-                saved.getId_mensagem(),
-                saved.getRemetente(),
-                saved.getConteudo_texto(),
-                imagemBase64,
-                saved.getTimestamp()
-
-        );
+        return mensagemMapper.toDTO(saved);
     }
 
     public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
@@ -106,19 +98,7 @@ public class ConversaService {
 
         return mensagemRepository.findByConversa_IdConversaOrderByTimestampAsc(idConversa)
                 .stream()
-                .map(m -> {
-                    String img64 = (m.getImagem() != null)
-                            ? Base64.getEncoder().encodeToString(m.getImagem())
-                            : null;
-
-                    return new MensagemDTO(
-                            m.getId_mensagem(),
-                            m.getRemetente(),
-                            m.getConteudo_texto(),
-                            img64,         
-                            m.getTimestamp()
-                    );
-                })
+                .map(mensagemMapper::toDTO)
                 .toList();
-    }
+        }
 }
