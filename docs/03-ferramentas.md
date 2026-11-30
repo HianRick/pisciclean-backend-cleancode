@@ -639,3 +639,31 @@ npm ci
 .\mvnw.cmd clean test jacoco:report checkstyle:check
 .\mvnw.cmd checkstyle:checkstyle
 ```
+
+## Roteiro de 1 minuto
+
+Durante o desenvolvimento do projeto, utilizamos diferentes
+ferramentas para acompanhar e melhorar a qualidade do código.
+
+O Checkstyle foi utilizado como linter, permitindo identificar
+violações de nomenclatura, organização e estrutura do código.
+Após as refatorações estruturais, reduzimos essas violações
+de 34 para 13.
+
+Utilizamos JUnit, Mockito e AssertJ para os testes automatizados,
+JaCoCo para acompanhar a cobertura e H2 para eliminar
+a dependência do PostgreSQL durante os testes.
+
+Também configuramos o Husky e o Commitlint para integrar
+verificações ao fluxo de commits.
+
+O SonarQube Cloud foi utilizado como ferramenta complementar
+de análise das Pull Requests.
+
+Além disso, utilizamos inteligência artificial como apoio
+às refatorações, revisando as sugestões por meio da análise
+do código, execução dos testes e ferramentas de qualidade.
+
+Durante a apresentação, serão demonstrados os arquivos de
+configuração, os relatórios de qualidade e os mecanismos
+de verificação do repositório.

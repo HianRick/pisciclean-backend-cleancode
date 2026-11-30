@@ -622,3 +622,26 @@ Relatórios gerados:
 
 - `target/site/jacoco/index.html`
 - `target/reports/checkstyle.html`
+
+## Roteiro de 1 minuto
+
+Inicialmente, foram identificados nove code smells no
+backend do Pisciclean, contemplando as cinco categorias
+estudadas na disciplina.
+
+As refatorações foram organizadas em cinco etapas,
+utilizando técnicas de quatro grupos diferentes do
+catálogo de refatoração.
+
+Como exemplos, podemos destacar a extração da geração
+de resumos do ServicoService, a centralização das
+conversões nos mappers e o desacoplamento do
+ClienteController da camada de persistência.
+
+Todos os smells identificados receberam intervenções,
+com validação por meio de testes automatizados e
+ferramentas de qualidade.
+
+Ao final das refatorações estruturais, as violações
+do Checkstyle foram reduzidas de 34 para 13,
+representando uma redução de aproximadamente 61,8%.

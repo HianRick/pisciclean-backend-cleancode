@@ -970,3 +970,26 @@ Validação completa:
 - [Ferramentas de Qualidade](03-ferramentas.md)
 - [Evidências das refatorações](evidencias/)
 
+## Roteiro de 1 minuto
+
+O backend do Pisciclean já possuía uma arquitetura
+organizada em camadas, porém algumas responsabilidades
+estavam distribuídas de maneira inadequada.
+
+Durante as refatorações, centralizamos as conversões
+nos mappers, unificamos as operações de mensagens
+e extraímos a geração de resumos para um componente
+específico.
+
+Também removemos o acesso direto do ClienteController
+ao repository, fazendo com que as operações de cadastro
+e autenticação fossem delegadas ao ClienteService.
+
+Com isso, reduzimos de duas para uma as dependências
+injetadas no controller e facilitamos o isolamento
+das classes durante os testes.
+
+Durante a apresentação, serão demonstrados os diagramas
+da arquitetura antes e depois, destacando a separação
+das responsabilidades, a direção das dependências
+e o impacto das alterações na testabilidade.

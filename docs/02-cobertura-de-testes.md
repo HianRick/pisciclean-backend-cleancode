@@ -488,3 +488,30 @@ possíveis da aplicação.
 Relatório gerado:
 
 `target/site/jacoco/index.html`
+
+## Roteiro de 1 minuto
+
+Antes de iniciar as refatorações, implementamos testes
+de caracterização utilizando JUnit, Mockito e AssertJ,
+com o objetivo de registrar o comportamento existente
+da aplicação e evitar regressões durante as alterações.
+
+Também configuramos o H2 como banco de dados em memória,
+eliminando a necessidade de manter o PostgreSQL ativo
+durante a execução dos testes.
+
+A cobertura foi acompanhada por meio do JaCoCo.
+Inicialmente, obtivemos 89% de cobertura de instruções
+e 80% de branches.
+
+Após as refatorações estruturais, esses resultados passaram
+para 91% de instruções e 86% de branches, com destaque
+para a camada de serviços, que atingiu 99% de cobertura
+de instruções.
+
+Dessa forma, superamos a meta inicial de aproximadamente
+50% de cobertura estabelecida para o projeto.
+
+Durante a apresentação, será demonstrado o relatório
+do JaCoCo e um exemplo de teste relacionado ao
+desacoplamento do ClienteController.
