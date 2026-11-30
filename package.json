@@ -1,0 +1,13 @@
+{
+  "name": "pisciclean-backend-cleancode",
+  "private": true,
+  "description": "Ferramentas de qualidade (hooks e commitlint) do backend Pisciclean",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.0.0",
+    "@commitlint/config-conventional": "^19.0.0",
+    "husky": "^9.0.0"
+  }
+}
