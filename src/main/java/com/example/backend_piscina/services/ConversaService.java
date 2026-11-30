@@ -22,18 +22,18 @@ public class ConversaService {
     private final ConversaRepository conversaRepository;
     private final ClienteRepository clienteRepository;
     private final ConversaMapper conversaMapper;
-    private final MensagemRepository mensagemRepository; // ✅ ADICIONAR
+    private final MensagemRepository mensagemRepository;
 
     public ConversaService(
             ConversaRepository conversaRepository,
             ClienteRepository clienteRepository,
             ConversaMapper conversaMapper,
-            MensagemRepository mensagemRepository // ✅ ADICIONAR
+            MensagemRepository mensagemRepository 
     ) {
         this.conversaRepository = conversaRepository;
         this.clienteRepository = clienteRepository;
         this.conversaMapper = conversaMapper;
-        this.mensagemRepository = mensagemRepository; // ✅ ADICIONAR
+        this.mensagemRepository = mensagemRepository; 
     }
 
     public ConversaDTO criarConversa(ConversaCreateDTO dto) {
@@ -124,8 +124,8 @@ public class ConversaService {
                             m.getId_mensagem(),
                             m.getRemetente(),
                             m.getConteudo_texto(),
-                            img64,           // 4º = imagem
-                            m.getTimestamp() // 5º = timestamp
+                            img64,         
+                            m.getTimestamp()
                     );
                 })
                 .toList();
