@@ -69,27 +69,22 @@ public MensagemDTO criarMensagem(MensagemInput input) {
         return mensagemMapper.toDTO(salva);
     }
 
-    public List<MensagemDTO> getMensagensByConversa(UUID idConversa) {
-
-        List<Mensagem> mensagens = mensagemRepository.findByConversa_IdConversaOrderByTimestampAsc(idConversa);
-
-        return mensagens.stream()
+    public List<MensagemDTO> listarMensagens(UUID idConversa) {
+        return mensagemRepository
+                .findByConversa_IdConversaOrderByTimestampAsc(idConversa)
+                .stream()
                 .map(mensagemMapper::toDTO)
                 .collect(Collectors.toList());
     }
 
     public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
-    Conversa conversa = conversaRepository.findById(idConversa)
-            .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
+        Conversa conversa = conversaRepository.findById(idConversa)
+                .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
-    if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
-        throw new RuntimeException("Conversa não pertence ao cliente");
-    }
+        if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
+            throw new RuntimeException("Conversa não pertence ao cliente");
+        }
 
-    return mensagemRepository
-            .findByConversa_IdConversaOrderByTimestampAsc(idConversa)
-            .stream()
-            .map(mensagemMapper::toDTO)
-            .toList();
+        return List.copyOf(listarMensagens(idConversa));
     }
 }

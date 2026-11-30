@@ -8,8 +8,6 @@ import org.springframework.stereotype.Service;
 
 import com.example.backend_piscina.dtos.ConversaCreateDTO;
 import com.example.backend_piscina.dtos.ConversaDTO;
-import com.example.backend_piscina.dtos.MensagemCreateDTO;
-import com.example.backend_piscina.dtos.MensagemDTO;
 import com.example.backend_piscina.entities.Cliente;
 import com.example.backend_piscina.entities.Conversa;
 import com.example.backend_piscina.mappers.ConversaMapper;
@@ -22,22 +20,18 @@ public class ConversaService {
     private final ConversaRepository conversaRepository;
     private final ClienteRepository clienteRepository;
     private final ConversaMapper conversaMapper;
-    private final MensagemService mensagemService;
 
     public ConversaService(
             ConversaRepository conversaRepository,
             ClienteRepository clienteRepository,
-            ConversaMapper conversaMapper,
-            MensagemService mensagemService
+            ConversaMapper conversaMapper
     ) {
         this.conversaRepository = conversaRepository;
         this.clienteRepository = clienteRepository;
         this.conversaMapper = conversaMapper;
-        this.mensagemService = mensagemService;
-
     }
 
-        public ConversaDTO criarConversa(ConversaCreateDTO dto) {
+    public ConversaDTO criarConversa(ConversaCreateDTO dto) {
         Cliente cliente = clienteRepository.findById(dto.idCliente())
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
 
@@ -50,7 +44,7 @@ public class ConversaService {
         return conversaMapper.toDTO(saved);
     }
 
-        public ConversaDTO ultimaConversa(UUID idCliente) {
+    public ConversaDTO ultimaConversa(UUID idCliente) {
         clienteRepository.findById(idCliente)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado."));
 
@@ -58,19 +52,9 @@ public class ConversaService {
                 .findByCliente_IdClienteOrderByDataConversaDesc(idCliente);
 
         if (conversas.isEmpty()) {
-                return null;
+            return null;
         }
 
         return conversaMapper.toDTO(conversas.get(0));
-        }
-
-        public MensagemDTO salvarMensagem(UUID idConversa, MensagemCreateDTO dto) {
-        return mensagemService.criarMensagem(idConversa, dto);
-        
-        }
-
-        public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
-        return mensagemService.listarMensagens(idConversa, idCliente);
-        
-        }
+    }
 }

@@ -46,7 +46,7 @@ public class MensagemController {
 
 
     @GetMapping("/conversa/{idConversa}")
-    public List<MensagemDTO> getMensagensByConversa(@PathVariable UUID idConversa) {
-        return mensagemService.getMensagensByConversa(idConversa);
+    public List<MensagemDTO> listarMensagens(@PathVariable UUID idConversa) {
+        return mensagemService.listarMensagens(idConversa);
     }
 }
