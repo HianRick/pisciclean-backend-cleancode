@@ -16,6 +16,8 @@ import com.example.backend_piscina.dtos.MensagemCreateDTO;
 @Service
 public class MensagemService {
 
+    private static final String CONVERSA_NAO_ENCONTRADA = "Conversa não encontrada";
+
     private final MensagemRepository mensagemRepository;
     private final ConversaRepository conversaRepository;
     private final MensagemMapper mensagemMapper;
@@ -33,14 +35,14 @@ public class MensagemService {
 
 public MensagemDTO criarMensagem(MensagemInput input) {
     Conversa conversa = conversaRepository.findById(input.idConversa())
-            .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
+            .orElseThrow(() -> new RuntimeException(CONVERSA_NAO_ENCONTRADA));
 
     return salvarMensagem(conversa, input);
 }
 
     public MensagemDTO criarMensagem(UUID idConversa, MensagemCreateDTO dto) {
         Conversa conversa = conversaRepository.findById(idConversa)
-                .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
+                .orElseThrow(() -> new RuntimeException(CONVERSA_NAO_ENCONTRADA));
 
         if (!conversa.getCliente().getIdCliente().equals(dto.idCliente())) {
             throw new RuntimeException("Conversa não pertence ao cliente");
@@ -79,7 +81,7 @@ public MensagemDTO criarMensagem(MensagemInput input) {
 
     public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
         Conversa conversa = conversaRepository.findById(idConversa)
-                .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
+                .orElseThrow(() -> new RuntimeException(CONVERSA_NAO_ENCONTRADA));
 
         if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
             throw new RuntimeException("Conversa não pertence ao cliente");
