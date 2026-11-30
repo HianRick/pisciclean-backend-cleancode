@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import com.example.backend_piscina.dtos.MensagemInput;
+import com.example.backend_piscina.dtos.MensagemCreateDTO;
 
 @Service
 public class MensagemService {
@@ -30,11 +31,32 @@ public class MensagemService {
     }
 
 
-    public MensagemDTO criarMensagem(MensagemInput input) {
+public MensagemDTO criarMensagem(MensagemInput input) {
+    Conversa conversa = conversaRepository.findById(input.idConversa())
+            .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
-        Conversa conversa = conversaRepository.findById(input.idConversa())
+    return salvarMensagem(conversa, input);
+}
+
+    public MensagemDTO criarMensagem(UUID idConversa, MensagemCreateDTO dto) {
+        Conversa conversa = conversaRepository.findById(idConversa)
                 .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
+        if (!conversa.getCliente().getIdCliente().equals(dto.idCliente())) {
+            throw new RuntimeException("Conversa não pertence ao cliente");
+        }
+
+        MensagemInput input = new MensagemInput(
+                idConversa,
+                dto.remetente(),
+                dto.conteudo_texto(),
+                null
+        );
+
+        return salvarMensagem(conversa, input);
+    }
+
+    private MensagemDTO salvarMensagem(Conversa conversa, MensagemInput input) {
         Mensagem mensagem = new Mensagem();
         mensagem.setConversa(conversa);
         mensagem.setRemetente(input.remetente());
@@ -54,5 +76,20 @@ public class MensagemService {
         return mensagens.stream()
                 .map(mensagemMapper::toDTO)
                 .collect(Collectors.toList());
+    }
+
+    public List<MensagemDTO> listarMensagens(UUID idConversa, UUID idCliente) {
+    Conversa conversa = conversaRepository.findById(idConversa)
+            .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
+
+    if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
+        throw new RuntimeException("Conversa não pertence ao cliente");
+    }
+
+    return mensagemRepository
+            .findByConversa_IdConversaOrderByTimestampAsc(idConversa)
+            .stream()
+            .map(mensagemMapper::toDTO)
+            .toList();
     }
 }

@@ -58,15 +58,18 @@ class ConversaServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new ConversaService(
-                conversaRepository, 
-                clienteRepository, 
-                new ConversaMapper(new ClienteMapper()),
+        MensagemService mensagemService = new MensagemService(
                 mensagemRepository,
-                new MensagemMapper()
-            );
-    }
+                conversaRepository,
+                new MensagemMapper());
 
+        service = new ConversaService(
+                conversaRepository,
+                clienteRepository,
+                new ConversaMapper(new ClienteMapper()),
+                mensagemService);
+    }
+    
     private Cliente criarCliente(UUID id) {
         Cliente cliente = new Cliente();
         cliente.setIdCliente(id);
