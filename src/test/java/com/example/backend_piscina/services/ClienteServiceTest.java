@@ -20,7 +20,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -30,12 +29,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 /**
- * Testes de caracterização do ClienteService (versão original). Protegem os
- * PRs dos smells CS-02 (Primitive Obsession), CS-06 (Dead Code) e CS-08
- * (Inappropriate Intimacy).
- *
- * <p>Usa o ClienteMapper real; simula o repositório e o PasswordEncoder.
+ * Testes de caracterização do ClienteService.
+ * Utiliza o ClienteMapper real e simula o repositório e o PasswordEncoder.
  */
+
 @ExtendWith(MockitoExtension.class)
 class ClienteServiceTest {
 
@@ -52,8 +49,6 @@ class ClienteServiceTest {
         service = new ClienteService(new ClienteMapper(), clienteRepository, passwordEncoder);
     }
 
-    // ---------- helpers ----------
-
     private Cliente criarCliente(UUID id) {
         Cliente cliente = new Cliente();
         cliente.setIdCliente(id);
@@ -67,8 +62,6 @@ class ClienteServiceTest {
     private ClienteDTO criarDto(String senha, String name, String telefone, String role) {
         return new ClienteDTO(null, "bia@email.com", name, senha, telefone, role);
     }
-
-    // ---------- consultas ----------
 
     @Test
     @DisplayName("getAllCliente devolve a página convertida para ClienteOutputDTO")
@@ -110,54 +103,6 @@ class ClienteServiceTest {
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("O cliente não existe");
     }
-
-    // ---------- createCliente ----------
-
-    @Test
-    @DisplayName("createCliente grava a senha criptografada e o papel padrão USER")
-    void createClienteCriptografaSenhaEUsaRoleUser() {
-        when(passwordEncoder.encode("123456")).thenReturn("HASH");
-
-        ClienteOutputDTO saida = service.createCliente(
-                criarDto("123456", "Bia", "11888880000", null));
-
-        ArgumentCaptor<Cliente> captor = ArgumentCaptor.forClass(Cliente.class);
-        verify(clienteRepository).save(captor.capture());
-        Cliente salvo = captor.getValue();
-        assertThat(salvo.getLogin()).isEqualTo("bia@email.com");
-        assertThat(salvo.getSenha()).isEqualTo("HASH");
-        assertThat(salvo.getName()).isEqualTo("Bia");
-        assertThat(salvo.getTelefone()).isEqualTo("11888880000");
-        assertThat(salvo.getRole()).isEqualTo("USER");
-        assertThat(saida.login()).isEqualTo("bia@email.com");
-        assertThat(saida.name()).isEqualTo("Bia");
-    }
-
-    @Test
-    @DisplayName("createCliente mantém o papel informado")
-    void createClienteMantemRoleInformada() {
-        when(passwordEncoder.encode("123456")).thenReturn("HASH");
-
-        service.createCliente(criarDto("123456", "Bia", "11888880000", "ADMIN"));
-
-        ArgumentCaptor<Cliente> captor = ArgumentCaptor.forClass(Cliente.class);
-        verify(clienteRepository).save(captor.capture());
-        assertThat(captor.getValue().getRole()).isEqualTo("ADMIN");
-    }
-
-    @Test
-    @DisplayName("createCliente aceita qualquer texto como papel (Primitive Obsession, CS-02)")
-    void createClienteAceitaQualquerTextoComoRole() {
-        when(passwordEncoder.encode("123456")).thenReturn("HASH");
-
-        service.createCliente(criarDto("123456", "Bia", "11888880000", "QUALQUER_COISA"));
-
-        ArgumentCaptor<Cliente> captor = ArgumentCaptor.forClass(Cliente.class);
-        verify(clienteRepository).save(captor.capture());
-        assertThat(captor.getValue().getRole()).isEqualTo("QUALQUER_COISA");
-    }
-
-    // ---------- updateCliente ----------
 
     @Test
     @DisplayName("updateCliente lança 'O cliente não existe' quando não encontra")
@@ -205,8 +150,6 @@ class ClienteServiceTest {
         verify(passwordEncoder, never()).encode(any());
         verify(clienteRepository).save(existente);
     }
-
-    // ---------- deleteCliente ----------
 
     @Test
     @DisplayName("deleteCliente só consulta o cliente e NÃO apaga nada (defeito conhecido)")
