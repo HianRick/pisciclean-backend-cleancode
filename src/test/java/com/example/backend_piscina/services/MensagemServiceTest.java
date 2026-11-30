@@ -28,6 +28,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import com.example.backend_piscina.dtos.MensagemInput;
 
 /**
  * Testes de caracterização do MensagemService (versão original). Protegem o PR
@@ -76,9 +77,10 @@ class MensagemServiceTest {
     @DisplayName("createMensagem lança 'Conversa não encontrada' quando a conversa não existe")
     void createMensagemConversaInexistente() {
         UUID idConversa = UUID.randomUUID();
-        when(conversaRepository.findById(idConversa)).thenReturn(Optional.empty());
+        when(conversaRepository.findById(idConversa)).thenReturn(Optional.empty()); 
 
-        assertThatThrownBy(() -> service.createMensagem(idConversa, "cliente", "Olá", null))
+        assertThatThrownBy(() -> service.criarMensagem(
+                new MensagemInput(idConversa, "cliente", "Olá", null)))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Conversa não encontrada");
         verify(mensagemRepository, never()).save(any());
@@ -94,7 +96,8 @@ class MensagemServiceTest {
         when(mensagemRepository.save(any(Mensagem.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        MensagemDTO dto = service.createMensagem(idConversa, "cliente", "foto da piscina", bytes);
+        MensagemDTO dto = service.criarMensagem(
+                new MensagemInput(idConversa, "cliente", "foto da piscina", bytes));
 
         ArgumentCaptor<Mensagem> captor = ArgumentCaptor.forClass(Mensagem.class);
         verify(mensagemRepository).save(captor.capture());
@@ -113,7 +116,8 @@ class MensagemServiceTest {
         when(mensagemRepository.save(any(Mensagem.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        MensagemDTO dto = service.createMensagem(idConversa, "bot", "Tente aplicar cloro", null);
+        MensagemDTO dto = service.criarMensagem(
+                new MensagemInput(idConversa, "bot", "Tente aplicar cloro", null));
 
         assertThat(dto.imagem()).isNull();
         assertThat(dto.remetente()).isEqualTo("bot");

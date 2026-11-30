@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import com.example.backend_piscina.dtos.MensagemInput;
 
 @Service
 public class MensagemService {
@@ -29,18 +30,17 @@ public class MensagemService {
     }
 
 
-    public MensagemDTO createMensagem(UUID idConversa, String remetente,
-                                     String texto, byte[] imagem) {
+    public MensagemDTO criarMensagem(MensagemInput input) {
 
-        Conversa conversa = conversaRepository.findById(idConversa)
+        Conversa conversa = conversaRepository.findById(input.idConversa())
                 .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
         Mensagem mensagem = new Mensagem();
         mensagem.setConversa(conversa);
-        mensagem.setRemetente(remetente);
-        mensagem.setConteudo_texto(texto);
+        mensagem.setRemetente(input.remetente());
+        mensagem.setConteudo_texto(input.texto());
         mensagem.setTimestamp(LocalDateTime.now());
-        mensagem.setImagem(imagem);
+        mensagem.setImagem(input.imagem());
 
         Mensagem salva = mensagemRepository.save(mensagem);
 
