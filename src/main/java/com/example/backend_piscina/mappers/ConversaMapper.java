@@ -6,17 +6,19 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ConversaMapper {
+
+    private final ClienteMapper clienteMapper;
+
+    public ConversaMapper(ClienteMapper clienteMapper) {
+        this.clienteMapper = clienteMapper;
+    }
+
     public ConversaDTO toDTO(Conversa conversa) {
         return new ConversaDTO(
                 conversa.getIdConversa(),
                 conversa.getDataConversa(),
                 clienteMapper.toOutputDTO(conversa.getCliente())
         );
-    }
-
-    private final ClienteMapper clienteMapper;
-        public ConversaMapper(ClienteMapper clienteMapper) {
-        this.clienteMapper = clienteMapper;
     }
 
     public Conversa toEntity(ConversaDTO dto){
