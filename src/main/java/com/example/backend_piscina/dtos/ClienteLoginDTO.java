@@ -7,7 +7,7 @@ public class ClienteLoginDTO {
     private UUID idCliente;
     private String name;
     private String login;
-    private String role; // <--- campo novo
+    private String role;
 
     public ClienteLoginDTO(UUID idCliente, String name, String login, String role) {
         this.idCliente = idCliente;

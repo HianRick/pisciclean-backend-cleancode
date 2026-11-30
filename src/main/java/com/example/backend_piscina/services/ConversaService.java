@@ -1,6 +1,17 @@
 package com.example.backend_piscina.services;
 
-import com.example.backend_piscina.dtos.*;
+import java.time.LocalDateTime;
+import java.util.Base64;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import com.example.backend_piscina.dtos.ClienteOutputDTO;
+import com.example.backend_piscina.dtos.ConversaCreateDTO;
+import com.example.backend_piscina.dtos.ConversaDTO;
+import com.example.backend_piscina.dtos.MensagemCreateDTO;
+import com.example.backend_piscina.dtos.MensagemDTO;
 import com.example.backend_piscina.entities.Cliente;
 import com.example.backend_piscina.entities.Conversa;
 import com.example.backend_piscina.entities.Mensagem;
@@ -8,13 +19,6 @@ import com.example.backend_piscina.mappers.ConversaMapper;
 import com.example.backend_piscina.repositories.ClienteRepository;
 import com.example.backend_piscina.repositories.ConversaRepository;
 import com.example.backend_piscina.repositories.MensagemRepository;
-import org.springframework.stereotype.Service;
-import java.util.Base64;
-
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
 
 @Service
 public class ConversaService {
@@ -22,18 +26,18 @@ public class ConversaService {
     private final ConversaRepository conversaRepository;
     private final ClienteRepository clienteRepository;
     private final ConversaMapper conversaMapper;
-    private final MensagemRepository mensagemRepository; // ✅ ADICIONAR
+    private final MensagemRepository mensagemRepository;
 
     public ConversaService(
             ConversaRepository conversaRepository,
             ClienteRepository clienteRepository,
             ConversaMapper conversaMapper,
-            MensagemRepository mensagemRepository // ✅ ADICIONAR
+            MensagemRepository mensagemRepository 
     ) {
         this.conversaRepository = conversaRepository;
         this.clienteRepository = clienteRepository;
         this.conversaMapper = conversaMapper;
-        this.mensagemRepository = mensagemRepository; // ✅ ADICIONAR
+        this.mensagemRepository = mensagemRepository; 
     }
 
     public ConversaDTO criarConversa(ConversaCreateDTO dto) {
@@ -124,8 +128,8 @@ public class ConversaService {
                             m.getId_mensagem(),
                             m.getRemetente(),
                             m.getConteudo_texto(),
-                            img64,           // 4º = imagem
-                            m.getTimestamp() // 5º = timestamp
+                            img64,         
+                            m.getTimestamp()
                     );
                 })
                 .toList();

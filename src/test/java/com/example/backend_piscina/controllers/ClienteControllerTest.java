@@ -65,8 +65,6 @@ class ClienteControllerTest {
         return cliente;
     }
 
-    // ---------- login ----------
-
     @Test
     @DisplayName("login válido devolve 200 com os dados do cliente (campos login e role trocados)")
     void loginValidoDevolve200() {
@@ -98,8 +96,6 @@ class ClienteControllerTest {
         assertThat(resposta.getStatusCode().value()).isEqualTo(401);
         assertThat(resposta.getBody()).isNull();
     }
-
-    // ---------- cadastrarCliente ----------
 
     @Test
     @DisplayName("cadastrarCliente sem login devolve 400 com mensagem de erro")
@@ -142,8 +138,6 @@ class ClienteControllerTest {
         verify(clienteRepository).save(cliente);
     }
 
-    // ---------- deleteCliente ----------
-
     @Test
     @DisplayName("deleteCliente devolve 200 com a mensagem de sucesso")
     void deleteDevolve200ComMensagem() {
@@ -167,8 +161,6 @@ class ClienteControllerTest {
         assertThat(resposta.getStatusCode().value()).isEqualTo(400);
         assertThat(resposta.getBody()).isEqualTo("Cliente não encontrado");
     }
-
-    // ---------- delegações ao serviço ----------
 
     @Test
     @DisplayName("getAllCliente delega ao serviço")

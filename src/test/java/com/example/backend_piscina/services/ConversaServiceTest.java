@@ -60,8 +60,6 @@ class ConversaServiceTest {
                 conversaRepository, clienteRepository, new ConversaMapper(), mensagemRepository);
     }
 
-    // ---------- helpers ----------
-
     private Cliente criarCliente(UUID id) {
         Cliente cliente = new Cliente();
         cliente.setIdCliente(id);
@@ -88,8 +86,6 @@ class ConversaServiceTest {
         mensagem.setTimestamp(LocalDateTime.of(2025, 11, 20, 10, 31));
         return mensagem;
     }
-
-    // ---------- criarConversa ----------
 
     @Test
     @DisplayName("criarConversa grava a conversa do cliente com a data atual e devolve o DTO")
@@ -125,8 +121,6 @@ class ConversaServiceTest {
                 .hasMessage("Cliente não encontrado");
         verify(conversaRepository, never()).save(any());
     }
-
-    // ---------- ultimaConversa ----------
 
     @Test
     @DisplayName("ultimaConversa lança 'Cliente não encontrado.' (com ponto) quando o cliente não existe")
@@ -167,8 +161,6 @@ class ConversaServiceTest {
         assertThat(dto.cliente().id()).isEqualTo(idCliente);
         assertThat(dto.cliente().name()).isEqualTo("Ana");
     }
-
-    // ---------- salvarMensagem ----------
 
     @Test
     @DisplayName("salvarMensagem lança 'Conversa não encontrada' quando a conversa não existe")
@@ -238,8 +230,6 @@ class ConversaServiceTest {
         assertThat(captor.getValue().getImagem()).isNull();
         assertThat(resultado.imagem()).isNull();
     }
-
-    // ---------- listarMensagens ----------
 
     @Test
     @DisplayName("listarMensagens lança 'Conversa não encontrada' quando a conversa não existe")

@@ -46,7 +46,7 @@ public class ServicoService {
     public List<ServicoDTO> listarTodos() {
         return servicoRepository.findAll()
                 .stream()
-                .map(servicoMapper::toDTO) // ✅ IMPORTANTE: mapper precisa incluir status no DTO
+                .map(servicoMapper::toDTO) 
                 .toList();
     }
 
@@ -54,7 +54,7 @@ public class ServicoService {
         return servicoRepository
                 .findByCliente_IdClienteOrderByConcluidoAscIdServicoDesc(idCliente)
                 .stream()
-                .map(servicoMapper::toDTO) // ✅ IMPORTANTE: mapper precisa incluir status no DTO
+                .map(servicoMapper::toDTO) 
                 .toList();
     }
 
@@ -69,7 +69,6 @@ public class ServicoService {
 
         Servico servico = servicoMapper.toEntity(dto, cliente);
 
-        // ✅ NOVO (opcional, mas bom): garantir status inicial coerente
         if (servico.getStatus() == null) servico.setStatus(StatusServico.PENDENTE);
 
         if (dto.getIdConversa() != null) {
@@ -93,15 +92,12 @@ public class ServicoService {
         return servicoMapper.toDTO(saved);
     }
 
-    // ✅ MUDOU: agora update concluído mexe no STATUS e deixa a regra consistente
     public ServicoDTO updateConcluidoDTO(UUID id, boolean concluido) {
         Servico servico = getById(id);
 
         if (concluido) {
             servico.setStatus(StatusServico.CONCLUIDO);
         } else {
-            // se quiser: ao "desconcluir", volte pra PENDENTE
-            // (se você quiser manter AGENDADO quando desconclui, me fala)
             servico.setStatus(StatusServico.PENDENTE);
         }
 
@@ -109,7 +105,6 @@ public class ServicoService {
         return servicoMapper.toDTO(saved);
     }
 
-    // ✅ NOVO: atualizar status e devolver DTO (front fica mais estável)
     public ServicoDTO atualizarStatusDTO(UUID id, StatusServico status) {
         Servico servico = getById(id);
 
@@ -118,14 +113,6 @@ public class ServicoService {
         servico.setStatus(status);
         Servico saved = servicoRepository.save(servico);
         return servicoMapper.toDTO(saved);
-    }
-
-    // (se ainda usa em algum lugar)
-    public Servico atualizarStatus(UUID id, StatusServico status) {
-        Servico servico = getById(id);
-        if (status == null) throw new RuntimeException("Status inválido");
-        servico.setStatus(status);
-        return servicoRepository.save(servico);
     }
 
     private String gerarResumoSimples(List<Mensagem> msgs) {

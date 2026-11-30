@@ -10,9 +10,5 @@ import java.util.UUID;
 @Repository
 public interface ClienteRepository extends JpaRepository<Cliente, UUID> {
 
-    // Busca pelo login e senha (texto puro)
     Optional<Cliente> findByLoginAndSenha(String login, String senha);
-
-    // Caso queira verificar se o login já existe no cadastro
-    boolean existsByLogin(String login);
 }
