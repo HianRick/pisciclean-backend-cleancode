@@ -75,7 +75,7 @@ public class ServicoService {
             Conversa conversa = conversaRepository.findById(dto.getIdConversa())
                     .orElseThrow(() -> new RuntimeException("Conversa não encontrada."));
 
-            if (!conversa.getCliente().getIdCliente().equals(cliente.getIdCliente())) {
+            if (!conversa.pertenceAo(dto.getIdCliente())) {
                 throw new RuntimeException("Conversa não pertence ao cliente.");
             }
 

@@ -42,7 +42,7 @@ public MensagemDTO criarMensagem(MensagemInput input) {
         Conversa conversa = conversaRepository.findById(idConversa)
                 .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
-        if (!conversa.getCliente().getIdCliente().equals(dto.idCliente())) {
+        if (!conversa.pertenceAo(dto.idCliente())) {
             throw new RuntimeException("Conversa não pertence ao cliente");
         }
 
@@ -81,7 +81,7 @@ public MensagemDTO criarMensagem(MensagemInput input) {
         Conversa conversa = conversaRepository.findById(idConversa)
                 .orElseThrow(() -> new RuntimeException("Conversa não encontrada"));
 
-        if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
+        if (!conversa.pertenceAo(idCliente)) {
             throw new RuntimeException("Conversa não pertence ao cliente");
         }
 

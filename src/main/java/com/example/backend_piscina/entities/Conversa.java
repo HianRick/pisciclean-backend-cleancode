@@ -49,4 +49,8 @@ public class Conversa {
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
+
+    public boolean pertenceAo(UUID idCliente) {
+        return cliente.getIdCliente().equals(idCliente);
+    }
 }
