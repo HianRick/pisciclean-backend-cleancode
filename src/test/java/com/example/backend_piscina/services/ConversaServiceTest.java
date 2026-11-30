@@ -251,6 +251,7 @@ class ConversaServiceTest {
         assertThatThrownBy(() -> service.listarMensagens(idConversa, idCliente))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Conversa não encontrada");
+        verify(mensagemRepository, never()).findByConversa_IdConversaOrderByTimestampAsc(any());
     }
 
     @Test

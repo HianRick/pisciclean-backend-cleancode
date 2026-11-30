@@ -63,12 +63,13 @@ class MensagemMapperTest {
         LocalDateTime antes = LocalDateTime.now();
 
         Mensagem mensagem = mapper.toEntity(dto, conversa);
+        LocalDateTime depois = LocalDateTime.now();
 
         assertThat(mensagem.getConversa()).isSameAs(conversa);
         assertThat(mensagem.getRemetente()).isEqualTo("cliente");
         assertThat(mensagem.getConteudo_texto()).isEqualTo("Olá");
         assertThat(mensagem.getImagem()).isNull();
-        assertThat(mensagem.getTimestamp()).isAfterOrEqualTo(antes);
+        assertThat(mensagem.getTimestamp()).isBetween(antes, depois);
     }
 
     @Test
