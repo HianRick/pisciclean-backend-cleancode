@@ -11,6 +11,4 @@ import java.util.UUID;
 public interface ClienteRepository extends JpaRepository<Cliente, UUID> {
 
     Optional<Cliente> findByLoginAndSenha(String login, String senha);
-
-    boolean existsByLogin(String login);
 }
