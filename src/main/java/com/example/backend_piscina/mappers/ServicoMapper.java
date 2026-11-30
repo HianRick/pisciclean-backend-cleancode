@@ -37,7 +37,7 @@ public class ServicoMapper {
         servico.setDescricao(dto.getDescricao());
         servico.setEndereco(dto.getEndereco());
         servico.setCliente(cliente);
-        servico.setStatus(com.example.backend_piscina.entities.enums.StatusServico.PENDENTE); // ✅ default
+        servico.setStatus(com.example.backend_piscina.entities.enums.StatusServico.PENDENTE);
         return servico;
     }
 }

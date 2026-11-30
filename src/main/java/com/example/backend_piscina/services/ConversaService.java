@@ -1,6 +1,17 @@
 package com.example.backend_piscina.services;
 
-import com.example.backend_piscina.dtos.*;
+import java.time.LocalDateTime;
+import java.util.Base64;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+
+import com.example.backend_piscina.dtos.ClienteOutputDTO;
+import com.example.backend_piscina.dtos.ConversaCreateDTO;
+import com.example.backend_piscina.dtos.ConversaDTO;
+import com.example.backend_piscina.dtos.MensagemCreateDTO;
+import com.example.backend_piscina.dtos.MensagemDTO;
 import com.example.backend_piscina.entities.Cliente;
 import com.example.backend_piscina.entities.Conversa;
 import com.example.backend_piscina.entities.Mensagem;
@@ -8,13 +19,6 @@ import com.example.backend_piscina.mappers.ConversaMapper;
 import com.example.backend_piscina.repositories.ClienteRepository;
 import com.example.backend_piscina.repositories.ConversaRepository;
 import com.example.backend_piscina.repositories.MensagemRepository;
-import org.springframework.stereotype.Service;
-import java.util.Base64;
-
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
 
 @Service
 public class ConversaService {

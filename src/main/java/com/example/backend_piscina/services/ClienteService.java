@@ -50,8 +50,8 @@ public class ClienteService {
         return clienteMapper.toOutputDTO(cliente);
     }
 
-    public void deleteCliente(UUID id_cliente) {
-        clienteRepository.findById(id_cliente)
+    public void deleteCliente(UUID idCliente) {
+        clienteRepository.findById(idCliente)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
     }
 }

@@ -319,8 +319,6 @@ class ServicoServiceTest {
             .endsWith("...");
     }
 
-    // ---------- status ----------
-
     @Test
     @DisplayName("updateConcluidoDTO(true) marca o serviço como CONCLUIDO")
     void updateConcluidoTrueMarcaConcluido() {
