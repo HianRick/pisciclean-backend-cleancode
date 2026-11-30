@@ -269,7 +269,7 @@ class ServicoServiceTest {
         assertThat(dto.getResumoChat()).isEqualTo("""
                    cliente: Minha água está verde
                    bot: Tente aplicar cloro
-                   desconhecido: \s
+                   desconhecido:\s
                    """);
     }
 
