@@ -266,10 +266,11 @@ class ServicoServiceTest {
         ServicoDTO dto = service.create(criarCreateDto(idCliente, idConversa));
 
         assertThat(dto.getIdConversa()).isEqualTo(idConversa);
-        assertThat(dto.getResumoChat()).isEqualTo(
-                "cliente: Minha água está verde\n"
-                        + "bot: Tente aplicar cloro\n"
-                        + "desconhecido: \n");
+        assertThat(dto.getResumoChat()).isEqualTo("""
+                   cliente: Minha água está verde
+                   bot: Tente aplicar cloro
+                   desconhecido: \s
+                   """);
     }
 
     @Test
