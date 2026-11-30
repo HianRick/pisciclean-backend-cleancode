@@ -56,7 +56,7 @@ class MensagemServiceTest {
     void setUp() {
         service = new MensagemService(mensagemRepository, conversaRepository, new MensagemMapper());
     }
-
+ 
     private Conversa criarConversa(UUID idConversa) {
         Cliente dono = new Cliente();
         dono.setIdCliente(UUID.randomUUID());
@@ -99,8 +99,10 @@ class MensagemServiceTest {
         UUID idConversa = UUID.randomUUID();
         when(conversaRepository.findById(idConversa)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.criarMensagem(
-                new MensagemInput(idConversa, "cliente", "Olá", null)))
+        MensagemInput input = new MensagemInput(
+        idConversa, "cliente", "Olá", null);
+
+        assertThatThrownBy(() -> service.criarMensagem(input))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Conversa não encontrada");
         verify(mensagemRepository, never()).save(any());
