@@ -25,17 +25,22 @@ public class ServicoService {
     private final ServicoMapper servicoMapper;
     private final ConversaRepository conversaRepository;
     private final MensagemRepository mensagemRepository;
+    private final ResumoChatGenerator resumoChatGenerator;
 
-    public ServicoService(ServicoRepository servicoRepository,
-                          ClienteRepository clienteRepository,
-                          ServicoMapper servicoMapper,
-                          ConversaRepository conversaRepository,
-                          MensagemRepository mensagemRepository) {
+    public ServicoService(
+            ServicoRepository servicoRepository,
+            ClienteRepository clienteRepository,
+            ServicoMapper servicoMapper,
+            ConversaRepository conversaRepository,
+            MensagemRepository mensagemRepository,
+            ResumoChatGenerator resumoChatGenerator
+    ) {
         this.servicoRepository = servicoRepository;
         this.clienteRepository = clienteRepository;
         this.servicoMapper = servicoMapper;
         this.conversaRepository = conversaRepository;
         this.mensagemRepository = mensagemRepository;
+        this.resumoChatGenerator = resumoChatGenerator;
     }
 
     public Servico getById(UUID id) {
@@ -46,7 +51,7 @@ public class ServicoService {
     public List<ServicoDTO> listarTodos() {
         return servicoRepository.findAll()
                 .stream()
-                .map(servicoMapper::toDTO) 
+                .map(servicoMapper::toDTO)
                 .toList();
     }
 
@@ -54,7 +59,7 @@ public class ServicoService {
         return servicoRepository
                 .findByCliente_IdClienteOrderByConcluidoAscIdServicoDesc(idCliente)
                 .stream()
-                .map(servicoMapper::toDTO) 
+                .map(servicoMapper::toDTO)
                 .toList();
     }
 
@@ -69,27 +74,40 @@ public class ServicoService {
 
         Servico servico = servicoMapper.toEntity(dto, cliente);
 
-        if (servico.getStatus() == null) servico.setStatus(StatusServico.PENDENTE);
+        if (servico.getStatus() == null) {
+            servico.setStatus(StatusServico.PENDENTE);
+        }
 
         if (dto.getIdConversa() != null) {
-            Conversa conversa = conversaRepository.findById(dto.getIdConversa())
-                    .orElseThrow(() -> new RuntimeException("Conversa não encontrada."));
-
-            if (!conversa.pertenceAo(dto.getIdCliente())) {
-                throw new RuntimeException("Conversa não pertence ao cliente.");
-            }
-
-            servico.setConversa(conversa);
-
-            List<Mensagem> msgs = mensagemRepository
-                    .findByConversa_IdConversaOrderByTimestampAsc(conversa.getIdConversa());
-
-            String resumo = gerarResumoSimples(msgs);
-            servico.setResumoChat(resumo);
+            vincularConversa(servico, dto);
         }
 
         Servico saved = servicoRepository.save(servico);
         return servicoMapper.toDTO(saved);
+    }
+
+    private void vincularConversa(Servico servico, ServicoCreateDTO dto) {
+        Conversa conversa = buscarConversaValidada(
+                dto.getIdConversa(), dto.getIdCliente());
+
+        servico.setConversa(conversa);
+
+        List<Mensagem> msgs = mensagemRepository
+                .findByConversa_IdConversaOrderByTimestampAsc(conversa.getIdConversa());
+
+        String resumo = resumoChatGenerator.gerarResumoSimples(msgs);
+        servico.setResumoChat(resumo);
+    }
+
+    private Conversa buscarConversaValidada(UUID idConversa, UUID idCliente) {
+        Conversa conversa = conversaRepository.findById(idConversa)
+                .orElseThrow(() -> new RuntimeException("Conversa não encontrada."));
+
+        if (!conversa.pertenceAo(idCliente)) {
+            throw new RuntimeException("Conversa não pertence ao cliente.");
+        }
+
+        return conversa;
     }
 
     public ServicoDTO updateConcluidoDTO(UUID id, boolean concluido) {
@@ -108,25 +126,12 @@ public class ServicoService {
     public ServicoDTO atualizarStatusDTO(UUID id, StatusServico status) {
         Servico servico = getById(id);
 
-        if (status == null) throw new RuntimeException("Status inválido");
+        if (status == null) {
+            throw new RuntimeException("Status inválido");
+        }
 
         servico.setStatus(status);
         Servico saved = servicoRepository.save(servico);
         return servicoMapper.toDTO(saved);
-    }
-
-    private String gerarResumoSimples(List<Mensagem> msgs) {
-        int start = Math.max(0, msgs.size() - 30);
-        StringBuilder sb = new StringBuilder();
-
-        for (int i = start; i < msgs.size(); i++) {
-            Mensagem m = msgs.get(i);
-            String remetente = (m.getRemetente() == null) ? "desconhecido" : m.getRemetente();
-            String texto = (m.getConteudo_texto() == null) ? "" : m.getConteudo_texto();
-            sb.append(remetente).append(": ").append(texto).append("\n");
-        }
-
-        String textoFinal = sb.toString();
-        return textoFinal.length() > 2500 ? textoFinal.substring(0, 2500) + "..." : textoFinal;
     }
 }
