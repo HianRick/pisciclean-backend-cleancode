@@ -8,7 +8,7 @@ import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.entities.Cliente;
 import com.example.backend_piscina.mappers.ClienteMapper;
 import com.example.backend_piscina.repositories.ClienteRepository;
-
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -52,7 +52,7 @@ public class ClienteService {
                 .map(clienteMapper::toLoginDTO);
     }
 
-    public ClienteCadastroDTO cadastrarCliente(ClienteCadastroDTO dto) {
+    public ClienteCadastroOutputDTO cadastrarCliente(ClienteCadastroDTO dto) {
         if (dto.login() == null || dto.senha() == null) {
             throw new IllegalArgumentException("Login e senha são obrigatórios");
         }

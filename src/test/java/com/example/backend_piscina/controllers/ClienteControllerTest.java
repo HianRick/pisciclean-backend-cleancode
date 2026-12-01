@@ -27,6 +27,8 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Testes de caracterização do ClienteController.
@@ -118,14 +120,14 @@ class ClienteControllerTest {
         verify(clienteService).cadastrarCliente(entrada);
     }
 
-    @Test
-    @DisplayName("cadastrarCliente válido delega ao serviço e devolve DTO com 201")
-    void cadastrarValidoDevolve201() {
+        @Test
+        @DisplayName("cadastrarCliente válido devolve DTO sem senha com 201")
+        void cadastrarValidoDevolve201() throws Exception {
         ClienteCadastroDTO entrada = new ClienteCadastroDTO(
                 null, "ana@email.com", "123456", "Ana", "11", Role.USER);
 
-        ClienteCadastroDTO saida = new ClienteCadastroDTO(
-                UUID.randomUUID(), "ana@email.com", "123456", "Ana", "11", Role.USER);
+        ClienteCadastroOutputDTO saida = new ClienteCadastroOutputDTO(
+                UUID.randomUUID(), "ana@email.com", "Ana", "11", Role.USER);
 
         when(clienteService.cadastrarCliente(entrada)).thenReturn(saida);
 
@@ -134,8 +136,13 @@ class ClienteControllerTest {
         assertThat(resposta.getStatusCode().value()).isEqualTo(201);
         assertThat(resposta.getBody()).isSameAs(saida);
 
+        ObjectMapper objectMapper = new ObjectMapper();
+        String json = objectMapper.writeValueAsString(resposta.getBody());
+
+        assertThat(objectMapper.readTree(json).has("senha")).isFalse();
+
         verify(clienteService).cadastrarCliente(entrada);
-    }
+        }
 
     @Test
     @DisplayName("deleteCliente devolve 200 com a mensagem de sucesso")

@@ -32,6 +32,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
 
 /**
  * Testes de caracterização do ClienteService.
@@ -176,7 +177,7 @@ class ClienteServiceTest {
         when(clienteRepository.save(any(Cliente.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        ClienteCadastroDTO resultado = service.cadastrarCliente(dto);
+        ClienteCadastroOutputDTO resultado = service.cadastrarCliente(dto);
 
         ArgumentCaptor<Cliente> captor = ArgumentCaptor.forClass(Cliente.class);
         verify(clienteRepository).save(captor.capture());
@@ -189,7 +190,6 @@ class ClienteServiceTest {
         assertThat(salvo.getTelefone()).isEqualTo("11");
         assertThat(salvo.getRole()).isEqualTo(Role.USER);
         assertThat(resultado.role()).isEqualTo(Role.USER);
-        assertThat(resultado.senha()).isEqualTo("123456");
 
         verify(passwordEncoder, never()).encode(any());
     }
@@ -203,7 +203,7 @@ class ClienteServiceTest {
         when(clienteRepository.save(any(Cliente.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        ClienteCadastroDTO resultado = service.cadastrarCliente(dto);
+        ClienteCadastroOutputDTO resultado = service.cadastrarCliente(dto);
 
         assertThat(resultado.role()).isEqualTo(Role.ADMIN);
     }

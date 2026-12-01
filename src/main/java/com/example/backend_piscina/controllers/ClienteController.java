@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
 import com.example.backend_piscina.dtos.ClienteCadastroDTO;
 import com.example.backend_piscina.dtos.ClienteDTO;
 import com.example.backend_piscina.dtos.ClienteLoginDTO;
@@ -58,7 +58,7 @@ public class ClienteController {
             @RequestBody ClienteCadastroDTO dto) {
 
         try {
-            ClienteCadastroDTO salvo = clienteService.cadastrarCliente(dto);
+            ClienteCadastroOutputDTO salvo = clienteService.cadastrarCliente(dto);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
 

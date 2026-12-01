@@ -1,6 +1,7 @@
 package com.example.backend_piscina.mappers;
 
 import com.example.backend_piscina.dtos.ClienteCadastroDTO;
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
 import com.example.backend_piscina.dtos.ClienteLoginDTO;
 import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.entities.Cliente;
@@ -30,11 +31,10 @@ public class ClienteMapper {
         return cliente;
     }
 
-    public ClienteCadastroDTO toCadastroDTO(Cliente cliente) {
-        return new ClienteCadastroDTO(
+    public ClienteCadastroOutputDTO toCadastroDTO(Cliente cliente) {
+        return new ClienteCadastroOutputDTO(
                 cliente.getIdCliente(),
                 cliente.getLogin(),
-                cliente.getSenha(),
                 cliente.getName(),
                 cliente.getTelefone(),
                 cliente.getRole()

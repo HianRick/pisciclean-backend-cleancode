@@ -3,6 +3,7 @@ package com.example.backend_piscina.mappers;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.backend_piscina.dtos.ClienteCadastroDTO;
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
 import com.example.backend_piscina.dtos.ClienteLoginDTO;
 import com.example.backend_piscina.dtos.ClienteOutputDTO;
 import com.example.backend_piscina.entities.Cliente;
@@ -62,16 +63,15 @@ class ClienteMapperTest {
     }
 
     @Test
-    @DisplayName("toCadastroDTO preserva os campos do cadastro")
+    @DisplayName("toCadastroDTO copia os campos do cadastro sem expor a senha")
     void toCadastroDtoCopiaCampos() {
         UUID id = UUID.randomUUID();
         Cliente cliente = criarCliente(id);
 
-        ClienteCadastroDTO dto = mapper.toCadastroDTO(cliente);
+        ClienteCadastroOutputDTO dto = mapper.toCadastroDTO(cliente);
 
         assertThat(dto.idCliente()).isEqualTo(id);
         assertThat(dto.login()).isEqualTo("ana@email.com");
-        assertThat(dto.senha()).isEqualTo("segredo");
         assertThat(dto.name()).isEqualTo("Ana");
         assertThat(dto.telefone()).isEqualTo("11999990000");
         assertThat(dto.role()).isEqualTo(Role.USER);
