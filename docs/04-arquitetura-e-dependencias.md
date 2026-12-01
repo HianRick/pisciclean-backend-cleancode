@@ -2,60 +2,37 @@
 
 ## 1. Organização arquitetural
 
-O backend do Pisciclean foi desenvolvido utilizando Spring
-Boot, com uma arquitetura organizada em camadas.
+O backend do Pisciclean foi desenvolvido utilizando Spring Boot, com uma arquitetura organizada em camadas.
 
-Desde a versão original, o projeto apresentava uma divisão
-entre controllers, services, repositories, entities, DTOs
-e mappers.
+Na versão original, algumas responsabilidades estavam distribuídas de maneira inadequada entre as classes, ocasionando duplicação de código, acoplamento excessivo e dificuldades de manutenção.
 
-Entretanto, algumas responsabilidades estavam distribuídas
-de maneira inadequada entre essas camadas, ocasionando
-duplicação de código, acoplamento excessivo e dificuldades
-de manutenção.
+As refatorações buscaram melhorar a organização interna do sistema, preservando sua arquitetura original.
 
-As refatorações realizadas buscaram melhorar a organização
-interna do sistema, sem substituir sua arquitetura original.
-
-Também foram realizados ajustes complementares durante
-os code reviews, buscando melhorar a legibilidade,
-o encapsulamento e a segurança dos dados retornados
-pela aplicação.
-
-## 2. Responsabilidades das camadas
+### Responsabilidades das camadas
 
 | Camada | Responsabilidade |
 |---|---|
 | Controllers | Receber requisições HTTP, delegar operações e retornar respostas. |
-| Services | Processar as regras de negócio e coordenar as operações da aplicação. |
+| Services | Processar regras de negócio e coordenar as operações da aplicação. |
 | Repositories | Realizar operações de persistência e consulta ao banco de dados. |
 | Entities | Representar as entidades do domínio e seus relacionamentos. |
-| DTOs | Transferir dados entre as camadas e representar entradas e saídas da API. |
+| DTOs | Representar os dados transferidos entre as camadas e as entradas e saídas da API. |
 | Mappers | Realizar conversões entre entidades e DTOs. |
 | Componentes auxiliares | Executar responsabilidades específicas extraídas dos serviços. |
 
-## 3. Arquitetura antes das refatorações
+## 2. Arquitetura antes das refatorações
 
-Na versão original, foram identificados problemas na
-distribuição das responsabilidades entre as classes.
-
-Entre os principais problemas estavam:
+Os principais problemas arquiteturais identificados foram:
 
 - Acesso direto do ClienteController ao ClienteRepository.
-- Operações de mensagens distribuídas entre ConversaService
-  e MensagemService.
-- Conversões de entidades para DTOs realizadas manualmente
-  em diferentes classes.
+- Operações de mensagens distribuídas entre dois serviços.
+- Conversões de entidades para DTOs duplicadas.
 - Concentração da geração de resumos no ServicoService.
 - Navegação direta pelos relacionamentos das entidades.
-- Dependências injetadas que não eram utilizadas.
-- Utilização direta da entidade Cliente nas entradas
-  e respostas da operação de cadastro.
+- Dependências sem utilização.
+- Utilização direta da entidade Cliente nas entradas e respostas do cadastro.
 
-### 3.1 Diagrama da arquitetura original
-
-O diagrama apresenta as principais dependências envolvidas
-nos problemas identificados durante o diagnóstico.
+### 2.1 Diagrama da arquitetura original
 
 ```mermaid
 flowchart TD
@@ -137,39 +114,17 @@ flowchart TD
     linkStyle 5 stroke:#c62828,stroke-width:3px
 ```
 
-Os elementos destacados representam os principais pontos
-de concentração de responsabilidades e acoplamento
-identificados no diagnóstico.
+Os elementos destacados representam os principais pontos de acoplamento e concentração de responsabilidades identificados no diagnóstico.
 
-O diagrama é uma representação simplificada das
-dependências relevantes às refatorações, não incluindo
-todos os relacionamentos existentes no projeto.
+O diagrama apresenta um recorte das dependências relevantes às refatorações, não incluindo todos os relacionamentos existentes no projeto.
 
-## 4. Arquitetura após as refatorações
+## 3. Arquitetura após as refatorações
 
-Após as refatorações, as responsabilidades foram
-reorganizadas entre os componentes existentes.
+As responsabilidades foram reorganizadas entre os componentes existentes, com a introdução de novos DTOs, do enum Role e do componente ResumoChatGenerator.
 
-Também foram introduzidos novos elementos para melhorar
-a representação dos dados e a separação das operações.
+A arquitetura em camadas foi preservada.
 
-As principais alterações foram:
-
-- Remoção da dependência direta do ClienteRepository
-  no ClienteController.
-- Transferência das operações de login e cadastro
-  para o ClienteService.
-- Centralização das operações de mensagens no MensagemService.
-- Centralização das conversões nos mappers.
-- Extração da geração de resumos para ResumoChatGenerator.
-- Encapsulamento da validação de propriedade das conversas.
-- Criação de DTOs específicos para as operações de cadastro
-  e login.
-- Separação dos DTOs de entrada e saída do cadastro.
-- Criação do enum Role.
-- Remoção de dependências e métodos sem utilização.
-
-### 4.1 Diagrama da arquitetura refatorada
+### 3.1 Diagrama da arquitetura refatorada
 
 ```mermaid
 flowchart TD
@@ -276,68 +231,43 @@ flowchart TD
     style CM fill:#e8f5e9,stroke:#2e7d32,color:#222
 ```
 
-Os elementos destacados representam componentes criados
-ou diretamente relacionados à reorganização das
-responsabilidades.
+Os elementos destacados representam componentes criados ou diretamente relacionados à reorganização das responsabilidades.
 
-A arquitetura refatorada mantém a divisão original em
-camadas, mas melhora a distribuição das operações e
-a direção das dependências nos pontos analisados.
+As setas indicam relações de dependência ou utilização entre os componentes. Os diagramas não representam exclusivamente dependências injetadas por construtor.
 
-O ClienteCadastroOutputDTO foi incorporado durante
-o code review do PR #11, complementando a separação
-das responsabilidades entre as camadas e evitando
-a exposição da senha na resposta do cadastro.
+## 4. Principais alterações arquiteturais
 
-Assim como o diagrama original, esta representação
-apresenta um recorte das principais dependências,
-não correspondendo a um levantamento completo de
-todos os relacionamentos existentes.
+### 4.1 Direção das dependências — ClienteController
 
-## 5. Direção das dependências
+Na versão original, o ClienteController dependia diretamente do ClienteService e do ClienteRepository, realizando operações de persistência e autenticação.
 
-### 5.1 Antes das refatorações
-
-O ClienteController dependia diretamente tanto do
-ClienteService quanto do ClienteRepository.
+Após a refatoração, essas operações passaram a ser delegadas ao ClienteService.
 
 ```mermaid
 flowchart LR
-    A[ClienteController] --> B[ClienteService]
-    A --> C[ClienteRepository]
-    B --> C
+    subgraph Antes
+        A[ClienteController] --> B[ClienteService]
+        A --> C[ClienteRepository]
+        B --> C
+    end
+
+    subgraph Depois
+        D[ClienteController] --> E[ClienteService]
+        E --> F[ClienteRepository]
+        E --> G[ClienteMapper]
+    end
 
     linkStyle 1 stroke:#c62828,stroke-width:3px
 ```
 
-Essa estrutura permitia que o controller realizasse
-operações de persistência sem passar pela camada
-responsável pelas regras de negócio.
-
-Trecho original:
+Antes:
 
 ```java
 private final ClienteService clienteService;
 private final ClienteRepository clienteRepository;
 ```
 
-O controller realizava diretamente as consultas de
-autenticação e a persistência dos dados de cadastro.
-
-### 5.2 Após as refatorações
-
-As operações de cadastro e autenticação foram
-transferidas para o ClienteService.
-
-```mermaid
-flowchart LR
-    A[ClienteController] --> B[ClienteService]
-    B --> C[ClienteRepository]
-    B --> D[ClienteMapper]
-```
-
-O controller passou a possuir somente uma dependência
-injetada.
+Depois:
 
 ```java
 private final ClienteService clienteService;
@@ -347,43 +277,29 @@ public ClienteController(ClienteService clienteService) {
 }
 ```
 
-Dessa forma, o acesso à persistência relacionado às
-operações de clientes passou a ser intermediado
-pelo serviço.
+A alteração reduziu de duas para uma as dependências injetadas no controller, eliminando seu acesso direto à camada de persistência.
 
-Essa alteração está relacionada ao smell CS-08
-(Inappropriate Intimacy).
+**Smell relacionado:** CS-08 — Inappropriate Intimacy.
 
-### 5.3 Separação dos dados de entrada e saída
+**Evidência:** [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11).
 
-Na versão original, a entidade Cliente era utilizada
-diretamente como entrada e resposta da operação
-de cadastro.
+### 4.2 Separação dos DTOs de entrada e saída
 
-Além de aumentar o acoplamento entre a API e o modelo
-de persistência, essa abordagem permitia o retorno
-de informações que não deveriam ser disponibilizadas
-ao consumidor da API.
+A entidade Cliente era utilizada diretamente como entrada e resposta da operação de cadastro.
 
-Durante a refatoração, foram introduzidos DTOs
-específicos para as operações de cadastro e login.
-
-No code review do PR #11, foi identificado que o DTO
-inicialmente utilizado na resposta do cadastro ainda
-continha a senha do cliente.
-
-Para solucionar esse problema, foi criado o
-ClienteCadastroOutputDTO.
+Após as refatorações, foram introduzidos DTOs específicos para representar os dados de cada operação.
 
 | Componente | Responsabilidade |
 |---|---|
-| `ClienteCadastroDTO` | Representar os dados recebidos na requisição de cadastro. |
+| `ClienteCadastroDTO` | Representar os dados recebidos no cadastro. |
 | `ClienteCadastroOutputDTO` | Representar os dados retornados após o cadastro, sem incluir a senha. |
-| `ClienteLoginRequestDTO` | Representar os dados recebidos na operação de autenticação. |
-| `ClienteLoginDTO` | Representar os dados retornados pela operação de autenticação. |
+| `ClienteLoginRequestDTO` | Representar os dados recebidos na autenticação. |
+| `ClienteLoginDTO` | Representar os dados retornados pela autenticação. |
 | `ClienteMapper` | Realizar as conversões entre entidades e DTOs. |
 
-O DTO de saída do cadastro possui a seguinte estrutura:
+Durante o code review do PR #11, a exposição da senha na resposta do cadastro foi identificada como um problema bloqueante.
+
+A criação do ClienteCadastroOutputDTO permitiu separar os dados recebidos daqueles disponibilizados na resposta da API.
 
 ```java
 public record ClienteCadastroOutputDTO(
@@ -396,15 +312,11 @@ public record ClienteCadastroOutputDTO(
 }
 ```
 
-Dessa forma, a representação dos dados retornados pela
-API não depende diretamente dos atributos existentes
-na entidade de persistência.
-
-### 5.4 Fluxo da operação de cadastro
+#### Fluxo do cadastro após a refatoração
 
 ```mermaid
 flowchart TD
-    A[Requisicao HTTP POST /cliente]
+    A[Requisicao POST /cliente]
     B[ClienteCadastroDTO]
     C[ClienteController]
     D[ClienteService]
@@ -416,198 +328,92 @@ flowchart TD
     J[ClienteCadastroOutputDTO]
     K[Resposta HTTP 201 sem senha]
 
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
+    A --> B --> C --> D --> E --> F --> G
     G --> H
-    G --> I
-    I --> J
-    J --> K
-
-    style J fill:#e8f5e9,stroke:#2e7d32,color:#222
-    style K fill:#e8f5e9,stroke:#2e7d32,color:#222
+    G --> I --> J --> K
 ```
 
-A operação de cadastro passou a delegar a validação,
-conversão e persistência ao ClienteService.
+Essa organização separa as responsabilidades de comunicação HTTP, validação, conversão e persistência.
 
-```java
-public ClienteCadastroOutputDTO cadastrarCliente(
-        ClienteCadastroDTO dto) {
+A remoção da senha da resposta representa uma alteração intencional no contrato original da API. Os demais problemas relacionados ao armazenamento de senhas e à autenticação permaneceram fora do escopo.
 
-    if (dto.login() == null || dto.senha() == null) {
-        throw new IllegalArgumentException(
-                "Login e senha são obrigatórios");
-    }
+**Evidências:**
 
-    Cliente cliente = clienteMapper.toEntity(dto);
-    Cliente salvo = clienteRepository.save(cliente);
+- [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
+- [Comentário bloqueante do code review](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11#discussion_r4747353882)
+- [Commit da correção](https://github.com/HianRick/pisciclean-backend-cleancode/commit/140c6f4)
 
-    return clienteMapper.toCadastroDTO(salvo);
-}
-```
+### 4.3 Centralização das conversões nos mappers
 
-O ClienteController permanece responsável pelo recebimento
-da requisição e pela definição da resposta HTTP.
+A construção de ClienteOutputDTO era realizada manualmente em diferentes classes.
 
-Essa organização melhora a separação das responsabilidades
-e permite testar cada componente de maneira isolada.
-
-A remoção da senha da resposta representa uma correção
-pontual de segurança e uma alteração intencional
-no contrato original da API.
-
-A forma de armazenamento das senhas e os demais problemas
-de autenticação permaneceram fora do escopo.
-
-**Evidência:**
-
-[PR #11 — Desacoplamento do ClienteController e introdução do enum Role](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
-
-## 6. Centralização das conversões nos mappers
-
-Na versão original, a construção de ClienteOutputDTO
-era realizada em diferentes classes.
+Após a refatoração, as conversões foram centralizadas no ClienteMapper.
 
 ```mermaid
 flowchart TD
-    A[ConversaService] --> D[Conversao manual]
-    B[ConversaMapper] --> E[Conversao manual]
-    C[ServicoMapper] --> F[Conversao manual]
+    subgraph Antes
+        A[ConversaService] --> D[Conversao manual]
+        B[ConversaMapper] --> E[Conversao manual]
+        C[ServicoMapper] --> F[Conversao manual]
 
-    D --> G[ClienteOutputDTO]
-    E --> G
-    F --> G
+        D --> G[ClienteOutputDTO]
+        E --> G
+        F --> G
+    end
+
+    subgraph Depois
+        H[ConversaService] --> K[ClienteMapper]
+        I[ConversaMapper] --> K
+        J[ServicoMapper] --> K
+        L[ClienteService] --> K
+
+        K --> M[ClienteOutputDTO]
+        K --> N[ClienteCadastroOutputDTO]
+    end
 ```
 
-Essa duplicação fazia com que uma alteração na
-representação dos dados do cliente exigisse modificações
-em diferentes pontos do código.
-
-Após a refatoração, as conversões foram centralizadas
-no ClienteMapper.
-
-```mermaid
-flowchart TD
-    A[ConversaService] --> D[ClienteMapper]
-    B[ConversaMapper] --> D
-    C[ServicoMapper] --> D
-    E[ClienteService] --> D
-
-    D --> F[ClienteOutputDTO]
-    D --> G[ClienteCadastroOutputDTO]
-```
-
-O método responsável pela conversão dos dados gerais
-do cliente é:
+As classes passaram a reutilizar o componente responsável pelas conversões.
 
 ```java
-public ClienteOutputDTO toOutputDTO(Cliente cliente) {
-    return new ClienteOutputDTO(
-            cliente.getIdCliente(),
-            cliente.getLogin(),
-            cliente.getName(),
-            cliente.getTelefone()
-    );
-}
+private final ClienteMapper clienteMapper;
 ```
 
-Para a operação de cadastro, foi implementada uma
-conversão específica:
+Essa alteração reduz a quantidade de pontos que precisam ser modificados quando a representação dos dados do cliente é alterada.
 
-```java
-public ClienteCadastroOutputDTO toCadastroDTO(
-        Cliente cliente) {
-
-    return new ClienteCadastroOutputDTO(
-            cliente.getIdCliente(),
-            cliente.getLogin(),
-            cliente.getName(),
-            cliente.getTelefone(),
-            cliente.getRole()
-    );
-}
-```
-
-Essa reorganização reduz a quantidade de pontos
-que precisam ser modificados quando ocorre uma
-alteração nos dados expostos pelos DTOs.
-
-A existência de diferentes DTOs permite representar
-os dados necessários a cada operação, evitando
-a utilização indiscriminada da entidade de persistência.
-
-Durante o code review do PR #8, também foi ajustada
-a organização interna do ConversaMapper, buscando
-maior consistência na disposição dos atributos,
-construtores e métodos.
-
-**Smells relacionados:**
-
-- CS-04 — Shotgun Surgery.
-- CS-05 — Duplicate Code.
-
-**Técnicas aplicadas:**
-
-- Move Method.
-- Reutilização de métodos existentes.
+**Smells relacionados:** CS-04 — Shotgun Surgery e CS-05 — Duplicate Code.
 
 **Evidências:**
 
 - [PR #8 — Centralização dos mappers](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8)
 - [PR #11 — Separação dos DTOs](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
 
-## 7. Separação das operações de mensagens
+### 4.4 Centralização das operações de mensagens
 
-As operações de criação e listagem de mensagens
-estavam distribuídas entre duas classes:
+As operações relacionadas à criação e listagem de mensagens estavam distribuídas entre ConversaService e MensagemService.
 
-- ConversaService.
-- MensagemService.
-
-Essa distribuição gerava duplicação de responsabilidades
-e diferenças nas interfaces utilizadas para operações
-semelhantes.
-
-### 7.1 Antes
+Após a refatoração, o MensagemService passou a concentrar as operações de mensagens, enquanto o ConversaService passou a concentrar as operações de conversas.
 
 ```mermaid
 flowchart TD
-    A[ConversaController] --> B[ConversaService]
-    C[MensagemController] --> D[MensagemService]
+    subgraph Antes
+        A[ConversaController] --> B[ConversaService]
+        C[MensagemController] --> D[MensagemService]
 
-    B --> E[Criar mensagens]
-    B --> F[Listar mensagens]
+        B --> E[Criar e listar mensagens]
+        D --> F[Criar e listar mensagens]
+    end
 
-    D --> G[Criar mensagens]
-    D --> H[Listar mensagens]
+    subgraph Depois
+        G[ConversaController] --> H[ConversaService]
+        G --> I[MensagemService]
+        J[MensagemController] --> I
+
+        H --> K[Operacoes de conversas]
+        I --> L[Operacoes de mensagens]
+    end
 ```
 
-### 7.2 Depois
-
-```mermaid
-flowchart TD
-    A[ConversaController] --> B[ConversaService]
-    A --> D[MensagemService]
-    C[MensagemController] --> D
-
-    B --> E[Criar e listar conversas]
-
-    D --> F[Criar mensagens]
-    D --> G[Listar mensagens]
-```
-
-O MensagemService passou a concentrar as operações
-relacionadas às mensagens.
-
-O ConversaService passou a concentrar as operações
-relacionadas às conversas.
-
-Também foi criado o record MensagemInput para agrupar
-os parâmetros necessários à criação de mensagens.
+Também foi criado o record MensagemInput para agrupar os parâmetros necessários à criação de mensagens.
 
 ```java
 public record MensagemInput(
@@ -620,169 +426,75 @@ public record MensagemInput(
 }
 ```
 
-O trecho apresenta a estrutura do record, omitindo
-as implementações auxiliares.
+Os métodos auxiliares foram implementados considerando os apontamentos do SonarQube relacionados ao atributo `byte[]`.
 
-A implementação dos métodos equals, hashCode e toString
-foi realizada considerando os apontamentos do SonarQube
-relacionados à utilização de um array dentro do record.
+A busca e a validação da propriedade das conversas também foram centralizadas no método `buscarConversaDoCliente`.
 
-Também foram adicionados testes específicos para
-validar esses comportamentos.
+As diferenças de comportamento entre os endpoints foram preservadas para evitar alterações funcionais fora do escopo.
 
-As diferenças de comportamento entre os endpoints
-existentes foram preservadas, incluindo o tratamento
-de imagens e as validações de propriedade das conversas.
+**Smells relacionados:** CS-03 — Alternative Classes with Different Interfaces e CS-05 — Duplicate Code.
 
-### 7.3 Centralização das validações
+**Evidência:** [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9).
 
-Durante o code review, foi identificada a repetição
-da lógica responsável por buscar uma conversa
-e validar sua propriedade.
+### 4.5 Extração de responsabilidades do ServicoService
 
-Essa responsabilidade foi centralizada em um método
-auxiliar denominado buscarConversaDoCliente.
+O ServicoService concentrava operações de criação, consulta e atualização de solicitações, além da validação de conversas e geração de resumos.
 
-A alteração complementou a reorganização das operações
-de mensagens e reduziu a duplicação de código
-dentro do serviço.
-
-Posteriormente, com a criação do método pertenceAo
-na entidade Conversa, a validação passou a utilizar
-uma operação que representa diretamente a intenção
-do comportamento.
-
-**Smells relacionados:**
-
-- CS-03 — Alternative Classes with Different Interfaces.
-- CS-05 — Duplicate Code.
-- CS-09 — Message Chains.
-
-**Técnicas aplicadas:**
-
-- Move Method.
-- Rename Method.
-- Introduce Parameter Object.
-- Extract Method.
-
-**Evidência:**
-
-[PR #9 — Unificação dos serviços de mensagens](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9)
-
-## 8. Extração de responsabilidades do ServicoService
-
-Na versão original, o ServicoService concentrava
-diferentes responsabilidades:
-
-- Criação de solicitações.
-- Consulta de serviços.
-- Atualização de status.
-- Validação de propriedade das conversas.
-- Geração de resumos do chatbot.
-
-A geração de resumos foi identificada como uma
-responsabilidade que poderia ser extraída para
-um componente específico.
-
-### 8.1 Antes
+A geração dos resumos foi transferida para o componente ResumoChatGenerator.
 
 ```mermaid
 flowchart TD
-    A[ServicoService] --> B[Criacao de solicitacoes]
-    A --> C[Consulta de servicos]
-    A --> D[Atualizacao de status]
-    A --> E[Validacao de conversas]
-    A --> F[Geracao de resumo]
+    subgraph Antes
+        A[ServicoService]
+        A --> B[Operacoes de solicitacoes]
+        A --> C[Validacao de conversas]
+        A --> D[Geracao de resumo]
+    end
+
+    subgraph Depois
+        E[ServicoService]
+        E --> F[Operacoes de solicitacoes]
+        E --> G[Conversa.pertenceAo]
+        E --> H[ResumoChatGenerator]
+        H --> I[Geracao de resumo]
+    end
 ```
 
-### 8.2 Depois
+O novo componente não possui dependências injetadas e recebe os dados necessários por parâmetro.
 
-```mermaid
-flowchart TD
-    A[ServicoService] --> B[Criacao de solicitacoes]
-    A --> C[Consulta de servicos]
-    A --> D[Atualizacao de status]
-    A --> E[Coordenacao da validacao]
-    A --> F[ResumoChatGenerator]
-
-    E --> G[Conversa.pertenceAo]
-    F --> H[Geracao de resumo]
-```
-
-Foi criado o componente ResumoChatGenerator, responsável
-pela geração do resumo textual das conversas.
-
-O componente não acessa diretamente os repositories,
-recebendo os dados necessários por meio dos parâmetros
-de seu método.
-
-O ServicoService utiliza o novo componente por
-injeção de dependência.
+O ServicoService passou a utilizar o componente por injeção de dependência.
 
 ```java
 private final ResumoChatGenerator resumoChatGenerator;
 ```
 
-Também foram extraídos métodos auxiliares para vincular
-conversas às solicitações e validar sua propriedade.
+Também foram extraídos métodos auxiliares e utilizadas constantes simbólicas para representar os limites e textos empregados na geração dos resumos.
 
-A quantidade de dependências do ServicoService aumentou
-com a inclusão do novo componente, mas a responsabilidade
-pela geração dos resumos deixou de estar concentrada
-na classe.
+A quantidade de dependências injetadas no ServicoService aumentou de cinco para seis. Entretanto, a alteração melhorou a coesão e a separação de responsabilidades.
 
-Portanto, essa alteração representa principalmente
-uma melhoria de coesão e separação de responsabilidades,
-e não uma redução numérica das dependências desse serviço.
-
-### 8.3 Padronização das constantes
-
-Durante a extração da geração de resumos, os limites
-utilizados pelo componente foram representados por
-constantes simbólicas.
-
-Durante o code review do PR #10, também foi sugerida
-a substituição de textos fixos por constantes,
-resultando na criação de:
-
-- `REMETENTE_DESCONHECIDO`.
-- `SUFIXO_TRUNCAMENTO`.
-
-Essas alterações melhoram a legibilidade e a organização
-do componente, evitando a utilização direta de
-valores cujo significado poderia não estar evidente.
-
-O comportamento da geração dos resumos foi preservado.
+Portanto, essa refatoração não representa uma redução numérica do acoplamento do serviço.
 
 **Smell relacionado:** CS-01 — Large Class.
 
-**Técnicas aplicadas:**
+**Evidência:** [PR #10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10).
 
-- Extract Class.
-- Move Method.
-- Extract Method.
-- Replace Magic Number with Symbolic Constant.
+### 4.6 Encapsulamento dos relacionamentos
 
-**Evidência:**
+Antes das refatorações, os serviços navegavam pela estrutura interna da entidade Conversa para validar sua propriedade.
 
-[PR #10 — Reorganização das responsabilidades dos serviços](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10)
-
-## 9. Encapsulamento dos relacionamentos entre entidades
-
-Antes das refatorações, os serviços precisavam navegar
-pela estrutura interna da entidade Conversa para
-validar se ela pertencia a determinado cliente.
-
-### Antes
+Antes:
 
 ```java
 conversa.getCliente().getIdCliente().equals(idCliente);
 ```
 
-### Depois
+Depois:
 
-A validação passou a ser disponibilizada por um
-método da própria entidade Conversa.
+```java
+conversa.pertenceAo(idCliente);
+```
+
+Implementação na entidade:
 
 ```java
 public boolean pertenceAo(UUID idCliente) {
@@ -790,49 +502,27 @@ public boolean pertenceAo(UUID idCliente) {
 }
 ```
 
-Os serviços passaram a utilizar:
+A alteração encapsula a navegação entre os objetos, reduzindo o conhecimento que os serviços precisam ter sobre a estrutura interna das entidades.
 
-```java
-conversa.pertenceAo(idCliente);
-```
+**Smell relacionado:** CS-09 — Message Chains.
 
-Essa alteração encapsula a navegação entre os objetos
-e reduz o conhecimento que os serviços precisam ter
-sobre a estrutura interna das entidades.
+**Evidência:** [PR #10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10).
 
-```mermaid
-flowchart LR
-    subgraph Antes
-        A[Service] --> B[Conversa]
-        B --> C[Cliente]
-        C --> D[IdCliente]
-    end
+### 4.7 Demais alterações estruturais
 
-    subgraph Depois
-        E[Service] --> F[Conversa.pertenceAo]
-        F --> G[Validacao interna]
-    end
-```
+| Alteração | Smell relacionado | Benefício | PR |
+|---|---|---|---|
+| Remoção de métodos e dependências sem utilização | Dead Code | Redução de elementos desnecessários. | [#7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) |
+| Remoção de comentários obsoletos | Comments | Melhoria da legibilidade. | [#7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) |
+| Criação do enum Role | Primitive Obsession | Representação explícita e restrita dos papéis dos clientes. | [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) |
 
-A responsabilidade pela identificação da propriedade
-da conversa permanece associada à entidade que
-possui os dados necessários para essa validação.
+Os detalhes das técnicas utilizadas e dos trechos antes e depois estão disponíveis em [Análise de Code Smells](01-analise-de-smells.md).
 
-**Smells relacionados:**
+## 5. Injeção de dependências
 
-- CS-09 — Message Chains.
-- CS-05 — Duplicate Code.
+O projeto utiliza injeção de dependências por construtor, permitindo que o Spring gerencie a criação e disponibilização dos componentes.
 
-**Técnica aplicada:** Hide Delegate.
-
-## 10. Injeção de dependências
-
-O projeto utiliza injeção de dependências por construtor,
-permitindo que o Spring gerencie a criação e a
-disponibilização dos componentes.
-
-Essa abordagem evita que os serviços precisem
-instanciar diretamente suas dependências.
+Essa prática já estava presente na versão original e foi preservada durante as refatorações.
 
 Exemplo do ClienteService:
 
@@ -848,70 +538,33 @@ public ClienteService(
 }
 ```
 
-As dependências são declaradas como atributos finais,
-atribuídos durante a construção do objeto.
-
-### 10.1 Benefícios
-
 | Benefício | Impacto |
 |---|---|
 | Dependências explícitas | Facilita a identificação dos componentes utilizados por cada classe. |
-| Testabilidade | Permite substituir dependências por mocks durante os testes. |
-| Organização | Evita a criação direta de componentes dentro dos serviços. |
-| Manutenção | Facilita alterações na implementação dos componentes. |
-| Imutabilidade das referências | Evita a substituição das dependências após a construção do objeto. |
+| Testabilidade | Permite substituir dependências por mocks. |
+| Organização | Evita a instanciação direta de componentes nos serviços. |
+| Manutenção | Facilita alterações nas implementações. |
+| Referências finais | Impede a substituição das referências após a construção do objeto. |
 
-A injeção de dependências já estava presente na versão
-original e foi mantida durante as refatorações.
+### 5.1 Injeção e inversão de dependências
 
-Também foi utilizada nos componentes reorganizados
-e nas novas dependências entre os mappers.
+A injeção de dependências é o mecanismo utilizado para disponibilizar os componentes necessários ao funcionamento de uma classe.
 
-### 10.2 Injeção de dependências e inversão de dependências
+O princípio da inversão de dependências estabelece que módulos de alto nível devem depender de abstrações, evitando dependência direta de detalhes de implementação.
 
-A injeção de dependências é um mecanismo utilizado
-para disponibilizar os componentes necessários
-ao funcionamento de uma classe.
+No projeto, os serviços utilizam as interfaces dos repositories disponibilizadas pelo Spring Data JPA.
 
-O princípio da inversão de dependências, por sua vez,
-estabelece que módulos de alto nível não devem
-depender diretamente de detalhes de implementação,
-priorizando abstrações quando apropriado.
+Entretanto, a utilização de injeção por construtor não significa, isoladamente, que todos os componentes atendam integralmente ao princípio da inversão de dependências.
 
-No projeto, a utilização das interfaces dos repositories
-permite que os serviços dependam dos contratos
-de persistência disponibilizados pelo Spring Data JPA.
+As refatorações buscaram melhorar os relacionamentos existentes sem introduzir abstrações desnecessárias.
 
-Entretanto, a utilização de injeção por construtor
-não significa, isoladamente, que todos os componentes
-atendam integralmente ao princípio da inversão
-de dependências.
+## 6. Dependências circulares
 
-As refatorações buscaram melhorar os relacionamentos
-existentes sem introduzir abstrações desnecessárias
-ou substituir completamente a arquitetura original.
+Dependências circulares ocorrem quando dois ou mais componentes dependem uns dos outros, direta ou indiretamente, formando um ciclo.
 
-## 11. Dependências circulares
+Nos principais relacionamentos analisados durante as refatorações, não foram identificados ciclos entre os componentes injetados.
 
-Dependências circulares ocorrem quando duas ou mais
-classes dependem umas das outras direta ou indiretamente,
-formando um ciclo.
-
-Exemplo ilustrativo:
-
-```mermaid
-flowchart LR
-    A[Componente A] --> B[Componente B]
-    B --> A
-```
-
-Nos principais relacionamentos analisados durante
-as refatorações, não foram identificados ciclos
-de dependências entre os componentes injetados.
-
-Por exemplo, ServicoMapper e ConversaMapper passaram
-a depender de ClienteMapper, sem que ClienteMapper
-dependa desses dois componentes.
+Por exemplo, ServicoMapper e ConversaMapper passaram a depender de ClienteMapper, sem estabelecer dependências inversas.
 
 ```mermaid
 flowchart TD
@@ -919,13 +572,9 @@ flowchart TD
     B[ConversaMapper] --> C
 ```
 
-A centralização das operações de mensagens também
-foi realizada sem criar uma dependência mútua
-entre ConversaService e MensagemService.
+A centralização das operações de mensagens também não introduziu uma dependência mútua entre ConversaService e MensagemService.
 
-O teste de carregamento do contexto do Spring Boot
-auxilia na identificação de problemas na criação
-e na injeção dos componentes.
+O carregamento do contexto do Spring Boot foi validado pelo teste:
 
 ```java
 @SpringBootTest
@@ -938,18 +587,15 @@ class BackendPiscinaApplicationTests {
 }
 ```
 
-A utilização do perfil de testes com H2 permite
-validar o carregamento do contexto sem depender
-de uma instância externa do PostgreSQL.
+Na validação final, esse teste foi executado com sucesso utilizando o banco H2.
 
-Entretanto, esse teste não substitui uma análise
-automatizada completa das dependências entre todas
-as classes e pacotes.
+Entretanto, o carregamento do contexto não substitui uma análise automatizada completa das dependências entre todas as classes e pacotes.
 
-## 12. Métricas de acoplamento
+**Situação:** nenhum ciclo identificado nos relacionamentos analisados, sem comprovação automatizada da ausência global de ciclos.
 
-Para avaliar as alterações estruturais, foram
-consideradas as seguintes métricas:
+## 7. Métricas de acoplamento
+
+Foram consideradas as seguintes métricas para a avaliação das alterações estruturais:
 
 | Métrica | Descrição |
 |---|---|
@@ -963,29 +609,23 @@ A instabilidade pode ser calculada pela fórmula:
 I = Fan-out / (Fan-in + Fan-out)
 ```
 
-Valores próximos de zero indicam maior estabilidade
-estrutural, enquanto valores próximos de um indicam
-maior dependência de outros componentes, considerando
-o recorte analisado.
+Valores próximos de zero indicam maior estabilidade estrutural, enquanto valores próximos de um indicam maior dependência de outros componentes, considerando o recorte analisado.
 
-### 12.1 Comparação das dependências injetadas
+### 7.1 Comparação das dependências injetadas
 
-Foi realizada uma comparação manual das dependências
-injetadas por construtor nos componentes selecionados.
+Foi realizada uma comparação manual das dependências injetadas por construtor nos componentes selecionados.
 
 | Componente | Antes | Depois | Observação |
 |---|---:|---:|---|
 | ClienteController | 2 | 1 | Remoção da dependência direta do ClienteRepository. |
 | ClienteService | 3 | 3 | Manutenção das dependências necessárias. |
-| ServicoService | 5 | 6 | Inclusão do ResumoChatGenerator para separar responsabilidades. |
-| ClienteMapper | 0 | 0 | Componente responsável pelas conversões de clientes. |
+| ServicoService | 5 | 6 | Inclusão do ResumoChatGenerator. |
+| ClienteMapper | 0 | 0 | Componente responsável pelas conversões. |
 | ResumoChatGenerator | Não existia | 0 | Componente criado sem dependências injetadas. |
 
-Essa comparação representa uma medida parcial de
-fan-out baseada nas dependências injetadas, não
-incluindo todos os tipos referenciados pelas classes.
+Essa comparação representa uma medida parcial de fan-out, considerando somente as dependências injetadas, sem contabilizar todos os tipos referenciados pelas classes.
 
-### 12.2 Análise localizada do acoplamento
+### 7.2 Indicadores estruturais
 
 | Indicador | Antes | Depois |
 |---|---:|---:|
@@ -993,64 +633,29 @@ incluindo todos os tipos referenciados pelas classes.
 | Dependências diretas do ClienteController com repositories | 1 | 0 |
 | Serviços responsáveis pelas operações de mensagens | 2 | 1 |
 | Componentes específicos para geração de resumos | 0 | 1 |
-| Representação do papel do cliente por enum | Não | Sim |
+| Representação dos papéis por enum | Não | Sim |
 | DTOs específicos de entrada e saída do cadastro | Não | Sim |
 | Retorno direto da entidade no cadastro | Sim | Não |
 
-A quantidade de dependências injetadas no
-ClienteController foi reduzida em 50%.
+A quantidade de dependências injetadas no ClienteController foi reduzida em 50%, eliminando seu acesso direto à persistência.
 
-Além disso, foi eliminada a dependência direta entre
-o ClienteController e a camada de persistência.
+No ServicoService, o aumento de dependências foi acompanhado pela extração de uma responsabilidade, proporcionando maior coesão.
 
-A separação dos DTOs de cadastro também reduziu
-a dependência da representação externa dos dados
-em relação à estrutura da entidade Cliente.
+### 7.3 Limitações da medição
 
-### 12.3 Interpretação dos resultados
+Não foi utilizada uma ferramenta específica para calcular automaticamente fan-in, fan-out e instabilidade de todas as classes.
 
-A redução de dependências não foi utilizada como
-único critério de qualidade arquitetural.
+Por esse motivo, não foram atribuídos valores globais de instabilidade à arquitetura.
 
-No caso do ServicoService, por exemplo, a inclusão
-do ResumoChatGenerator aumentou a quantidade de
-dependências injetadas.
+A análise considera os relacionamentos diretamente envolvidos nas refatorações e seus impactos na coesão, no acoplamento e na separação de responsabilidades.
 
-Entretanto, essa alteração permitiu retirar uma
-responsabilidade da classe, melhorando sua coesão
-e facilitando a manutenção da lógica de geração
-de resumos.
+## 8. Impacto na testabilidade
 
-Portanto, a avaliação considerou tanto a quantidade
-quanto a finalidade das dependências existentes.
+A reorganização das responsabilidades facilitou o isolamento dos componentes durante os testes automatizados.
 
-### 12.4 Limitações da medição
+### 8.1 ClienteController
 
-Não foi utilizada uma ferramenta específica para
-calcular automaticamente fan-in, fan-out e instabilidade
-de todas as classes do projeto.
-
-As medições apresentadas foram realizadas por inspeção
-das dependências estruturais dos componentes envolvidos
-nas refatorações.
-
-Por esse motivo, não foram atribuídos valores globais
-de instabilidade à arquitetura.
-
-A análise considera as mudanças localizadas e seus
-impactos na separação de responsabilidades, coesão
-e acoplamento.
-
-## 13. Impacto na testabilidade
-
-A reorganização das responsabilidades facilitou
-o isolamento dos componentes durante a implementação
-dos testes automatizados.
-
-### 13.1 ClienteController
-
-Antes das refatorações, os testes do ClienteController
-precisavam simular duas dependências:
+Antes da refatoração, os testes precisavam simular o ClienteService e o ClienteRepository.
 
 ```java
 @Mock
@@ -1060,16 +665,7 @@ private ClienteService clienteService;
 private ClienteRepository clienteRepository;
 ```
 
-O controller era instanciado da seguinte forma:
-
-```java
-controller = new ClienteController(
-        clienteService,
-        clienteRepository);
-```
-
-Após a refatoração, somente o ClienteService precisa
-ser simulado.
+Após a refatoração, somente o ClienteService precisa ser simulado.
 
 ```java
 @Mock
@@ -1080,94 +676,59 @@ private ClienteService clienteService;
 controller = new ClienteController(clienteService);
 ```
 
-As regras de cadastro e autenticação passaram a ser
-testadas no ClienteServiceTest, enquanto o
-ClienteControllerTest passou a concentrar a verificação
-dos retornos HTTP e da delegação das operações.
+O ClienteControllerTest passou a concentrar a verificação dos retornos HTTP e da delegação das operações.
 
-Durante o code review do PR #11, os testes também
-foram atualizados para utilizar ClienteCadastroOutputDTO.
+As regras de cadastro e autenticação passaram a ser testadas no ClienteServiceTest.
 
-A representação JSON do objeto retornado pelo controller
-passou a ser verificada com Jackson, garantindo que
-o campo senha não esteja presente na resposta testada.
+### 8.2 Demais componentes
 
-### 13.2 ClienteService
+| Componente | Impacto na testabilidade | Testes relacionados |
+|---|---|---|
+| ClienteService | Permite testar cadastro e autenticação sem depender do controller ou do PostgreSQL. | `ClienteServiceTest` |
+| ClienteMapper | Permite validar as conversões de forma isolada. | `ClienteMapperTest` |
+| MensagemService | Centraliza os testes das operações de mensagens. | `MensagemServiceTest` |
+| MensagemInput | Permite testar a representação e comparação dos dados de entrada. | `MensagemInputTest` |
+| ResumoChatGenerator | Permite exercitar a geração de resumos sem acesso direto aos repositories. | `ServicoServiceTest` |
+| Mappers | Permite validar as conversões sem depender da camada web ou da persistência. | Testes dos mappers |
 
-As operações de login e cadastro podem ser testadas
-diretamente na camada de serviços, utilizando
-Mockito para simular o repository.
+Durante o code review do PR #11, os testes também foram adaptados para verificar a ausência da senha na representação JSON retornada pelo cadastro.
 
-Isso permite verificar o comportamento dessas operações
-sem depender do controller ou de uma instância
-real do PostgreSQL.
+### 8.3 Indicadores finais de cobertura
 
-A utilização de DTOs específicos também permite
-validar os dados retornados pelo serviço sem expor
-diretamente a entidade de persistência.
+| Pacote | Instruções | Linhas | Branches |
+|---|---:|---:|---:|
+| Controllers | 45% | 59,2% | 0% |
+| Services | 99% | 99,3% | 94% |
+| Mappers | 100% | 100% | 100% |
+| **Cobertura geral** | **91%** | **90,9%** | **86%** |
 
-### 13.3 ResumoChatGenerator
+Na validação final, foram executados 80 testes, sem falhas, erros ou testes ignorados.
 
-A extração da geração de resumos criou um componente
-que recebe os dados necessários por parâmetro e não
-possui dependências injetadas.
+Os resultados demonstram que as camadas de serviços e mappers, diretamente envolvidas nas principais refatorações, foram amplamente exercitadas pelos testes.
 
-Essa característica permite testar a lógica de geração
-de resumos isoladamente, sem simular repositories.
+A cobertura não comprova, isoladamente, a ausência de defeitos ou problemas arquiteturais.
 
-Durante as refatorações, o comportamento da geração
-de resumos permaneceu protegido pelos testes de
-ServicoServiceTest.
+**Evidências:**
 
-### 13.4 Mappers
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Resultado final dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
+- [Cobertura de Testes](02-cobertura-de-testes.md)
 
-A centralização das conversões permite verificar
-os dados retornados pelos DTOs em testes específicos
-dos mappers.
+## 9. Organização das dependências externas
 
-Dessa forma, as regras de conversão podem ser validadas
-sem depender dos controllers ou do banco de dados.
+As dependências do backend são gerenciadas pelo Maven. As ferramentas de desenvolvimento relacionadas aos hooks e à validação de commits são gerenciadas pelo npm.
 
-Os testes do ClienteMapper foram adaptados para
-considerar as conversões relacionadas ao novo DTO
-de saída do cadastro.
-
-### 13.5 Indicadores de cobertura
-
-| Pacote | Cobertura de instruções após as refatorações |
-|---|---:|
-| Services | 99% |
-| Mappers | 100% |
-
-Os resultados demonstram que as camadas diretamente
-envolvidas nas principais alterações estruturais
-foram amplamente exercitadas pelos testes.
-
-Os valores correspondem às medições realizadas
-após as cinco refatorações estruturais, antes dos
-ajustes complementares e da validação final.
-
-Os detalhes das medições estão disponíveis em
-[Cobertura de Testes](02-cobertura-de-testes.md).
-
-## 14. Organização das dependências externas
-
-As dependências externas do backend são gerenciadas
-por meio do Maven, enquanto as ferramentas relacionadas
-aos hooks e à validação de commits são gerenciadas
-pelo npm.
-
-| Dependência ou grupo | Gerenciador | Finalidade | Ambiente |
+| Dependência ou ferramenta | Gerenciador | Finalidade | Ambiente |
 |---|---|---|---|
 | Spring Web | Maven | Disponibilização da API REST. | Aplicação |
 | Spring Data JPA | Maven | Persistência de dados. | Aplicação |
 | Spring Security | Maven | Recursos de segurança. | Aplicação |
 | PostgreSQL Driver | Maven | Comunicação com o PostgreSQL. | Aplicação |
-| Jackson | Maven, gerenciamento do Spring Boot | Serialização e desserialização de dados JSON. | Aplicação e testes |
+| Jackson | Maven | Serialização e desserialização JSON. | Aplicação e testes |
 | H2 | Maven | Banco de dados em memória. | Testes |
 | Spring Boot Starter Test | Maven | Testes com JUnit, Mockito e AssertJ. | Testes |
-| JaCoCo | Maven Plugin | Medição de cobertura. | Qualidade |
-| Checkstyle | Maven Plugin | Verificação de padrões de código. | Qualidade |
+| JaCoCo | Maven Plugin | Medição da cobertura. | Qualidade |
+| Checkstyle | Maven Plugin | Verificação dos padrões de código. | Qualidade |
 | OWASP Dependency Check | Maven Plugin | Análise de vulnerabilidades em dependências. | Qualidade |
 | Husky | npm | Gerenciamento dos hooks do Git. | Desenvolvimento |
 | Commitlint | npm | Validação das mensagens de commit. | Desenvolvimento e CI |
@@ -1178,116 +739,69 @@ Arquivos de gerenciamento:
 - [package.json](../package.json)
 - [package-lock.json](../package-lock.json)
 
-As dependências relacionadas aos testes possuem
-configuração específica para esse ambiente.
+A inclusão do H2 não substituiu o PostgreSQL na execução normal da aplicação.
 
-A inclusão do H2 não substituiu o PostgreSQL na
-execução normal da aplicação.
+### 9.1 Consulta das dependências
 
-### 14.1 Consulta das dependências
-
-A árvore de dependências do Maven pode ser consultada
-por meio do comando:
+A árvore de dependências diretas e transitivas do Maven pode ser consultada com:
 
 ```powershell
 .\mvnw.cmd dependency:tree
 ```
 
-Esse comando permite identificar as dependências
-diretas e transitivas utilizadas no projeto.
+As dependências npm instaladas podem ser consultadas com:
 
-### 14.2 Dependências no ambiente de integração contínua
+```powershell
+npm ls --depth=0
+```
 
-O GitHub Actions foi integrado ao projeto por meio
-do PR #15.
+### 9.2 Dependências na integração contínua
 
-O workflow utiliza Java e Maven para executar
-a compilação e os testes, além de Node.js e npm
-para realizar a validação das mensagens de commit.
+O GitHub Actions utiliza Java 17 e Maven para compilação e testes, além de Node.js 20 e npm para validar as mensagens de commit.
 
-A utilização do Maven Wrapper e do package-lock.json
-auxilia na reprodução das configurações utilizadas
-durante as verificações.
+O Maven Wrapper e o package-lock.json auxiliam na reprodução do ambiente.
 
-O banco H2 permite executar os testes de contexto
-sem disponibilizar uma instância externa do PostgreSQL.
+O H2 permite executar os testes de contexto sem disponibilizar uma instância externa do PostgreSQL.
 
-A configuração do CI está disponível no arquivo:
+O OWASP Dependency Check permanece configurado, mas sua execução é ignorada no CI.
 
-[.github/workflows/ci.yml](../.github/workflows/ci.yml)
+**Evidências:**
 
-Os detalhes das ferramentas e do pipeline estão
-disponíveis em [Ferramentas de Qualidade](03-ferramentas.md).
+- [PR #15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15)
+- [Workflow de CI](../.github/workflows/ci.yml)
+- [Ferramentas de Qualidade](03-ferramentas.md)
 
-## 15. Resumo das alterações estruturais
+## 10. Limitações e decisões arquiteturais
 
-| Alteração | Smell relacionado | Benefício |
-|---|---|---|
-| Remoção do acesso direto ao repository no ClienteController | Inappropriate Intimacy | Redução do acoplamento entre as camadas web e de persistência. |
-| Centralização das conversões nos mappers | Shotgun Surgery e Duplicate Code | Redução da duplicação e dos pontos de alteração. |
-| Centralização das operações de mensagens | Alternative Classes with Different Interfaces | Organização das responsabilidades relacionadas às mensagens. |
-| Extração do ResumoChatGenerator | Large Class | Melhoria da coesão e separação de responsabilidades. |
-| Criação de Conversa.pertenceAo | Message Chains | Encapsulamento dos relacionamentos entre entidades. |
-| Criação do enum Role | Primitive Obsession | Representação explícita e restrita dos papéis dos clientes. |
-| Remoção de métodos e dependências sem utilização | Dead Code | Redução de elementos desnecessários. |
-| Remoção de comentários obsoletos | Comments | Melhoria da legibilidade. |
-| Centralização das validações de propriedade | Duplicate Code | Reutilização da lógica de validação. |
-| Separação dos DTOs de entrada e saída do cadastro | Complemento ao tratamento de Inappropriate Intimacy | Separação da representação dos dados e eliminação da exposição da senha na resposta. |
-
-As refatorações mantiveram a arquitetura em camadas,
-buscando melhorar a organização interna do backend
-sem realizar uma reestruturação arquitetural completa.
-
-## 16. Limitações e decisões arquiteturais
-
-As alterações foram direcionadas aos problemas
-identificados durante o diagnóstico inicial.
-
-Não foi realizada uma migração para outro padrão
-arquitetural, nem uma substituição dos frameworks
-e tecnologias utilizados pelo projeto.
-
-Algumas características foram mantidas para preservar
-o escopo, a compatibilidade e os contratos existentes.
+As alterações foram direcionadas aos problemas identificados no diagnóstico, sem realizar uma substituição completa da arquitetura ou das tecnologias existentes.
 
 | Característica | Decisão |
 |---|---|
 | Arquitetura em camadas | Mantida e reorganizada nos pontos identificados. |
-| Banco PostgreSQL | Mantido como banco de dados da aplicação. |
+| PostgreSQL | Mantido como banco de dados da aplicação. |
 | H2 | Utilizado exclusivamente no ambiente de testes. |
-| Quantidade de dependências do ServicoService | Mantida a injeção explícita das dependências necessárias, incluindo o novo componente de resumos. |
-| Estrutura do ServicoDTO | Mantida para preservar a representação dos dados. |
-| Nomenclatura da entidade Mensagem | Mantida para evitar alterações nos contratos existentes. |
-| Métodos de consulta dos repositories | Mantidas as convenções de consultas derivadas do Spring Data JPA. |
+| Dependências do ServicoService | Mantida a injeção explícita das dependências necessárias. |
+| Estrutura do ServicoDTO | Preservada para manter a representação dos dados. |
+| Nomenclatura da entidade Mensagem | Mantida para preservar os contratos existentes. |
+| Métodos de consulta dos repositories | Mantidas as convenções do Spring Data JPA. |
 | Autenticação e autorização | Reestruturação completa fora do escopo. |
-| Resposta do cadastro | Alterada intencionalmente para remover a exposição da senha. |
+| Resposta do cadastro | Alterada intencionalmente para remover a senha. |
 
-As características relacionadas às violações remanescentes
-do Checkstyle foram encaminhadas para tratamento
-por meio de supressões específicas e justificadas
-no PR #16.
+As características relacionadas às 13 violações remanescentes do Checkstyle receberam supressões justificadas no PR #16.
 
-As supressões não representam alterações estruturais
-na arquitetura, mas exceções justificadas às regras
-de qualidade configuradas.
+Na validação final, foram registradas zero violações não suprimidas, com o Checkstyle configurado em modo bloqueante.
 
-Os resultados finais dessa configuração deverão
-ser confirmados na validação definitiva do projeto.
+As supressões não representam alterações estruturais na arquitetura nem a eliminação dos respectivos problemas.
 
-A existência de melhorias na arquitetura não significa
-que todos os problemas funcionais, estruturais e
-de segurança da aplicação tenham sido eliminados.
-
-As limitações conhecidas estão registradas no
-[Diagnóstico inicial](../DIAGNOSTICO.md) e no
-[Changelog](../CHANGELOG.md).
+As limitações funcionais e de segurança permanecem registradas no [Diagnóstico](../DIAGNOSTICO.md) e no [Changelog](../CHANGELOG.md).
 
 ## Evidências
 
 ### Código-fonte
 
-- [Código original](https://github.com/HianRick/pisciclean-backend-cleancode/tree/original)
-- [Código refatorado](https://github.com/HianRick/pisciclean-backend-cleancode/tree/main)
+- [Versão original](https://github.com/HianRick/pisciclean-backend-cleancode/tree/original)
+- [Versão refatorada](https://github.com/HianRick/pisciclean-backend-cleancode/tree/main)
+- [Comparação entre original e main](https://github.com/HianRick/pisciclean-backend-cleancode/compare/original...main)
 - [Controllers](../src/main/java/com/example/backend_piscina/controllers/)
 - [Services](../src/main/java/com/example/backend_piscina/services/)
 - [Repositories](../src/main/java/com/example/backend_piscina/repositories/)
@@ -1297,30 +811,32 @@ As limitações conhecidas estão registradas no
 
 ### Componentes relacionados às refatorações
 
-- [ClienteController](../src/main/java/com/example/backend_piscina/controllers/ClienteController.java)
-- [ClienteService](../src/main/java/com/example/backend_piscina/services/ClienteService.java)
-- [ClienteMapper](../src/main/java/com/example/backend_piscina/mappers/ClienteMapper.java)
-- [ConversaService](../src/main/java/com/example/backend_piscina/services/ConversaService.java)
-- [MensagemService](../src/main/java/com/example/backend_piscina/services/MensagemService.java)
-- [ServicoService](../src/main/java/com/example/backend_piscina/services/ServicoService.java)
-- [Conversa](../src/main/java/com/example/backend_piscina/entities/Conversa.java)
-- [Role](../src/main/java/com/example/backend_piscina/entities/enums/Role.java)
-- [MensagemInput](../src/main/java/com/example/backend_piscina/dtos/MensagemInput.java)
-- [ClienteCadastroDTO](../src/main/java/com/example/backend_piscina/dtos/ClienteCadastroDTO.java)
-- [ClienteCadastroOutputDTO](../src/main/java/com/example/backend_piscina/dtos/ClienteCadastroOutputDTO.java)
-- [ClienteLoginRequestDTO](../src/main/java/com/example/backend_piscina/dtos/ClienteLoginRequestDTO.java)
+| Componente | Código-fonte |
+|---|---|
+| ClienteController | [ClienteController.java](../src/main/java/com/example/backend_piscina/controllers/ClienteController.java) |
+| ClienteService | [ClienteService.java](../src/main/java/com/example/backend_piscina/services/ClienteService.java) |
+| ClienteMapper | [ClienteMapper.java](../src/main/java/com/example/backend_piscina/mappers/ClienteMapper.java) |
+| ConversaService | [ConversaService.java](../src/main/java/com/example/backend_piscina/services/ConversaService.java) |
+| MensagemService | [MensagemService.java](../src/main/java/com/example/backend_piscina/services/MensagemService.java) |
+| ServicoService | [ServicoService.java](../src/main/java/com/example/backend_piscina/services/ServicoService.java) |
+| Conversa | [Conversa.java](../src/main/java/com/example/backend_piscina/entities/Conversa.java) |
+| Role | [Role.java](../src/main/java/com/example/backend_piscina/entities/enums/Role.java) |
+| MensagemInput | [MensagemInput.java](../src/main/java/com/example/backend_piscina/dtos/MensagemInput.java) |
+| ClienteCadastroDTO | [ClienteCadastroDTO.java](../src/main/java/com/example/backend_piscina/dtos/ClienteCadastroDTO.java) |
+| ClienteCadastroOutputDTO | [ClienteCadastroOutputDTO.java](../src/main/java/com/example/backend_piscina/dtos/ClienteCadastroOutputDTO.java) |
+| ClienteLoginRequestDTO | [ClienteLoginRequestDTO.java](../src/main/java/com/example/backend_piscina/dtos/ClienteLoginRequestDTO.java) |
 
-### Branches e Pull Requests
+### Pull Requests
 
-| Refatoração | Branch | Pull Request |
-|---|---|---|
-| Remoção de código morto | [Branch 007](https://github.com/HianRick/pisciclean-backend-cleancode/tree/refactor/007-dead-code-comments) | [PR #7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) |
-| Centralização dos mappers | [Branch 008](https://github.com/HianRick/pisciclean-backend-cleancode/tree/refactor/008-centraliza-mappers) | [PR #8](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8) |
-| Unificação dos serviços de mensagens | [Branch 009](https://github.com/HianRick/pisciclean-backend-cleancode/tree/refactor/009-unifica-mensagens) | [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) |
-| Reorganização das responsabilidades | [Branch 010](https://github.com/HianRick/pisciclean-backend-cleancode/tree/refactor/010-servico-responsabilidades) | [PR #10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) |
-| Desacoplamento do controller | [Branch 011](https://github.com/HianRick/pisciclean-backend-cleancode/tree/refactor/011-desacopla-controller) | [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) |
-
-[Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
+| PR | Alteração |
+|---|---|
+| [#7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) | Remoção de código morto e dependências sem utilização. |
+| [#8](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8) | Centralização das conversões nos mappers. |
+| [#9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Unificação dos serviços de mensagens. |
+| [#10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) | Extração de responsabilidades e encapsulamento. |
+| [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Desacoplamento do controller, enum Role e separação dos DTOs. |
+| [#15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Configuração da integração contínua. |
+| [#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) | Supressões justificadas do Checkstyle. |
 
 ### Testes automatizados
 
@@ -1330,74 +846,62 @@ As limitações conhecidas estão registradas no
 - [ConversaServiceTest](../src/test/java/com/example/backend_piscina/services/ConversaServiceTest.java)
 - [MensagemServiceTest](../src/test/java/com/example/backend_piscina/services/MensagemServiceTest.java)
 - [Testes dos mappers](../src/test/java/com/example/backend_piscina/mappers/)
+- [Teste de contexto](../src/test/java/com/example/backend_piscina/BackendPiscinaApplicationTests.java)
+
+### Relatórios finais
+
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Relatório final do Checkstyle](evidencias/07-validacao-final/checkstyle-summary.png)
+- [Resultado do build e dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
+- [Evidências das refatorações](evidencias/)
 
 ### Comandos de validação
 
-Execução dos testes:
+Executar os testes:
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
-Verificação do carregamento do contexto:
+Verificar o carregamento do contexto:
 
 ```powershell
 .\mvnw.cmd test "-Dtest=BackendPiscinaApplicationTests"
 ```
 
-Consulta das dependências Maven:
+Consultar as dependências Maven:
 
 ```powershell
 .\mvnw.cmd dependency:tree
 ```
 
-Validação completa:
+Executar a validação completa:
 
 ```powershell
-.\mvnw.cmd clean test jacoco:report checkstyle:check
+.\mvnw.cmd clean verify "-Ddependency-check.skip=true"
 ```
 
-Validação utilizada no CI:
-
-```powershell
-.\mvnw.cmd -B verify "-Ddependency-check.skip=true"
-```
-
-### Relatórios e documentação complementar
+### Documentação complementar
 
 - [Diagnóstico inicial](../DIAGNOSTICO.md)
-- [Análise de Smells](01-analise-de-smells.md)
+- [Análise de Code Smells](01-analise-de-smells.md)
 - [Cobertura de Testes](02-cobertura-de-testes.md)
 - [Ferramentas de Qualidade](03-ferramentas.md)
 - [Organização do Repositório](05-repositorio.md)
 - [Changelog](../CHANGELOG.md)
-- [Evidências das refatorações](evidencias/)
-- [Workflow de integração contínua](../.github/workflows/ci.yml)
 
 ## Roteiro de 1 minuto
 
-O backend do Pisciclean já possuía uma arquitetura
-organizada em camadas, porém algumas responsabilidades
-estavam distribuídas de maneira inadequada.
+O backend do Pisciclean já possuía uma arquitetura em camadas, porém algumas responsabilidades estavam distribuídas de maneira inadequada.
 
-Durante as refatorações, centralizamos as conversões
-nos mappers, unificamos as operações de mensagens
-e extraímos a geração de resumos para um componente
-específico.
+Durante as refatorações, centralizamos as conversões nos mappers, unificamos as operações de mensagens e extraímos a geração de resumos para um componente específico.
 
-Também removemos o acesso direto do ClienteController
-ao repository, fazendo com que as operações de cadastro
-e autenticação fossem delegadas ao ClienteService.
+Também eliminamos o acesso direto do ClienteController ao repository, reduzindo suas dependências injetadas de duas para uma.
 
-Com isso, reduzimos de duas para uma as dependências
-injetadas no controller e facilitamos o isolamento
-das classes durante os testes.
+Além disso, separamos os DTOs de entrada e saída do cadastro, corrigindo a exposição da senha na resposta da API.
 
-Além disso, separamos os DTOs de entrada e saída
-do cadastro, corrigindo a exposição da senha na
-resposta da API.
+Essas alterações melhoraram a separação de responsabilidades e facilitaram o isolamento dos componentes durante os testes.
 
-Durante a apresentação, serão demonstrados os diagramas
-da arquitetura antes e depois, destacando a separação
-das responsabilidades, a direção das dependências
-e o impacto das alterações na testabilidade.
+Na validação final, a camada de serviços atingiu 99,3% de cobertura de linhas, enquanto os mappers atingiram 100%.
+
+As refatorações preservaram a arquitetura original, buscando melhorar sua organização, coesão e manutenibilidade.

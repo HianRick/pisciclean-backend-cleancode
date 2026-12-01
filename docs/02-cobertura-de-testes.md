@@ -2,44 +2,26 @@
 
 ## 1. Estratégia de testes
 
-Antes da realização das refatorações estruturais, foram
-implementados testes de caracterização com o objetivo de
-registrar o comportamento existente do backend do Pisciclean.
+Antes das refatorações estruturais, foram implementados testes de caracterização para registrar o comportamento existente do backend do Pisciclean e identificar possíveis regressões durante as alterações.
 
-Esses testes foram utilizados como uma rede de segurança
-durante as alterações, permitindo verificar se as
-funcionalidades existentes continuavam apresentando
-o comportamento esperado.
+Os testes foram adaptados conforme as refatorações, e novos cenários foram adicionados para validar os componentes criados e as correções realizadas durante os code reviews.
 
-Durante as refatorações, os testes foram adaptados de acordo
-com as mudanças estruturais e novos cenários foram adicionados
-para validar os componentes criados.
-
-Também foram realizadas adaptações nos testes em decorrência
-dos apontamentos identificados durante os code reviews.
-
-A meta inicial estabelecida foi atingir aproximadamente 50%
-de cobertura, priorizando as classes da camada de serviços,
-responsáveis pelas regras de negócio da aplicação.
+A meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços, responsável pelas regras de negócio da aplicação.
 
 ## 2. Frameworks e ferramentas
 
 | Ferramenta | Finalidade |
 |---|---|
-| JUnit 5 | Criação e execução dos testes automatizados. |
-| Mockito | Simulação das dependências das classes testadas, como os repositories. |
+| JUnit 5 | Implementação e execução dos testes automatizados. |
+| Mockito | Simulação das dependências das classes testadas. |
 | AssertJ | Verificação dos resultados por meio de assertions. |
-| JaCoCo | Medição da cobertura de instruções, linhas e branches. |
-| H2 | Banco de dados em memória utilizado durante os testes de contexto. |
-| Maven | Gerenciamento das dependências e execução dos testes. |
+| JaCoCo 0.8.12 | Medição da cobertura de instruções, linhas e branches. |
+| H2 | Banco de dados em memória utilizado nos testes de contexto. |
+| Maven | Gerenciamento de dependências e execução dos testes. |
 | Jackson | Serialização e verificação dos dados retornados em JSON. |
-| GitHub Actions | Automatização da execução dos testes e das verificações de qualidade. |
+| GitHub Actions | Automatização dos testes e das verificações de qualidade. |
 
-As dependências e os plugins utilizados estão configurados
-no arquivo [pom.xml](../pom.xml).
-
-A configuração da integração contínua está disponível em
-[ci.yml](../.github/workflows/ci.yml).
+As dependências e os plugins estão configurados no [pom.xml](../pom.xml).
 
 ## 3. Organização dos testes
 
@@ -47,38 +29,31 @@ Os testes estão localizados no diretório:
 
 `src/test/java/com/example/backend_piscina/`
 
-A suíte foi organizada de acordo com os pacotes e as
-responsabilidades das classes testadas.
+A suíte final está organizada em dez classes de teste.
 
-| Pacote | Classes de teste | Finalidade |
-|---|---|---|
-| `services` | `ClienteServiceTest` | Validar as operações relacionadas aos clientes. |
-| `services` | `ServicoServiceTest` | Validar a criação, consulta e atualização das solicitações de serviços. |
-| `services` | `ConversaServiceTest` | Validar as operações relacionadas às conversas. |
-| `services` | `MensagemServiceTest` | Validar o registro e a consulta de mensagens. |
-| `mappers` | `ClienteMapperTest` | Validar as conversões entre entidades e DTOs de clientes. |
-| `mappers` | `ServicoMapperTest` | Validar as conversões relacionadas aos serviços. |
-| `mappers` | `ConversaMapperTest` | Validar as conversões relacionadas às conversas. |
-| `mappers` | `MensagemMapperTest` | Validar as conversões de mensagens, incluindo imagens. |
-| `controllers` | `ClienteControllerTest` | Validar os retornos HTTP, os dados da resposta e a delegação das operações ao serviço. |
-| `dtos` | `MensagemInputTest` | Validar o comportamento do objeto utilizado na entrada de mensagens. |
-| Pacote principal | `BackendPiscinaApplicationTests` | Verificar o carregamento do contexto do Spring Boot. |
+| Pacote | Classe de teste | Testes | Finalidade |
+|---|---|---:|---|
+| `services` | `ClienteServiceTest` | 14 | Validar as operações relacionadas aos clientes. |
+| `services` | `ServicoServiceTest` | 16 | Validar solicitações, alterações de status e geração de resumos. |
+| `services` | `ConversaServiceTest` | 5 | Validar as operações relacionadas às conversas. |
+| `services` | `MensagemServiceTest` | 12 | Validar o registro e a consulta de mensagens. |
+| `mappers` | `ClienteMapperTest` | 5 | Validar as conversões de entidades e DTOs de clientes. |
+| `mappers` | `ConversaMapperTest` | 2 | Validar as conversões relacionadas às conversas. |
+| `mappers` | `MensagemMapperTest` | 4 | Validar as conversões de mensagens, incluindo imagens. |
+| `controllers` | `ClienteControllerTest` | 10 | Validar retornos HTTP, dados da resposta e delegação ao serviço. |
+| `dtos` | `MensagemInputTest` | 11 | Validar o objeto utilizado na entrada de mensagens. |
+| Pacote principal | `BackendPiscinaApplicationTests` | 1 | Verificar o carregamento do contexto do Spring Boot. |
+| **Total** | **10 classes** | **80** | — |
 
 [Código-fonte dos testes](../src/test/java/com/example/backend_piscina/)
 
 ## 4. Isolamento das dependências
 
-### 4.1 Utilização do Mockito
+### 4.1 Mockito
 
-Os testes unitários utilizam Mockito para simular as
-dependências externas das classes testadas, principalmente
-os repositories responsáveis pela comunicação com o banco
-de dados.
+Os testes unitários utilizam Mockito para simular dependências, principalmente os repositories, permitindo testar as regras de negócio sem acessar uma instância real do PostgreSQL.
 
-Dessa forma, é possível testar as regras de negócio sem
-depender de uma instância real do PostgreSQL.
-
-Exemplo de configuração utilizada no `ClienteServiceTest`:
+Exemplo de configuração do `ClienteServiceTest`:
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -102,32 +77,13 @@ class ClienteServiceTest {
 }
 ```
 
-O repository e o PasswordEncoder são simulados, enquanto
-o ClienteMapper é utilizado com sua implementação real.
+O repository e o PasswordEncoder são simulados, enquanto o ClienteMapper utiliza sua implementação real.
 
-Essa abordagem permite verificar o comportamento do serviço
-e das conversões realizadas sem acessar o banco de dados.
+### 4.2 H2
 
-### 4.2 Utilização do H2
+Na versão original, o teste `contextLoads()` dependia da disponibilidade do PostgreSQL.
 
-Na versão original, o teste `contextLoads()` dependia da
-configuração e da disponibilidade de uma instância
-do PostgreSQL.
-
-Essa dependência dificultava a execução da suíte em
-ambientes nos quais o banco não estava configurado
-ou em funcionamento.
-
-Para solucionar esse problema, foi adicionada a dependência
-H2 ao projeto e configurado um perfil específico de testes.
-
-Arquivo de configuração:
-
-[`application-test.properties`](../src/test/resources/application-test.properties)
-
-O perfil é ativado por meio da anotação
-`@ActiveProfiles("test")` na classe de teste do contexto
-do Spring Boot.
+Para eliminar essa dependência durante a execução dos testes, foi configurado o H2 com um perfil específico.
 
 ```java
 @SpringBootTest
@@ -140,106 +96,61 @@ class BackendPiscinaApplicationTests {
 }
 ```
 
-Com essa configuração, o teste de carregamento do contexto
-utiliza um banco de dados em memória.
+| Ambiente | Banco de dados ou estratégia |
+|---|---|
+| Execução da aplicação | PostgreSQL |
+| Testes de contexto | H2 em memória |
+| Testes unitários | Dependências simuladas com Mockito |
 
-O PostgreSQL permanece como banco de dados da aplicação,
-sendo o H2 utilizado exclusivamente no ambiente de testes.
+O H2 é utilizado exclusivamente no ambiente de testes, permitindo também a execução da suíte no GitHub Actions sem necessidade de configurar uma instância externa do PostgreSQL.
 
-| Ambiente | Banco de dados | Configuração |
-|---|---|---|
-| Execução da aplicação | PostgreSQL | `application.properties` |
-| Execução dos testes de contexto | H2 | `application-test.properties` |
-| Testes unitários | Dependências simuladas com Mockito | Classes de teste |
-
-Essa configuração também possibilitou a execução dos
-testes no ambiente de integração contínua sem necessidade
-de configurar um serviço externo de PostgreSQL.
+**Configuração:** [application-test.properties](../src/test/resources/application-test.properties).
 
 ## 5. Execução dos testes
 
-### 5.1 Executar a suíte completa
+### 5.1 Comandos
 
-No Windows:
+| Finalidade | Comando no Windows |
+|---|---|
+| Executar todos os testes | `.\mvnw.cmd clean test` |
+| Executar uma classe específica | `.\mvnw.cmd test "-Dtest=ClienteServiceTest"` |
+| Gerar cobertura | `.\mvnw.cmd clean test jacoco:report` |
+| Executar a validação completa | `.\mvnw.cmd clean verify "-Ddependency-check.skip=true"` |
 
-```powershell
-.\mvnw.cmd clean test
-```
-
-No Linux ou macOS:
+No Linux ou macOS, utiliza-se o Maven Wrapper:
 
 ```bash
 ./mvnw clean test
 ```
 
-### 5.2 Executar uma classe de teste específica
-
-```powershell
-.\mvnw.cmd test "-Dtest=ClienteServiceTest"
-```
-
-### 5.3 Gerar relatório de cobertura
-
-```powershell
-.\mvnw.cmd clean test jacoco:report
-```
-
-O relatório HTML é gerado no seguinte diretório:
-
-`target/site/jacoco/index.html`
-
-No Windows, o relatório pode ser aberto com o comando:
-
-```powershell
-start target/site/jacoco/index.html
-```
-
-### 5.4 Executar a validação completa
-
-```powershell
-.\mvnw.cmd clean test jacoco:report checkstyle:check
-```
-
-Esse comando permite executar os testes, gerar o relatório
-de cobertura e verificar os padrões de código definidos
-pelo Checkstyle.
-
-Os resultados individuais dos testes também são
-disponibilizados no diretório:
-
-`target/surefire-reports/`
-
-### 5.5 Executar a validação utilizada na CI
-
-No Windows:
-
-```powershell
-.\mvnw.cmd -B verify "-Ddependency-check.skip=true"
-```
-
-No Linux ou macOS:
+Para executar a validação equivalente à utilizada no CI:
 
 ```bash
 ./mvnw -B verify -Ddependency-check.skip=true
 ```
 
-O comando corresponde à validação realizada pelo job
-de build do GitHub Actions.
+O parâmetro `dependency-check.skip=true` desabilita a execução do OWASP Dependency Check nessa validação.
 
-O parâmetro `dependency-check.skip` desabilita a execução
-do OWASP Dependency Check nessa validação.
+### 5.2 Relatórios gerados
 
-## 6. Evolução da cobertura de testes
+| Relatório | Localização |
+|---|---|
+| Resultados dos testes | `target/surefire-reports/` |
+| Cobertura HTML do JaCoCo | `target/site/jacoco/index.html` |
+| Cobertura CSV do JaCoCo | `target/site/jacoco/jacoco.csv` |
+| Resultado do Checkstyle | `target/checkstyle-result.xml` |
 
-As medições iniciais foram realizadas após a implementação
-dos testes de caracterização e antes das refatorações
-estruturais.
+Para abrir o relatório de cobertura no Windows:
 
-A cada etapa, os testes foram executados novamente e os
-relatórios do JaCoCo foram utilizados para acompanhar
-a evolução da cobertura.
+```powershell
+start target/site/jacoco/index.html
+```
 
-| Etapa | Quantidade de testes | Cobertura de instruções | Cobertura de branches |
+## 6. Evolução da cobertura
+
+As medições iniciais foram realizadas após a implementação dos testes de caracterização e antes das refatorações estruturais.
+
+| Etapa | Testes | Cobertura de instruções | Cobertura de branches |
 |---|---:|---:|---:|
 | Baseline anterior às refatorações | 63 | 89% | 80% |
 | Dead Code e Comments | 59 | 90% | 82% |
@@ -247,189 +158,155 @@ a evolução da cobertura.
 | Unificação dos serviços | 70 | 90% | 86% |
 | Large Class e Message Chains | 70 | 90% | 86% |
 | Primitive Obsession e Inappropriate Intimacy | 80* | 91% | 86% |
+| Validação final | 80 | 91% | 86% |
 
-\* Quantidade prevista após a inclusão dos novos testes,
-a confirmar na execução final da suíte.
+\* Quantidade inicialmente prevista para a quinta refatoração e posteriormente confirmada na execução final.
 
-A redução inicial na quantidade de testes ocorreu devido
-à remoção de testes associados a métodos identificados
-como código morto.
+A redução inicial na quantidade de testes ocorreu devido à remoção dos testes associados a métodos identificados como código morto.
 
-Posteriormente, novos testes foram adicionados para
-validar os componentes criados e as responsabilidades
-transferidas durante as refatorações.
+Posteriormente, foram adicionados testes para validar os componentes criados e as responsabilidades transferidas.
 
-A cobertura de instruções aumentou dois pontos percentuais,
-enquanto a cobertura de branches aumentou seis pontos
-percentuais em relação ao baseline.
+### 6.1 Comparação com o baseline
 
-Os resultados apresentados correspondem às medições
-realizadas durante as refatorações estruturais, antes
-dos ajustes finais das ferramentas e das correções
-complementares solicitadas nos code reviews.
+| Indicador | Baseline | Final | Evolução |
+|---|---:|---:|---:|
+| Quantidade de testes | 63 | 80 | +17 |
+| Cobertura de instruções | 89% | 91% | +2 p.p. |
+| Cobertura de branches | 80% | 86% | +6 p.p. |
 
-## 7. Cobertura após as refatorações estruturais
+A cobertura aumentou mesmo com a remoção dos testes relacionados às funcionalidades sem utilização.
 
-### 7.1 Cobertura geral
+## 7. Resultados finais
+
+### 7.1 Execução da suíte
+
+A validação final foi realizada em 01/12/2026, utilizando o comando:
+
+```powershell
+.\mvnw.cmd clean verify "-Ddependency-check.skip=true"
+```
+
+O Maven apresentou o seguinte resultado:
+
+```text
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 80, Failures: 0, Errors: 0, Skipped: 0
+```
+
+A execução também incluiu a análise do Checkstyle e a geração do relatório do JaCoCo.
+
+```text
+[INFO] You have 0 Checkstyle violations.
+[INFO] Analyzed bundle 'backend-piscina' with 38 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time: 13.339 s
+```
 
 | Indicador | Resultado |
 |---|---:|
-| Meta inicial de cobertura | 50% |
-| Cobertura de instruções | 91% |
-| Cobertura de branches | 86% |
-| Cobertura de linhas | Aproximadamente 90,9% |
-| Quantidade de linhas | 452 |
-| Linhas não cobertas | 41 |
-| Linhas cobertas | 411 |
+| Testes executados | 80 |
+| Testes bem-sucedidos | 80 |
+| Classes de teste | 10 |
+| Falhas | 0 |
+| Erros | 0 |
+| Testes ignorados | 0 |
+| Arquivos Java compilados | 41 |
+| Classes analisadas pelo JaCoCo | 38 |
+| Violações não suprimidas do Checkstyle | 0 |
+| Tempo total do build | 13,339 segundos |
+| Resultado | BUILD SUCCESS |
 
-A cobertura de linhas foi calculada considerando a
-quantidade de linhas cobertas em relação ao total de
-linhas analisadas pelo JaCoCo.
+O teste de carregamento do contexto foi executado com o perfil `test`, utilizando o banco H2.
+
+A execução local utilizou Java 21.0.11, com compilação direcionada ao Java 17, conforme a configuração do projeto.
+
+### 7.2 Cobertura geral
+
+| Indicador | Resultado |
+|---|---:|
+| Meta inicial | Aproximadamente 50% |
+| Cobertura de instruções | 91% |
+| Cobertura de linhas | 90,9% |
+| Cobertura de branches | 86% |
+
+A cobertura de linhas é calculada pela proporção entre as linhas cobertas e o total de linhas analisadas.
+
+```text
+Cobertura de linhas = (linhas cobertas / total de linhas) × 100
+```
+
+Na medição realizada após as refatorações estruturais, foram registradas 411 linhas cobertas de um total de 452:
 
 ```text
 Cobertura de linhas = (411 / 452) × 100
 Cobertura de linhas ≈ 90,9%
 ```
 
-A cobertura obtida supera a meta inicial de aproximadamente
-50% estabelecida para o projeto.
+A cobertura final superou a meta inicial estabelecida para o projeto.
 
-### 7.2 Cobertura por pacote
+### 7.3 Cobertura por pacote
 
-| Pacote | Cobertura de instruções | Cobertura de branches |
-|---|---:|---:|
-| `controllers` | 45% | 0% |
-| `dtos` | 89% | 100% |
-| `entities` | 95% | 50% |
-| `services` | 99% | 94% |
-| `mappers` | 100% | 100% |
-| `entities.enums` | 100% | N/A |
-| Pacote principal | 92% | N/A |
-| **Total** | **91%** | **86%** |
-
-N/A indica que o JaCoCo não apresenta branches aplicáveis
-ao respectivo pacote.
-
-A camada de serviços foi priorizada por concentrar as
-regras de negócio da aplicação, atingindo 99% de cobertura
-de instruções e 94% de cobertura de branches.
-
-Os mappers atingiram 100% de cobertura de instruções
-e de branches, conforme o relatório obtido após a quinta
-refatoração estrutural.
-
-[Relatório após as refatorações](evidencias/06-controller-primitive-obsession/)
-
-### 7.3 Comparação com o baseline
-
-| Indicador | Baseline | Após as refatorações | Evolução |
+| Pacote | Instruções | Linhas | Branches |
 |---|---:|---:|---:|
-| Cobertura de instruções | 89% | 91% | +2 pontos percentuais |
-| Cobertura de branches | 80% | 86% | +6 pontos percentuais |
+| `controllers` | 45% | 59,2% | 0% |
+| `dtos` | 90% | 80,3% | 100% |
+| `entities` | 95% | 95,5% | 50% |
+| `services` | 99% | 99,3% | 94% |
+| `mappers` | 100% | 100% | 100% |
+| `entities.enums` | 100% | 100% | N/A |
+| Pacote principal | 92% | 81,8% | N/A |
+| **Total** | **91%** | **90,9%** | **86%** |
 
-O aumento da cobertura ocorreu mesmo com a remoção de
-testes associados a funcionalidades sem utilização.
+N/A indica ausência de branches aplicáveis no relatório. Os percentuais de linhas foram calculados a partir das quantidades apresentadas no JaCoCo.
 
-Os novos testes foram direcionados às responsabilidades
-transferidas e aos componentes introduzidos durante
-as refatorações.
+A camada de serviços foi priorizada por concentrar as regras de negócio, atingindo 99% de cobertura de instruções, 99,3% de linhas e 94% de branches.
 
-### 7.4 Validação final
+Os mappers atingiram 100% nos três indicadores.
 
-Após a conclusão das refatorações estruturais, foram
-realizadas alterações complementares durante os
-code reviews e a configuração das ferramentas de qualidade.
+Não existe uma classe exclusiva de testes para o ServicoMapper na suíte final. A cobertura do componente é registrada pelo JaCoCo durante a execução dos testes que o exercitam.
 
-Os indicadores definitivos deverão ser obtidos por meio
-de uma nova execução da suíte completa na versão final
-do projeto.
+**Evidências:**
 
-Os valores apresentados nas seções anteriores foram
-preservados como registros históricos das etapas
-de refatoração.
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Resultado do build e dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
 
 ## 8. Relação entre testes e refatorações
 
-Os testes de caracterização foram utilizados para proteger
-o comportamento existente durante as alterações.
-
-Além disso, novos testes foram adicionados para validar
-as responsabilidades dos componentes introduzidos.
-
 | Smell | Refatoração | Testes relacionados | Comportamento protegido |
 |---|---|---|---|
-| CS-01 — Large Class | Extração do ResumoChatGenerator e de métodos auxiliares. | `ServicoServiceTest` | Criação de solicitações, validação de conversas e geração do resumo. |
+| CS-01 — Large Class | Extração do ResumoChatGenerator e métodos auxiliares. | `ServicoServiceTest` | Criação de solicitações, validação de conversas e geração de resumos. |
 | CS-02 — Primitive Obsession | Substituição da String pelo enum Role. | `ClienteServiceTest`, `ClienteMapperTest` | Conversão e utilização dos papéis USER e ADMIN. |
-| CS-03 — Alternative Classes with Different Interfaces | Centralização das operações de mensagens no MensagemService. | `MensagemServiceTest`, `ConversaServiceTest`, `MensagemInputTest` | Criação, consulta e tratamento dos dados das mensagens. |
-| CS-04 — Shotgun Surgery | Centralização das conversões nos mappers. | `ClienteMapperTest`, `ConversaMapperTest`, `ServicoMapperTest` | Preservação dos dados retornados nos DTOs. |
-| CS-05 — Duplicate Code | Reutilização dos mappers e centralização das validações. | `MensagemMapperTest`, `MensagemServiceTest`, `ServicoServiceTest` | Conversões, tratamento de imagens e validação da propriedade das conversas. |
+| CS-03 — Alternative Classes with Different Interfaces | Centralização das operações de mensagens. | `MensagemServiceTest`, `ConversaServiceTest`, `MensagemInputTest` | Criação, consulta e tratamento dos dados das mensagens. |
+| CS-04 — Shotgun Surgery | Centralização das conversões nos mappers. | `ClienteMapperTest`, `ConversaMapperTest`, `ConversaServiceTest`, `ServicoServiceTest` | Preservação das conversões e dos dados retornados. |
+| CS-05 — Duplicate Code | Reutilização dos mappers e centralização das validações. | `MensagemMapperTest`, `MensagemServiceTest`, `ServicoServiceTest` | Conversões, imagens e propriedade das conversas. |
 | CS-06 — Dead Code | Remoção de métodos e dependências sem utilização. | Suíte de caracterização | Preservação das operações utilizadas pela aplicação. |
-| CS-07 — Comments | Remoção de comentários obsoletos. | Suíte de testes completa | Verificação de que a limpeza não introduziu regressões detectáveis pelos testes. |
-| CS-08 — Inappropriate Intimacy | Transferência do login e cadastro para o ClienteService e separação dos DTOs de entrada e saída. | `ClienteControllerTest`, `ClienteServiceTest`, `ClienteMapperTest` | Validação, persistência, retornos HTTP, conversões e ausência da senha na resposta do cadastro. |
+| CS-07 — Comments | Remoção de comentários obsoletos. | Suíte completa | Verificação de regressões após a limpeza. |
+| CS-08 — Inappropriate Intimacy | Desacoplamento do controller e separação dos DTOs. | `ClienteControllerTest`, `ClienteServiceTest`, `ClienteMapperTest` | Validações, retornos HTTP, delegação e ausência da senha na resposta do cadastro. |
 | CS-09 — Message Chains | Encapsulamento da validação de propriedade na entidade Conversa. | `MensagemServiceTest`, `ServicoServiceTest` | Verificação de que a conversa pertence ao cliente informado. |
 
-## 9. Exemplos de testes relacionados às refatorações
+Os detalhes das refatorações estão disponíveis em [Análise de Code Smells](01-analise-de-smells.md).
 
-### 9.1 CS-02 — Primitive Obsession
+## 9. Exemplos de testes
 
-Após a criação do enum Role, foram adicionados testes para
-verificar a utilização do papel padrão USER e a manutenção
-do papel ADMIN quando informado no cadastro.
+### 9.1 Primitive Obsession
 
-| Método de teste | Finalidade |
-|---|---|
-| `cadastrarClienteComRolePadrao` | Verificar a utilização de USER como papel padrão. |
-| `cadastrarClienteComRoleAdmin` | Verificar a manutenção do papel ADMIN informado. |
-| `toEntityConverteCadastro` | Verificar a conversão do papel presente no DTO para a entidade. |
-| `toCadastroDtoCopiaCampos` | Verificar a representação do papel no DTO de saída. |
-
-Exemplo:
-
-```java
-@Test
-@DisplayName("cadastrarCliente mantém o papel ADMIN informado")
-void cadastrarClienteComRoleAdmin() {
-    ClienteCadastroDTO dto = new ClienteCadastroDTO(
-            null, "admin@email.com", "123456",
-            "Admin", "11", Role.ADMIN);
-
-    when(clienteRepository.save(any(Cliente.class)))
-            .thenAnswer(invocation -> invocation.getArgument(0));
-
-    ClienteCadastroOutputDTO resultado =
-            service.cadastrarCliente(dto);
-
-    assertThat(resultado.role()).isEqualTo(Role.ADMIN);
-}
-```
-
-Esse teste registra o comportamento existente do cadastro.
-A possibilidade de informar ADMIN permanece como uma
-limitação de segurança documentada, e não como uma
-recomendação para sistemas de produção.
-
-### 9.2 CS-08 — Inappropriate Intimacy
-
-Os testes do ClienteController foram adaptados após a
-transferência das operações de cadastro e login para
-o ClienteService.
-
-O controller passou a ser testado utilizando somente
-o serviço como dependência simulada.
+Após a introdução do enum Role, foram adicionados testes para verificar o papel padrão e a conversão dos dados.
 
 | Método de teste | Comportamento verificado |
 |---|---|
-| `loginValidoDevolve200` | Retorno HTTP 200 para autenticação válida. |
-| `loginInvalidoDevolve401` | Retorno HTTP 401 para credenciais inválidas. |
-| `cadastrarSemLoginDevolve400` | Retorno HTTP 400 quando o login não é informado. |
-| `cadastrarSemSenhaDevolve400` | Retorno HTTP 400 quando a senha não é informada. |
-| `cadastrarValidoDevolve201` | Retorno HTTP 201 para cadastro realizado e ausência da senha no JSON retornado. |
-| `loginValidoDevolveDto` | Conversão dos dados retornados pelo serviço. |
-| `loginInvalidoDevolveVazio` | Ausência de resultado quando as credenciais são inválidas. |
-| `cadastrarSemLogin` | Validação da obrigatoriedade do login no serviço. |
-| `cadastrarSemSenha` | Validação da obrigatoriedade da senha no serviço. |
+| `cadastrarClienteComRolePadrao` | Utilização de USER como papel padrão. |
+| `cadastrarClienteComRoleAdmin` | Manutenção do papel ADMIN informado. |
+| `toEntityConverteCadastro` | Conversão do papel do DTO para a entidade. |
+| `toCadastroDtoCopiaCampos` | Representação do papel no DTO de saída. |
 
-Exemplo de teste do controller refatorado:
+A possibilidade de informar ADMIN durante o cadastro é um comportamento preexistente caracterizado pelos testes, permanecendo como uma limitação de segurança.
+
+### 9.2 Inappropriate Intimacy
+
+Após o desacoplamento do ClienteController, seus testes passaram a utilizar o ClienteService como dependência simulada, sem acesso direto ao repository.
+
+Exemplo:
 
 ```java
 @Test
@@ -447,229 +324,156 @@ void loginInvalidoDevolve401() {
 
     assertThat(resposta.getStatusCode().value())
             .isEqualTo(401);
+
     assertThat(resposta.getBody()).isNull();
 
     verify(clienteService).login(entrada);
 }
 ```
 
-O teste verifica o retorno HTTP e a delegação da operação
-ao serviço, sem necessidade de simular diretamente
-o repository no controller.
+O teste verifica o retorno HTTP e a delegação da operação ao serviço, demonstrando a melhoria da testabilidade do controller.
 
-### 9.3 CS-03 — Alternative Classes with Different Interfaces
+### 9.3 Alternative Classes with Different Interfaces
 
-A centralização das operações relacionadas às mensagens
-envolveu a transferência de testes anteriormente
-localizados no ConversaServiceTest para o MensagemServiceTest.
+A centralização das operações de mensagens envolveu a transferência de testes do ConversaServiceTest para o MensagemServiceTest.
 
-Também foram adicionados testes específicos para
-MensagemInput, incluindo a verificação dos métodos
-equals, hashCode e toString.
+Também foram implementados 11 testes para o record MensagemInput, incluindo verificações dos métodos `equals`, `hashCode` e `toString`.
 
-Esses testes foram necessários devido à utilização de
-um atributo do tipo byte[] no record, cuja comparação
-exige tratamento específico para considerar o conteúdo
-do array.
-
-A centralização da validação de propriedade das conversas,
-realizada durante os code reviews, também foi acompanhada
-pela execução dos testes existentes.
+Esses testes consideram o tratamento específico necessário ao atributo `byte[]`, permitindo validar a comparação pelo conteúdo do array.
 
 ### 9.4 Correção da exposição da senha no cadastro
 
-Durante o code review do PR #11, foi identificado que
-o DTO inicialmente utilizado na resposta do cadastro
-ainda continha o campo de senha.
+Durante o code review do PR #11, foi identificado que o DTO inicialmente utilizado na resposta do cadastro ainda continha o campo de senha.
 
-O apontamento foi classificado como bloqueante, sendo
-necessário corrigir o comportamento antes da integração
-da Pull Request.
+O apontamento foi classificado como bloqueante e corrigido mediante a criação do ClienteCadastroOutputDTO.
 
-Para isso, foi criado o ClienteCadastroOutputDTO,
-responsável pela representação dos dados retornados
-no cadastro, sem incluir a senha.
+Os testes do controller, serviço e mapper foram adaptados para utilizar o novo DTO.
 
-Os testes das classes ClienteController, ClienteService
-e ClienteMapper foram atualizados para utilizar o novo DTO.
-
-O teste `cadastrarValidoDevolve201` passou a verificar
-também a ausência do campo senha no JSON serializado
-a partir da resposta do controller.
-
-```java
-@Test
-@DisplayName("cadastrarCliente válido devolve DTO sem senha com 201")
-void cadastrarValidoDevolve201() throws Exception {
-    ClienteCadastroDTO entrada = new ClienteCadastroDTO(
-            null, "ana@email.com", "123456",
-            "Ana", "11", Role.USER);
-
-    ClienteCadastroOutputDTO saida =
-            new ClienteCadastroOutputDTO(
-                    UUID.randomUUID(),
-                    "ana@email.com",
-                    "Ana",
-                    "11",
-                    Role.USER);
-
-    when(clienteService.cadastrarCliente(entrada))
-            .thenReturn(saida);
-
-    ResponseEntity<?> resposta =
-            controller.cadastrarCliente(entrada);
-
-    assertThat(resposta.getStatusCode().value())
-            .isEqualTo(201);
-
-    assertThat(resposta.getBody()).isSameAs(saida);
-
-    ObjectMapper objectMapper = new ObjectMapper();
-
-    String json = objectMapper.writeValueAsString(
-            resposta.getBody());
-
-    assertThat(objectMapper.readTree(json).has("senha"))
-            .isFalse();
-
-    verify(clienteService).cadastrarCliente(entrada);
-}
-```
-
-Esse teste verifica:
+O teste `cadastrarValidoDevolve201` verifica:
 
 - A delegação da operação ao ClienteService.
 - O retorno do código HTTP 201.
 - A utilização do DTO de saída.
-- A ausência do campo senha na representação JSON.
+- A ausência do campo senha no JSON serializado.
 
-A suíte de testes foi executada com sucesso após
-a realização das alterações.
+Trecho relevante do teste:
 
-Essa correção não modificou a forma de armazenamento
-das senhas, que permanece como uma limitação conhecida
-do sistema.
+```java
+assertThat(resposta.getStatusCode().value())
+        .isEqualTo(201);
+
+assertThat(resposta.getBody()).isSameAs(saida);
+
+ObjectMapper objectMapper = new ObjectMapper();
+
+String json = objectMapper.writeValueAsString(
+        resposta.getBody());
+
+assertThat(objectMapper.readTree(json).has("senha"))
+        .isFalse();
+
+verify(clienteService).cadastrarCliente(entrada);
+```
+
+A correção foi validada pela suíte de testes e aprovada durante o code review.
 
 **Evidências:**
 
 - [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
-- [Comentário bloqueante do code review](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11#discussion_r4747353882)
+- [Comentário bloqueante](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11#discussion_r4747353882)
+- [Commit da correção — 140c6f4](https://github.com/HianRick/pisciclean-backend-cleancode/commit/140c6f4)
 
-## 10. Testes de caracterização e defeitos conhecidos
+### 9.5 Melhorias realizadas durante os code reviews
 
-Os testes de caracterização registram o comportamento
-existente da aplicação, inclusive quando esse comportamento
-apresenta defeitos funcionais ou limitações de segurança.
+| PR | Melhoria nos testes | Evidência |
+|---|---|---|
+| #3 | Encadeamento de assertions nos testes de geração de resumo. | [f0e0b06](https://github.com/HianRick/pisciclean-backend-cleancode/commit/f0e0b06) |
+| #4 | Validação do timestamp dentro do intervalo de execução da conversão. | [f8db8b0](https://github.com/HianRick/pisciclean-backend-cleancode/commit/f8db8b0) |
+| #5 | Verificação de que as mensagens não são consultadas quando a conversa não existe. | [736ec77](https://github.com/HianRick/pisciclean-backend-cleancode/commit/736ec77) |
+| #6 | Verificação da delegação da atualização ao ClienteService. | [9e92ea0](https://github.com/HianRick/pisciclean-backend-cleancode/commit/9e92ea0) |
+| #11 | Verificação da ausência da senha na resposta do cadastro. | [140c6f4](https://github.com/HianRick/pisciclean-backend-cleancode/commit/140c6f4) |
 
-Como o objetivo principal do trabalho é a refatoração,
-esses defeitos não foram corrigidos de forma indiscriminada.
+## 10. Comportamentos caracterizados e limitações funcionais
 
-| Comportamento existente | Teste ou classe relacionada |
+Os testes de caracterização registram o comportamento existente da aplicação, inclusive quando apresentam limitações funcionais ou de segurança.
+
+| Comportamento preservado | Teste relacionado |
 |---|---|
-| Armazenamento da senha em texto puro durante o cadastro | `cadastrarClienteComRolePadrao` |
-| Campos login e role invertidos na resposta da autenticação | `loginValidoDevolveDto`, `toLoginDtoCopiaCampos` |
-| Exclusão de cliente sem remoção efetiva do registro | `deleteClienteNaoApagaNada` |
-| Possibilidade de informar ADMIN durante o cadastro | `cadastrarClienteComRoleAdmin` |
-| Diferenças no tratamento de imagens e nas validações dos endpoints de mensagens | `MensagemServiceTest` |
+| Armazenamento da senha em texto puro durante o cadastro. | `cadastrarClienteComRolePadrao` |
+| Campos login e role invertidos na resposta da autenticação. | `loginValidoDevolveDto`, `toLoginDtoCopiaCampos` |
+| Exclusão de cliente sem remoção efetiva do registro. | `deleteClienteNaoApagaNada` |
+| Possibilidade de informar ADMIN durante o cadastro. | `cadastrarClienteComRoleAdmin` |
+| Diferenças no tratamento de imagens e validações entre os endpoints de mensagens. | `MensagemServiceTest` |
 
-A aprovação desses testes não significa que os comportamentos
-registrados sejam corretos do ponto de vista funcional
-ou de segurança.
-
-Eles permitem verificar se as refatorações preservaram
-os comportamentos caracterizados.
+A aprovação desses testes não significa que os comportamentos registrados estejam corretos do ponto de vista funcional ou de segurança.
 
 ### 10.1 Alterações intencionais de comportamento
 
-Embora as refatorações tenham como objetivo preservar
-as funcionalidades existentes, algumas alterações pontuais
-foram realizadas e documentadas.
-
 | Alteração | Justificativa | Validação |
 |---|---|---|
-| Introdução do enum Role | Restringir a representação dos papéis do domínio aos valores USER e ADMIN. | Testes do ClienteService e ClienteMapper. |
-| Utilização de USER quando o papel informado é nulo | Estabelecer o comportamento padrão do DTO de cadastro. | `cadastrarClienteComRolePadrao`. |
-| Remoção da senha da resposta do cadastro | Corrigir a exposição de informações sensíveis identificada no diagnóstico e no code review. | `cadastrarValidoDevolve201` e testes adaptados do serviço e mapper. |
+| Introdução do enum Role | Restringir os papéis aos valores USER e ADMIN. | Testes do ClienteService e ClienteMapper. |
+| Utilização de USER quando o papel é nulo | Estabelecer o comportamento padrão do cadastro. | `cadastrarClienteComRolePadrao` |
+| Remoção da senha da resposta do cadastro | Corrigir a exposição de informações sensíveis. | `cadastrarValidoDevolve201` e testes do serviço e mapper. |
 
-As alterações foram registradas no diagnóstico e no
-Changelog para explicitar as diferenças em relação
-à versão original.
+Essas alterações foram documentadas no [Diagnóstico](../DIAGNOSTICO.md) e no [Changelog](../CHANGELOG.md).
 
-Os demais defeitos funcionais e de segurança permaneceram
-fora do escopo das refatorações.
+## 11. Áreas não cobertas e justificativas
 
-Os detalhes dessas limitações estão disponíveis no
-[diagnóstico do projeto](../DIAGNOSTICO.md).
-
-## 11. Limitações da cobertura
-
-Embora a cobertura obtida tenha superado a meta inicial,
-algumas partes do sistema não foram completamente testadas.
+Apesar de superar a meta inicial, a suíte não contempla integralmente todas as áreas do sistema.
 
 | Área | Limitação | Justificativa |
 |---|---|---|
-| Controllers | Cobertura parcial das operações da camada web. | Priorização das regras de negócio e dos controllers diretamente envolvidos nas refatorações. |
-| Entities | Nem todos os métodos e caminhos foram exercitados. | Priorização dos comportamentos relevantes ao domínio e às refatorações. |
-| Services | Alguns caminhos condicionais permanecem sem cobertura. | A suíte foi direcionada aos comportamentos identificados no diagnóstico. |
-| Repositories | Ausência de uma suíte específica de testes de integração com PostgreSQL. | Utilização de Mockito nos testes unitários e H2 no carregamento do contexto. |
-| API REST | Ausência de testes HTTP completos para todos os endpoints. | O foco foi a caracterização das classes e das regras de negócio. |
-| Frontend | Não contemplado pela suíte de testes deste repositório. | O aplicativo mobile está fora do escopo das refatorações. |
-| Segurança | Ausência de uma suíte completa de testes de segurança. | A reestruturação da autenticação e autorização ficou fora do escopo. |
+| Controllers | Cobertura parcial da camada web e ausência de cobertura dos branches contabilizados. | Priorização das regras de negócio e do ClienteController, diretamente envolvido nas refatorações. |
+| DTOs | Alguns métodos e linhas não foram exercitados. | Priorização dos objetos relacionados às alterações estruturais. |
+| Entities | Cobertura parcial dos caminhos condicionais. | Priorização dos comportamentos relevantes ao domínio. |
+| Services | Alguns caminhos condicionais permanecem sem cobertura. | Os testes foram direcionados aos comportamentos identificados no diagnóstico. |
+| Pacote principal | Parte das linhas não foi exercitada. | O teste prioriza o carregamento do contexto da aplicação. |
+| Repositories | Ausência de suíte específica de integração com PostgreSQL. | Utilização de Mockito nos testes unitários e H2 no teste de contexto. |
+| API REST | Ausência de testes HTTP completos para todos os endpoints. | Foco na caracterização das classes e regras de negócio. |
+| Frontend | Não contemplado pela suíte. | Aplicativo mobile fora do escopo deste repositório. |
+| Segurança | Ausência de suíte completa de testes de segurança. | A reestruturação da autenticação e autorização permaneceu fora do escopo. |
 
-A verificação da ausência da senha na resposta do cadastro
-foi realizada por meio de um teste unitário do controller
-com serialização do DTO utilizando Jackson.
+A verificação da ausência da senha na resposta do cadastro foi realizada por meio de um teste unitário do controller com serialização do DTO utilizando Jackson.
 
-Essa verificação não substitui uma suíte completa de
-testes HTTP ou de segurança da aplicação.
+Essa verificação não substitui testes HTTP completos ou testes específicos de segurança.
 
-A cobertura mede a proporção de código executado durante
-os testes, mas não garante, isoladamente, a ausência
-de defeitos ou a validação de todos os comportamentos
-possíveis da aplicação.
+A cobertura mede a proporção do código executado durante os testes, mas não garante a ausência de defeitos ou a validação de todos os comportamentos possíveis.
 
-## 12. Integração dos testes com GitHub Actions
+## 12. Integração contínua
 
-A execução dos testes automatizados foi integrada
-ao GitHub Actions por meio do PR #15.
+A execução dos testes foi integrada ao GitHub Actions por meio do [PR #15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15).
 
-O workflow executa as verificações em Pull Requests
-direcionadas à branch main e em pushes realizados
-nessa branch.
+O workflow executa verificações nas Pull Requests direcionadas à main e nos pushes realizados nessa branch.
 
-O job de build utiliza o Maven Wrapper para executar
-a validação da aplicação.
+O job de build utiliza:
 
 ```bash
 ./mvnw -B verify -Ddependency-check.skip=true
 ```
 
-Entre as verificações realizadas estão:
+Essa execução contempla:
 
 - Compilação da aplicação.
 - Execução dos testes automatizados.
 - Verificação das regras do Checkstyle.
 - Geração do relatório de cobertura do JaCoCo.
 
-O relatório do JaCoCo é disponibilizado como artefato
-da execução do workflow, permitindo sua consulta
-pelos integrantes da equipe.
+O relatório de cobertura é disponibilizado como artefato da execução do workflow.
 
-A utilização do H2 no ambiente de testes possibilita
-a execução da suíte na integração contínua sem
-dependência de uma instância externa do PostgreSQL.
+O Checkstyle foi configurado em modo bloqueante, permitindo que violações não suprimidas provoquem falhas no build.
+
+O Dependency Check é ignorado nesse fluxo, portanto a aprovação do build não comprova a ausência de vulnerabilidades nas dependências.
 
 **Evidências:**
 
-- [PR #15 — Integração contínua](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15)
 - [Workflow de CI](../.github/workflows/ci.yml)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
 
 ## Evidências
 
-### Arquivos de configuração
+### Configurações e código-fonte
 
-- [pom.xml](../pom.xml)
+- [Configuração Maven](../pom.xml)
 - [Configuração do ambiente de testes](../src/test/resources/application-test.properties)
 - [Código-fonte dos testes](../src/test/java/com/example/backend_piscina/)
 - [Workflow de integração contínua](../.github/workflows/ci.yml)
@@ -680,64 +484,55 @@ dependência de uma instância externa do PostgreSQL.
 | Etapa | Evidência |
 |---|---|
 | Baseline inicial | [Relatórios iniciais](evidencias/01-antes-das-refatoracoes/) |
-| Refatoração 01 | [Dead Code e Comments](evidencias/02-dead-code-comments/) |
-| Refatoração 02 | [Centralização dos mappers](evidencias/03-centralizacao-mappers/) |
-| Refatoração 03 | [Unificação dos serviços](evidencias/04-unificacao-servicos/) |
-| Refatoração 04 | [Large Class e Message Chains](evidencias/05-large-class-message-chains/) |
-| Refatoração 05 | [Primitive Obsession e Inappropriate Intimacy](evidencias/06-controller-primitive-obsession/) |
+| Dead Code e Comments | [Relatórios](evidencias/02-dead-code-comments/) |
+| Centralização dos mappers | [Relatórios](evidencias/03-centralizacao-mappers/) |
+| Unificação dos serviços | [Relatórios](evidencias/04-unificacao-servicos/) |
+| Large Class e Message Chains | [Relatórios](evidencias/05-large-class-message-chains/) |
+| Primitive Obsession e Inappropriate Intimacy | [Relatórios](evidencias/06-controller-primitive-obsession/) |
+| Validação final | [Relatórios finais](evidencias/07-validacao-final/) |
 
-### Pull Requests
+### Pull Requests relacionadas aos testes
 
-| Pull Request | Alteração relacionada aos testes |
+| PR | Alteração |
 |---|---|
-| [PR #7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) | Remoção dos testes associados ao código morto. |
-| [PR #8](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8) | Adaptação dos testes de conversão dos mappers. |
-| [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Transferência dos testes de mensagens e inclusão dos testes de MensagemInput. |
-| [PR #10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) | Adaptação dos testes após a extração do ResumoChatGenerator. |
-| [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Testes do cadastro, login, enum Role e ausência da senha na resposta. |
-| [PR #15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Automatização dos testes por meio da integração contínua. |
+| [#3](https://github.com/HianRick/pisciclean-backend-cleancode/pull/3) | Testes de caracterização do ServicoService. |
+| [#4](https://github.com/HianRick/pisciclean-backend-cleancode/pull/4) | Testes do ClienteService e mappers. |
+| [#5](https://github.com/HianRick/pisciclean-backend-cleancode/pull/5) | Testes dos serviços de conversas e mensagens. |
+| [#6](https://github.com/HianRick/pisciclean-backend-cleancode/pull/6) | Testes do ClienteController. |
+| [#7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) | Remoção dos testes associados ao código morto. |
+| [#8](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8) | Adaptação das conversões dos mappers. |
+| [#9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Transferência dos testes de mensagens e inclusão dos testes de MensagemInput. |
+| [#10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) | Validação após a extração do ResumoChatGenerator. |
+| [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Testes de cadastro, login, enum Role e ausência da senha na resposta. |
+| [#15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Automatização dos testes no GitHub Actions. |
 
-[Histórico completo de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
+### Evidências finais
 
-### Comando de reprodução dos resultados
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Resultado do build e dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
+- [Relatório final do Checkstyle](evidencias/07-validacao-final/checkstyle-summary.png)
+- [Resultado do Checkstyle no terminal](evidencias/07-validacao-final/checkstyle-terminal1.png)
+
+### Reprodução dos resultados
 
 ```powershell
-.\mvnw.cmd clean test jacoco:report checkstyle:check
+.\mvnw.cmd clean verify "-Ddependency-check.skip=true"
 ```
 
-Relatórios gerados:
-
-- `target/site/jacoco/index.html`
-- `target/surefire-reports/`
-- `target/reports/checkstyle.html`, após a geração do relatório HTML do Checkstyle.
+```powershell
+start target/site/jacoco/index.html
+```
 
 ## Roteiro de 1 minuto
 
-Antes de iniciar as refatorações, implementamos testes
-de caracterização utilizando JUnit, Mockito e AssertJ,
-com o objetivo de registrar o comportamento existente
-da aplicação e evitar regressões durante as alterações.
+Antes das refatorações, implementamos testes de caracterização utilizando JUnit, Mockito e AssertJ, com o objetivo de registrar o comportamento existente da aplicação e identificar possíveis regressões.
 
-Também configuramos o H2 como banco de dados em memória,
-eliminando a necessidade de manter o PostgreSQL ativo
-durante a execução dos testes.
+Também configuramos o H2 como banco de dados em memória, eliminando a necessidade de manter o PostgreSQL ativo durante os testes.
 
-A cobertura foi acompanhada por meio do JaCoCo.
-Inicialmente, obtivemos 89% de cobertura de instruções
-e 80% de branches.
+A cobertura foi acompanhada pelo JaCoCo. Inicialmente, obtivemos 89% de cobertura de instruções e 80% de branches.
 
-Após as refatorações estruturais, esses resultados passaram
-para 91% de instruções e 86% de branches, com destaque
-para a camada de serviços, que atingiu 99% de cobertura
-de instruções.
+Na validação final, executamos 80 testes, sem falhas, erros ou testes ignorados, alcançando 91% de cobertura de instruções, 90,9% de linhas e 86% de branches.
 
-Dessa forma, superamos a meta inicial de aproximadamente
-50% de cobertura estabelecida para o projeto.
+Dessa forma, superamos a meta inicial de aproximadamente 50%, com destaque para a camada de serviços.
 
-Também adaptamos os testes durante os code reviews,
-incluindo a verificação da ausência da senha na
-resposta do cadastro.
-
-Por fim, integramos a execução dos testes ao GitHub
-Actions, automatizando as verificações de qualidade
-do repositório.
+Também integramos a execução dos testes ao GitHub Actions, automatizando as verificações de qualidade do projeto.

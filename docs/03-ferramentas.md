@@ -2,57 +2,35 @@
 
 ## 1. Estratégia de utilização das ferramentas
 
-Durante o processo de refatoração do backend do Pisciclean,
-foram utilizadas ferramentas de análise estática, testes
-automatizados, cobertura de código e validação de commits.
+Durante as refatorações do backend do Pisciclean, foram utilizadas ferramentas de análise estática, testes automatizados, cobertura de código e validação de commits.
 
-O objetivo foi estabelecer mecanismos para acompanhar a
-qualidade do código, identificar problemas, prevenir regressões
-e padronizar o desenvolvimento realizado pelos integrantes
-da equipe.
-
-As ferramentas foram utilizadas desde a preparação do ambiente
-até a validação das refatorações estruturais, permitindo
-comparar os indicadores antes e depois das alterações.
-
-Posteriormente, foram integradas verificações automatizadas
-ao GitHub Actions, complementando os mecanismos de
-qualidade utilizados no ambiente local.
+O objetivo foi acompanhar a evolução da qualidade do código, identificar problemas, prevenir regressões e padronizar o desenvolvimento, integrando verificações locais e automatizadas.
 
 ## 2. Ferramentas utilizadas
 
-| Ferramenta | Versão | Finalidade | Arquivo de configuração | Evidência |
+| Ferramenta | Versão | Finalidade | Configuração | Evidência |
 |---|---|---|---|---|
-| Checkstyle | 9.3 | Análise estática e verificação de padrões de código. | [checkstyle.xml](../checkstyle.xml) | [Baseline](evidencias/00-baseline-original/baseline-checkstyle.txt) |
-| Maven Checkstyle Plugin | 3.6.0 | Integração do Checkstyle ao Maven. | [pom.xml](../pom.xml) | [Relatórios](evidencias/) |
-| JaCoCo | 0.8.12 | Medição da cobertura de código. | [pom.xml](../pom.xml) | [Relatórios de cobertura](evidencias/) |
-| JUnit | 5 | Criação e execução de testes automatizados. | [pom.xml](../pom.xml) | [Testes](../src/test/java/) |
+| Checkstyle | 9.3 | Verificação de padrões e qualidade do código. | [checkstyle.xml](../checkstyle.xml) | [Relatório final](evidencias/07-validacao-final/checkstyle-summary.png) |
+| Maven Checkstyle Plugin | 3.6.0 | Integração do Checkstyle ao Maven. | [pom.xml](../pom.xml) | [Resultado final](evidencias/07-validacao-final/checkstyle-terminal1.png) |
+| JaCoCo | 0.8.12 | Medição da cobertura de código. | [pom.xml](../pom.xml) | [Cobertura final](evidencias/07-validacao-final/jacoco.png) |
+| JUnit | 5 | Implementação e execução dos testes automatizados. | [pom.xml](../pom.xml) | [Testes](../src/test/java/) |
 | Mockito | Gerenciada pelo Spring Boot | Simulação de dependências nos testes unitários. | [pom.xml](../pom.xml) | [Testes](../src/test/java/) |
 | AssertJ | Gerenciada pelo Spring Boot | Validação dos resultados dos testes. | [pom.xml](../pom.xml) | [Testes](../src/test/java/) |
-| H2 | Gerenciada pelo Spring Boot | Banco de dados em memória para testes. | [application-test.properties](../src/test/resources/application-test.properties) | BackendPiscinaApplicationTests |
+| H2 | 2.3.232 | Banco de dados em memória para testes. | [application-test.properties](../src/test/resources/application-test.properties) | BackendPiscinaApplicationTests |
 | Jackson | Gerenciada pelo Spring Boot | Serialização e verificação de dados JSON. | [pom.xml](../pom.xml) | ClienteControllerTest |
 | Husky | 9.1.7 | Gerenciamento dos hooks do Git. | [.husky/](../.husky/) | Hooks pre-commit e commit-msg |
-| Commitlint | 19.8.1 | Validação das mensagens de commit. | [commitlint.config.js](../commitlint.config.js) | Histórico de commits |
-| Maven | 3.9.11 | Gerenciamento de dependências e execução do build. | [pom.xml](../pom.xml) | Maven Wrapper |
-| SonarQube Cloud | Serviço em nuvem | Análise estática e verificação de qualidade nas PRs. | Integração com GitHub | Checks das Pull Requests |
-| OWASP Dependency Check | 8.4.0 | Identificação de vulnerabilidades em dependências. | [pom.xml](../pom.xml) | Plugin configurado |
+| Commitlint | 19.8.1 | Validação das mensagens de commit. | [commitlint.config.js](../commitlint.config.js) | [PR #2](https://github.com/HianRick/pisciclean-backend-cleancode/pull/2) |
+| Maven | 3.9.11 | Gerenciamento de dependências e execução do build. | [Maven Wrapper](../.mvn/wrapper/maven-wrapper.properties) | [Build final](evidencias/07-validacao-final/checkstyle-terminal2.png) |
+| SonarQube Cloud | Serviço em nuvem | Análise estática complementar nas PRs. | Integração com GitHub | [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) |
 | GitHub Actions | Serviço em nuvem | Automatização das verificações de qualidade. | [ci.yml](../.github/workflows/ci.yml) | [Execuções do CI](https://github.com/HianRick/pisciclean-backend-cleancode/actions) |
-| Spotless | A confirmar | Padronização automática da formatação do código. | Configuração a confirmar | Validação pendente |
+| OWASP Dependency Check | 8.4.0 | Identificação de vulnerabilidades em dependências. | [pom.xml](../pom.xml) | Configurado, mas sem resultados de execução registrados |
+| Formatador da IDE | Não registrada | Formatação dos arquivos durante o desenvolvimento. | Configuração local da IDE | Alterações de formatação no histórico |
 
-As versões declaradas diretamente estão disponíveis no
-`pom.xml` e no `package-lock.json`. As dependências gerenciadas
-pelo Spring Boot utilizam o gerenciamento de versões fornecido
-pelo Spring Boot 3.5.6.
+As versões declaradas diretamente estão disponíveis no `pom.xml` e no `package-lock.json`. As demais dependências utilizam o gerenciamento de versões do Spring Boot 3.5.6.
 
-## 3. Análise estática de código — Checkstyle
+## 3. Análise estática — Checkstyle
 
-O Checkstyle foi utilizado como linter para identificar
-violações relacionadas às convenções de nomenclatura,
-estrutura dos métodos, organização e legibilidade do código.
-
-As regras foram definidas no arquivo
-[checkstyle.xml](../checkstyle.xml), considerando os problemas
-identificados durante o diagnóstico inicial.
+O Checkstyle foi utilizado como linter para identificar violações relacionadas à nomenclatura, estrutura dos métodos, organização e legibilidade do código.
 
 ### 3.1 Regras configuradas
 
@@ -70,72 +48,48 @@ identificados durante o diagnóstico inicial.
 | MagicNumber | Identificar números mágicos. |
 | ParameterNumber | Limitar a quantidade de parâmetros a quatro. |
 | CyclomaticComplexity | Limitar a complexidade ciclomática a oito. |
-| MethodLength | Limitar o tamanho dos métodos a 30 linhas, conforme a regra configurada. |
+| MethodLength | Limitar o tamanho dos métodos a 30 linhas. |
 
-Essas regras auxiliam na identificação de características
-relacionadas aos smells analisados, embora violações de
-Checkstyle não correspondam necessariamente a code smells.
+**Configuração:** [checkstyle.xml](../checkstyle.xml).
 
 ### 3.2 Integração com Maven
 
-O Checkstyle foi integrado ao Maven por meio do plugin
-`maven-checkstyle-plugin`, configurado no `pom.xml`.
+Durante as refatorações, o Checkstyle foi mantido em modo não bloqueante para permitir o tratamento gradual das violações existentes.
 
-Durante as etapas de diagnóstico e refatoração, a propriedade
-`checkstyle.fail` foi mantida como `false`.
+Configuração inicial:
 
 ```xml
 <checkstyle.fail>false</checkstyle.fail>
 ```
 
-Essa configuração permitiu identificar e acompanhar as
-violações existentes sem impedir a execução do build durante
-o processo de refatoração.
+Após as refatorações e a configuração das supressões justificadas, o modo bloqueante foi ativado.
 
-Na etapa de finalização das ferramentas de qualidade,
-foi aberto o PR #16 para configuração de supressões
-específicas e justificadas das violações remanescentes.
-
-O objetivo é permitir a utilização do Checkstyle como
-mecanismo obrigatório de verificação, bloqueando
-alterações que apresentem violações não contempladas
-pelas exceções justificadas.
-
-A configuração pretendida para essa etapa é:
+Configuração final:
 
 ```xml
 <checkstyle.fail>true</checkstyle.fail>
 ```
 
-A efetiva ativação dessa configuração e os resultados
-obtidos após as supressões deverão ser confirmados
-na validação final.
+O plugin utiliza as seguintes configurações:
 
-**Evidência:**
-
-[PR #16 — Supressões justificadas do Checkstyle](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16)
-
-### 3.3 Comandos de execução
-
-Executar a análise:
-
-```powershell
-.\mvnw.cmd checkstyle:check
+```xml
+<configuration>
+    <configLocation>checkstyle.xml</configLocation>
+    <suppressionsLocation>checkstyle-suppressions.xml</suppressionsLocation>
+    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+    <consoleOutput>true</consoleOutput>
+    <violationSeverity>error</violationSeverity>
+    <failOnViolation>${checkstyle.fail}</failOnViolation>
+</configuration>
 ```
 
-Gerar o relatório HTML:
+O Checkstyle também está integrado à fase `verify` do Maven.
 
-```powershell
-.\mvnw.cmd checkstyle:checkstyle
-```
+Dessa forma, violações não suprimidas podem provocar falhas nas verificações locais e no build do GitHub Actions.
 
-Abrir o relatório:
+A ativação do bloqueio atende ao encaminhamento registrado durante o [code review do PR #2](https://github.com/HianRick/pisciclean-backend-cleancode/pull/2#discussion_r4732012986).
 
-```powershell
-start target/reports/checkstyle.html
-```
-
-### 3.4 Evolução dos resultados
+### 3.3 Evolução dos resultados
 
 | Etapa | Violações |
 |---|---:|
@@ -145,317 +99,162 @@ start target/reports/checkstyle.html
 | Unificação dos serviços | 20 |
 | Large Class e Message Chains | 15 |
 | Primitive Obsession e Inappropriate Intimacy | 13 |
+| Validação final com supressões | 0 não suprimidas |
 
-Após as cinco refatorações estruturais, a quantidade de
-violações foi reduzida de 34 para 13, representando uma
-redução de aproximadamente 61,8%.
+As refatorações reduziram a quantidade de violações de 34 para 13, representando uma redução de aproximadamente 61,8%.
 
-Os valores correspondem às medições realizadas durante
-as etapas de refatoração, antes dos ajustes finais
-das ferramentas de qualidade e das supressões justificadas.
+As ocorrências remanescentes receberam supressões justificadas.
 
-### 3.5 Violações remanescentes
+### 3.4 Violações remanescentes e supressões
 
-| Arquivo | Regra | Quantidade |
-|---|---|---:|
-| `Mensagem.java` | MemberName, MethodName e ParameterName | 8 |
-| `ConversaRepository.java` | MethodName | 1 |
-| `MensagemRepository.java` | MethodName | 1 |
-| `ServicoRepository.java` | MethodName | 1 |
-| `ServicoDTO.java` | ParameterNumber | 1 |
-| `ServicoService.java` | ParameterNumber | 1 |
-| **Total** | | **13** |
+As supressões foram introduzidas no [PR #16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16).
 
-As violações remanescentes estão relacionadas principalmente
-à nomenclatura de atributos e métodos e à quantidade de
-parâmetros dos construtores.
+| Arquivo | Regra | Violações anteriores | Justificativa |
+|---|---|---:|---|
+| `Mensagem.java` | MemberName, MethodName e ParameterName | 8 | Preservação dos contratos de persistência e comunicação da API. |
+| `ConversaRepository.java` | MethodName | 1 | Convenções de consultas derivadas do Spring Data JPA. |
+| `MensagemRepository.java` | MethodName | 1 | Convenções de consultas derivadas do Spring Data JPA. |
+| `ServicoRepository.java` | MethodName | 1 | Convenções de consultas derivadas do Spring Data JPA. |
+| `ServicoDTO.java` | ParameterNumber | 1 | Preservação da estrutura de representação dos dados. |
+| `ServicoService.java` | ParameterNumber | 1 | Manutenção da injeção explícita das dependências necessárias. |
+| **Total** | | **13** | |
 
-O tratamento dessas ocorrências foi encaminhado
-por meio do PR #16, destinado à configuração de
-supressões específicas e justificadas do Checkstyle.
+As supressões estão configuradas no arquivo [checkstyle-suppressions.xml](../checkstyle-suppressions.xml).
 
-### 3.6 Justificativas para as supressões
+As exceções foram delimitadas por arquivos ou grupos de arquivos e regras específicas. Entretanto, algumas podem abranger futuras ocorrências das mesmas regras nesses componentes, exigindo atenção durante a manutenção.
 
-As características remanescentes foram analisadas
-considerando o escopo do trabalho, a compatibilidade
-da aplicação e as convenções dos frameworks utilizados.
+As supressões não representam a eliminação estrutural das violações ou dos code smells, mas exceções justificadas às regras adotadas.
 
-| Arquivo ou componente | Característica | Justificativa |
-|---|---|---|
-| `Mensagem.java` | Nomes de atributos, métodos e parâmetros com underscores. | Preservação dos contratos de persistência e comunicação da aplicação. |
-| Repositories | Underscores nos métodos de consulta. | Utilização das convenções de consultas derivadas do Spring Data JPA. |
-| `ServicoDTO.java` | Construtor com quantidade de parâmetros superior ao limite. | Preservação da estrutura de representação dos dados. |
-| `ServicoService.java` | Quantidade de parâmetros do construtor superior ao limite. | Manutenção da injeção explícita das dependências necessárias ao serviço. |
+### 3.5 Validação final
 
-As supressões devem ser específicas para as ocorrências
-justificadas, evitando desabilitar regras de qualidade
-de forma indiscriminada.
+A validação foi realizada em 01/12/2026.
 
-As supressões não representam a correção das violações
-ou a eliminação de code smells, mas exceções justificadas
-ao conjunto de regras adotado.
-
-Por esse motivo, os resultados obtidos após as supressões
-devem ser diferenciados dos resultados das refatorações
-estruturais.
-
-### 3.7 Validação final do Checkstyle
-
-| Indicador | Situação |
+| Indicador | Resultado |
 |---|---|
-| Violações no baseline | 34 |
-| Violações após as refatorações estruturais | 13 |
-| Redução obtida pelas refatorações | Aproximadamente 61,8% |
-| Supressões justificadas | PR #16 |
-| Violações não suprimidas na versão final | A confirmar |
-| Bloqueio obrigatório de violações | A confirmar na configuração final |
+| Violações iniciais | 34 |
+| Violações após as refatorações | 13 |
+| Redução obtida pelas refatorações | 61,8% |
+| Arquivos contabilizados no relatório HTML | 42 |
+| Violações não suprimidas | 0 |
+| Avisos no relatório HTML | 0 |
+| Checkstyle bloqueante | Ativado |
+| Resultado do build | BUILD SUCCESS |
 
-Os resultados definitivos deverão ser registrados após
-a integração das supressões e a execução das verificações
-na versão final do projeto.
+Resultado apresentado pelo Maven:
+
+```text
+[INFO] You have 0 Checkstyle violations.
+[INFO] BUILD SUCCESS
+```
+
+Durante a coleta das evidências, foi necessário remover o cache do Checkstyle antes de gerar novamente o relatório HTML, pois a execução anterior apresentou um relatório sem arquivos contabilizados.
+
+Após a remoção do cache, a análise apresentou os arquivos e confirmou a ausência de violações não suprimidas.
+
+### 3.6 Comandos de execução
+
+Executar a verificação:
+
+```powershell
+.\mvnw.cmd checkstyle:check
+```
+
+Gerar o relatório HTML sem reutilizar o cache anterior:
+
+```powershell
+Remove-Item target/checkstyle-cachefile -ErrorAction SilentlyContinue
+.\mvnw.cmd checkstyle:checkstyle
+start target/reports/checkstyle.html
+```
 
 **Evidências:**
 
-- [Baseline do Checkstyle](evidencias/00-baseline-original/baseline-checkstyle.txt)
-- [Evidências das refatorações](evidencias/)
+- [Baseline inicial](evidencias/00-baseline-original/baseline-checkstyle.txt)
+- [Relatório final do Checkstyle](evidencias/07-validacao-final/checkstyle-summary.png)
+- [Resultado da execução no terminal](evidencias/07-validacao-final/checkstyle-terminal1.png)
+- [Configuração das supressões](../checkstyle-suppressions.xml)
 - [PR #16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16)
 
-## 4. Formatador de código
+## 4. Formatação do código
 
-O uso de um formatador foi previsto no diagnóstico inicial
-para padronizar automaticamente a apresentação do código-fonte.
+O Spotless, utilizando o google-java-format, foi previsto no diagnóstico inicial, mas não foi adotado.
 
-A ferramenta prevista é o Spotless, utilizando o
-google-java-format para a formatação dos arquivos Java.
+Aplicá-lo ao fim do projeto reformataria os arquivos Java, gerando um diff amplo sem relação direta com as refatorações estruturais e dificultando a revisão das alterações.
 
-A utilização de um formatador busca garantir consistência
-em aspectos como:
+A consistência de estilo ficou a cargo do Checkstyle, responsável pela verificação de nomenclatura, imports, chaves e demais regras configuradas, e do formatador da IDE.
 
-- Indentação.
-- Espaçamento.
-- Quebras de linha.
-- Organização dos imports.
-- Formatação das estruturas do código.
+| Ferramenta | Responsabilidade | Situação |
+|---|---|---|
+| Checkstyle | Verificar a conformidade com os padrões de código. | Implementado e bloqueante |
+| Formatador da IDE | Ajustar a apresentação e formatação do código durante o desenvolvimento. | Utilizado |
+| Spotless / google-java-format | Automatizar a formatação padronizada dos arquivos Java. | Não adotado |
 
-### 4.1 Diferença entre linter e formatador
+O projeto não possui uma etapa de formatação automática padronizada integrada ao Maven ou ao CI.
 
-| Ferramenta | Responsabilidade |
-|---|---|
-| Checkstyle | Identificar violações das regras e convenções de código configuradas. |
-| Spotless | Padronizar automaticamente a formatação do código-fonte. |
+Essa decisão representa uma alteração em relação ao planejamento inicial, registrada para manter a transparência sobre as ferramentas efetivamente utilizadas.
 
-As ferramentas possuem responsabilidades complementares,
-permitindo verificar padrões de qualidade e manter
-uma apresentação consistente do código.
+## 5. Testes automatizados e cobertura
 
-### 4.2 Situação da configuração
+Foram utilizados JUnit, Mockito e AssertJ para implementar os testes de caracterização e validar as alterações estruturais.
 
-A implementação e a validação do Spotless deverão
-ser confirmadas na versão final do projeto.
+O H2 foi configurado para permitir a execução do teste de contexto do Spring Boot sem depender de uma instância externa do PostgreSQL.
 
-Após essa confirmação, serão registrados:
+A biblioteca Jackson foi utilizada para verificar a ausência do campo `senha` na resposta do cadastro, após a correção identificada durante o code review do PR #11.
 
-- Versão da ferramenta.
-- Arquivo de configuração.
-- Comandos de formatação e verificação.
-- Integração com os mecanismos de qualidade.
-- Evidências de execução.
+O JaCoCo foi integrado ao Maven para acompanhar a cobertura de instruções, linhas e branches.
 
-## 5. Testes automatizados
+### 5.1 Resultados finais
 
-Foram utilizadas as ferramentas JUnit 5, Mockito e AssertJ
-para implementar a suíte de testes automatizados.
+| Indicador | Baseline | Final |
+|---|---:|---:|
+| Quantidade de testes | 63 | 80 |
+| Cobertura de instruções | 89% | 91% |
+| Cobertura de branches | 80% | 86% |
+| Cobertura de linhas | Não registrada | 90,9% |
 
-Também foi utilizada a biblioteca Jackson para verificar
-a representação JSON dos dados retornados no cadastro
-de clientes.
+Na execução final, os 80 testes foram concluídos sem falhas, erros ou testes ignorados.
 
-### 5.1 JUnit 5
-
-O JUnit foi utilizado para estruturar e executar os testes
-de caracterização e os testes adicionados durante
-as refatorações.
-
-Exemplos de anotações utilizadas:
-
-- `@Test`: identifica um método de teste.
-- `@BeforeEach`: configura o ambiente antes de cada teste.
-- `@DisplayName`: descreve o comportamento verificado.
-- `@ExtendWith`: integra extensões ao ambiente de testes.
-
-### 5.2 Mockito
-
-O Mockito foi utilizado para simular dependências, permitindo
-testar as classes de forma isolada.
-
-Entre as dependências simuladas estão os repositories,
-os services e o PasswordEncoder.
-
-Essa abordagem reduz a necessidade de serviços externos
-durante a execução dos testes unitários.
-
-### 5.3 AssertJ
-
-O AssertJ foi utilizado para verificar os resultados dos
-testes por meio de assertions expressivas.
-
-Exemplo:
-
-```java
-assertThat(resultado.role()).isEqualTo(Role.ADMIN);
+```text
+Tests run: 80, Failures: 0, Errors: 0, Skipped: 0
 ```
 
-Também foram utilizadas assertions para verificar exceções,
-valores nulos, coleções e resultados retornados pelos serviços.
+A cobertura final superou a meta inicial de aproximadamente 50%.
 
-### 5.4 H2
+### 5.2 Execução
 
-O H2 foi configurado como banco de dados em memória para
-permitir a execução do teste de carregamento do contexto
-do Spring Boot sem depender de um PostgreSQL ativo.
-
-A configuração é realizada por meio do perfil `test`,
-ativado pela anotação:
-
-```java
-@ActiveProfiles("test")
-```
-
-O PostgreSQL permanece como banco de dados utilizado
-na execução normal da aplicação.
-
-A utilização do H2 também possibilita a execução
-da suíte de testes no GitHub Actions sem necessidade
-de configurar uma instância externa do PostgreSQL.
-
-### 5.5 Jackson
-
-Durante o code review do PR #11, foi identificada
-a necessidade de corrigir a exposição da senha
-na resposta do cadastro.
-
-Após a criação do ClienteCadastroOutputDTO, o teste
-do controller passou a utilizar ObjectMapper para
-serializar o DTO retornado e verificar a ausência
-do campo senha.
-
-```java
-ObjectMapper objectMapper = new ObjectMapper();
-
-String json = objectMapper.writeValueAsString(
-        resposta.getBody());
-
-assertThat(objectMapper.readTree(json).has("senha"))
-        .isFalse();
-```
-
-Essa verificação foi incorporada ao teste
-`cadastrarValidoDevolve201`, complementando as
-verificações de retorno HTTP e delegação ao serviço.
-
-[PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
-
-### 5.6 Execução dos testes
-
-```powershell
-.\mvnw.cmd clean test
-```
-
-Os detalhes da suíte, da relação dos testes com as
-refatorações e das limitações da cobertura estão disponíveis
-no documento [Cobertura de Testes](02-cobertura-de-testes.md).
-
-## 6. Cobertura de código — JaCoCo
-
-O JaCoCo foi integrado ao Maven para medir a proporção de
-código executada durante os testes automatizados.
-
-A ferramenta permite acompanhar diferentes indicadores,
-incluindo:
-
-- Cobertura de instruções.
-- Cobertura de linhas.
-- Cobertura de branches.
-- Cobertura de métodos e classes.
-- Indicadores de complexidade ciclomática.
-
-### 6.1 Comando de execução
+Executar os testes e gerar o relatório de cobertura:
 
 ```powershell
 .\mvnw.cmd clean test jacoco:report
 ```
 
-O relatório HTML é gerado no diretório:
+Executar a validação completa:
 
-`target/site/jacoco/index.html`
+```powershell
+.\mvnw.cmd clean verify "-Ddependency-check.skip=true"
+```
 
-No Windows, o relatório pode ser aberto com:
+Abrir o relatório:
 
 ```powershell
 start target/site/jacoco/index.html
 ```
 
-### 6.2 Resultados obtidos
-
-| Indicador | Baseline | Após as refatorações |
-|---|---:|---:|
-| Cobertura de instruções | 89% | 91% |
-| Cobertura de branches | 80% | 86% |
-
-Os resultados foram acompanhados durante as etapas de
-refatoração, permitindo identificar alterações na cobertura
-e orientar a implementação de novos testes.
-
-A cobertura obtida supera a meta inicial de aproximadamente
-50% estabelecida para o trabalho.
-
-Esses indicadores correspondem às medições realizadas
-durante as refatorações estruturais.
-
-### 6.3 Integração com GitHub Actions
-
-Com a implementação da integração contínua, a geração
-dos relatórios de cobertura passou a fazer parte
-das verificações automatizadas do repositório.
-
-O relatório HTML do JaCoCo é disponibilizado como
-artefato do workflow, permitindo sua consulta após
-a execução do pipeline.
-
-O diretório publicado é:
-
-`target/site/jacoco/`
-
-O artefato é identificado como:
-
-`jacoco-report`
-
-Essa configuração facilita o acompanhamento dos
-resultados e a coleta de evidências das verificações.
+Os detalhes da suíte, da cobertura por pacote, dos testes relacionados às refatorações e das limitações estão disponíveis em [Cobertura de Testes](02-cobertura-de-testes.md).
 
 **Evidências:**
 
-- [Relatórios do JaCoCo](evidencias/)
-- [Workflow de CI](../.github/workflows/ci.yml)
-- [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
+- [Código-fonte dos testes](../src/test/java/)
+- [Configuração do H2](../src/test/resources/application-test.properties)
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Resultado final dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
+- [PR #11 — Correção da exposição da senha](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11)
 
-## 7. Hooks do Git — Husky
+## 6. Hooks do Git e validação de commits
 
-O Husky foi utilizado para integrar verificações de qualidade
-ao fluxo local de desenvolvimento.
+O Husky foi utilizado para integrar verificações de qualidade ao fluxo local de desenvolvimento.
 
-As configurações estão disponíveis no diretório
-[.husky/](../.husky/).
-
-### 7.1 Instalação
-
-As dependências das ferramentas são gerenciadas por meio
-do npm, utilizando os arquivos:
-
-- [package.json](../package.json)
-- [package-lock.json](../package-lock.json)
-
-Para instalar as dependências e preparar os hooks:
+As dependências são gerenciadas pelo npm e instaladas utilizando:
 
 ```bash
 npm ci
@@ -469,61 +268,28 @@ O script `prepare` do `package.json` inicializa o Husky.
 }
 ```
 
-### 7.2 Hook pre-commit
+### 6.1 Hooks configurados
 
-O hook `pre-commit` executa a análise do Checkstyle
-antes da criação do commit.
+| Hook | Ferramenta | Finalidade |
+|---|---|---|
+| `pre-commit` | Checkstyle | Verificar os padrões de código antes do commit. |
+| `commit-msg` | Commitlint | Validar a mensagem do commit. |
 
-Arquivo: [.husky/pre-commit](../.husky/pre-commit).
+**Hook pre-commit:**
 
 ```bash
 ./mvnw -q -B checkstyle:check
 ```
 
-Durante a fase de refatoração, as violações foram registradas
-sem bloquear o commit, pois a propriedade `checkstyle.fail`
-estava configurada como `false`.
+Com a propriedade `checkstyle.fail=true`, violações não suprimidas podem impedir a criação do commit quando o hook estiver instalado e ativo.
 
-Após a finalização das supressões e a ativação da falha
-obrigatória do Checkstyle, o hook deverá impedir
-commits que apresentem violações não suprimidas.
-
-A validação desse comportamento deverá ser realizada
-na configuração final do projeto.
-
-### 7.3 Hook commit-msg
-
-O hook `commit-msg` verifica se a mensagem do commit
-segue o padrão Conventional Commits.
-
-Arquivo: [.husky/commit-msg](../.husky/commit-msg).
+**Hook commit-msg:**
 
 ```bash
 npx --no -- commitlint --edit "$1"
 ```
 
-Esse hook permite validar a mensagem antes que o commit
-seja efetivamente registrado.
-
-### 7.4 Relação entre os hooks
-
-| Hook | Ferramenta | Finalidade |
-|---|---|---|
-| pre-commit | Checkstyle | Verificar os padrões de código antes da criação do commit. |
-| commit-msg | Commitlint | Verificar se a mensagem do commit segue a convenção adotada. |
-
-Os hooks atuam no ambiente local de desenvolvimento.
-
-As verificações realizadas na integração contínua
-complementam esses mecanismos, permitindo validar
-as alterações enviadas ao repositório.
-
-## 8. Validação de commits — Commitlint
-
-O Commitlint foi configurado para padronizar as mensagens
-de commit de acordo com a convenção Conventional Commits.
-
-Arquivo: [commitlint.config.js](../commitlint.config.js).
+O Commitlint utiliza a configuração Conventional Commits:
 
 ```javascript
 module.exports = {
@@ -531,95 +297,43 @@ module.exports = {
 };
 ```
 
-### 8.1 Tipos de commits utilizados
-
-| Prefixo | Finalidade |
-|---|---|
-| `feat` | Adição de funcionalidades. |
-| `fix` | Correção de problemas. |
-| `refactor` | Reorganização interna do código. |
-| `test` | Inclusão ou alteração de testes. |
-| `docs` | Alterações na documentação. |
-| `chore` | Configurações e manutenção do projeto. |
-| `ci` | Alterações relacionadas à integração contínua. |
-| `style` | Alterações de formatação sem impacto funcional. |
-
-Exemplos de mensagens utilizadas durante o projeto:
+Exemplos de mensagens registradas no projeto:
 
 ```text
-refactor: reorganiza responsabilidades dos servicos
-refactor: desacopla ClienteController e introduz enum Role
 refactor: extrai constantes textuais do ResumoChatGenerator
 fix: remove exposicao da senha na resposta do cadastro
-docs: corrige estrutura do projeto e adiciona indice
-docs: corrige referencias e inconsistencias do diagnostico
 ci: adiciona timeout aos jobs do workflow
+docs: corrige referencias e inconsistencias do diagnostico
 ```
 
-### 8.2 Validação local e remota
+### 6.2 Verificações locais e remotas
 
-A validação local está configurada por meio do hook
-`commit-msg` do Husky.
-
-A validação das mensagens de commit também foi
-integrada ao workflow do GitHub Actions por meio
-do PR #15.
-
-| Ambiente | Mecanismo | Situação |
+| Verificação | Ambiente local | Integração contínua |
 |---|---|---|
-| Desenvolvimento local | Husky e Commitlint | Implementado |
-| Integração contínua | Job commitlint do GitHub Actions | Implementado |
+| Linter | Hook pre-commit | Job build do GitHub Actions |
+| Mensagens de commit | Hook commit-msg | Job commitlint do GitHub Actions |
 
-Essa configuração contribui para a padronização
-do histórico de desenvolvimento e facilita
-a identificação da finalidade das alterações.
+Dessa forma, o linter e a validação de mensagens de commit estão configurados em duas etapas do fluxo de desenvolvimento.
 
-[Histórico de commits](https://github.com/HianRick/pisciclean-backend-cleancode/commits/main/)
+A execução do Checkstyle em modo bloqueante foi validada pelo Maven. A comprovação de rejeição de um commit inválido diretamente pelos hooks pode ser realizada como evidência complementar.
 
-## 9. Integração contínua — GitHub Actions
+**Configurações e evidências:**
 
-A integração contínua foi implementada por meio do
-PR #15, automatizando as verificações de qualidade
-do código no repositório.
+- [package.json](../package.json)
+- [package-lock.json](../package-lock.json)
+- [Hook pre-commit](../.husky/pre-commit)
+- [Hook commit-msg](../.husky/commit-msg)
+- [Configuração do Commitlint](../commitlint.config.js)
+- [Workflow de CI](../.github/workflows/ci.yml)
+- [PR #2 — Configuração inicial](https://github.com/HianRick/pisciclean-backend-cleancode/pull/2)
 
-O workflow está configurado no arquivo:
+## 7. Integração contínua — GitHub Actions
 
-[.github/workflows/ci.yml](../.github/workflows/ci.yml)
+A integração contínua foi implementada por meio do [PR #15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15).
 
-A execução ocorre em Pull Requests direcionadas à
-branch main e em pushes realizados nessa branch.
+O workflow executa verificações nas Pull Requests direcionadas à main e nos pushes realizados nessa branch.
 
-### 9.1 Eventos de execução
-
-```yaml
-name: CI
-
-on:
-  pull_request:
-    branches: [main]
-
-  push:
-    branches: [main]
-```
-
-Essa configuração permite executar as verificações
-durante a revisão das Pull Requests e após a
-integração das alterações na branch principal.
-
-### 9.2 Organização do pipeline
-
-O pipeline foi organizado em dois jobs:
-
-| Job | Responsabilidade |
-|---|---|
-| build | Compilação, execução dos testes, Checkstyle e geração do relatório de cobertura. |
-| commitlint | Validação das mensagens dos commits presentes na Pull Request. |
-
-A separação permite identificar individualmente
-falhas relacionadas ao build e falhas relacionadas
-à padronização das mensagens de commit.
-
-### 9.3 Ambiente de execução
+### 7.1 Ambiente de execução
 
 | Recurso | Configuração |
 |---|---|
@@ -627,45 +341,35 @@ falhas relacionadas ao build e falhas relacionadas
 | Java | Java 17 — Eclipse Temurin |
 | Node.js | Versão 20 |
 | Gerenciamento do build | Maven Wrapper |
-| Gerenciamento das dependências do Commitlint | npm |
-| Banco de dados nos testes de contexto | H2 |
+| Dependências do Commitlint | npm |
+| Banco de dados de testes | H2 |
 | Cache de dependências | Maven e npm |
 
-Também foi configurado o cache das dependências do
-Maven e do npm para auxiliar na eficiência das
-execuções do pipeline.
+### 7.2 Jobs configurados
 
-### 9.4 Verificações automatizadas
+| Job | Responsabilidade | Timeout |
+|---|---|---:|
+| build | Compilação, testes, Checkstyle e geração da cobertura. | 15 minutos |
+| commitlint | Validação das mensagens dos commits das Pull Requests. | 5 minutos |
 
-| Verificação | Finalidade |
-|---|---|
-| Build | Verificar a compilação da aplicação. |
-| Testes automatizados | Identificar regressões nos comportamentos testados. |
-| Checkstyle | Verificar as regras de qualidade do código. |
-| JaCoCo | Gerar relatórios de cobertura. |
-| Commitlint | Validar as mensagens de commit. |
+Os limites de duração foram adicionados após uma sugestão não bloqueante durante o code review do PR #15.
 
-O comando utilizado no job de build é:
+O job de build utiliza:
 
 ```bash
 ./mvnw -B verify -Ddependency-check.skip=true
 ```
 
-A utilização do H2 no ambiente de testes permite
-executar a suíte sem depender de uma instância
-externa do PostgreSQL.
+O job commitlint é executado nas Pull Requests e verifica os commits entre a base e o estado atual da branch.
 
-A análise de dependências com OWASP Dependency Check
-é ignorada nesse workflow, conforme o parâmetro
-`dependency-check.skip`.
+```yaml
+- name: Valida mensagens dos commits do PR
+  run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+```
 
-### 9.5 Publicação dos relatórios de cobertura
+### 7.3 Publicação dos relatórios
 
-O relatório do JaCoCo é disponibilizado como
-artefato do GitHub Actions, permitindo sua consulta
-após a execução do pipeline.
-
-Trecho da configuração:
+O relatório do JaCoCo é disponibilizado como artefato do workflow.
 
 ```yaml
 - name: Publica relatório de cobertura
@@ -676,458 +380,257 @@ Trecho da configuração:
     path: target/site/jacoco/
 ```
 
-A condição `always()` permite que a etapa de publicação
-seja executada mesmo quando uma etapa anterior apresenta
-falha, desde que o relatório esteja disponível.
+Essa configuração permite disponibilizar o relatório quando ele estiver presente, inclusive após falhas em etapas anteriores.
 
-### 9.6 Validação das mensagens de commit
-
-O job de Commitlint é executado nas Pull Requests
-e verifica as mensagens dos commits presentes entre
-a base e o estado atual da branch.
-
-A condição utilizada restringe a execução do job
-aos eventos de Pull Request.
-
-```yaml
-if: github.event_name == 'pull_request'
-```
-
-O comando utilizado para validação é:
-
-```yaml
-- name: Valida mensagens dos commits do PR
-  run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
-```
-
-Essa configuração complementa a validação local
-realizada pelo hook commit-msg do Husky.
-
-### 9.7 Integração do linter
-
-| Etapa | Mecanismo | Situação |
-|---|---|---|
-| Desenvolvimento local | Hook pre-commit | Implementado |
-| Integração contínua | GitHub Actions | Implementado |
-
-### 9.8 Validação dos commits
-
-| Etapa | Mecanismo | Situação |
-|---|---|---|
-| Desenvolvimento local | Hook commit-msg | Implementado |
-| Integração contínua | GitHub Actions | Implementado |
-
-### 9.9 Melhorias realizadas durante o code review
-
-Durante o code review do PR #15, foi sugerida
-a inclusão da configuração `timeout-minutes`
-nos jobs do workflow.
-
-A sugestão foi classificada como não bloqueante.
-
-O objetivo da alteração foi estabelecer um limite
-de duração para as execuções, evitando que jobs
-travados consumam recursos desnecessariamente.
-
-A sugestão foi aplicada e as alterações foram
-novamente submetidas à revisão.
-
-O PR #15 foi posteriormente integrado à branch main.
-
-### 9.10 Fluxo de integração contínua
+### 7.4 Fluxo das verificações
 
 ```mermaid
 flowchart TD
-    A[Alteração no código] --> B[Hooks locais]
-    B --> C[Commit]
-    C --> D[Push]
-    D --> E[Pull Request para main]
+    A[Alteracao no codigo] --> B[Checkstyle no pre-commit]
+    B --> C[Commitlint no commit-msg]
+    C --> D[Commit e push]
+    D --> E[Pull Request]
     E --> F[GitHub Actions]
     F --> G[Build e testes]
     F --> H[Commitlint]
     G --> I[Checkstyle]
-    G --> J[Relatório JaCoCo]
+    G --> J[Relatorio JaCoCo]
     I --> K[Resultado dos checks]
     J --> K
     H --> K
-    K --> L[Code review e aprovação]
+    K --> L[Code review e aprovacao]
     L --> M[Merge na main]
-    M --> N[Execução do CI na main]
 ```
 
-A integração depende das verificações e aprovações
-exigidas pelas regras de proteção do repositório.
-
-### 9.11 Situação da integração contínua
-
-O workflow foi integrado à branch main.
-
-A obrigatoriedade dos checks nas regras de proteção
-da branch deverá ser confirmada na validação final
-do repositório.
+A obrigatoriedade dos checks para realização do merge depende das regras de proteção da branch main, cuja conferência administrativa permanece pendente.
 
 **Evidências:**
 
-- [PR #15 — Configuração da integração contínua](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15)
-- [Arquivo de configuração do CI](../.github/workflows/ci.yml)
+- [PR #15 — Integração contínua](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15)
+- [Comentário sobre os timeouts](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15#discussion_r4747814312)
+- [Commit da correção](https://github.com/HianRick/pisciclean-backend-cleancode/commit/84cf89f)
+- [Workflow de CI](../.github/workflows/ci.yml)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
 
-## 10. Análise de qualidade — SonarQube Cloud
+## 8. Análise complementar — SonarQube Cloud
 
-O SonarQube Cloud foi utilizado como ferramenta complementar
-de análise estática durante as Pull Requests.
+O SonarQube Cloud foi utilizado como ferramenta complementar de análise estática durante as Pull Requests, auxiliando na identificação de problemas de manutenibilidade, confiabilidade, duplicação e segurança.
 
-A ferramenta permite acompanhar indicadores relacionados
-à qualidade do código, incluindo:
+Enquanto o Checkstyle verifica as regras configuradas no projeto, o SonarQube fornece análises complementares relacionadas à qualidade do código.
 
-- Problemas de manutenibilidade.
-- Code smells.
-- Problemas de confiabilidade.
-- Questões de segurança.
-- Duplicação de código.
-- Cobertura de testes, quando o relatório é disponibilizado
-  para a análise.
+### 8.1 Exemplo de utilização
 
-Durante o desenvolvimento, foram analisados os apontamentos
-apresentados pela ferramenta nas Pull Requests.
+Durante a unificação dos serviços de mensagens, o SonarQube apresentou apontamentos relacionados ao record `MensagemInput`, que possui um atributo do tipo `byte[]`.
 
-### 10.1 Exemplo de utilização
+Foram realizadas adaptações nos métodos `equals()`, `hashCode()` e `toString()`, acompanhadas pela inclusão de testes específicos.
 
-Na refatoração de unificação dos serviços de mensagens,
-o SonarQube apontou problemas relacionados ao objeto
-`MensagemInput`, implementado como um record que possui
-um atributo do tipo `byte[]`.
-
-Para atender aos apontamentos, foram implementados os métodos:
-
-- `equals()`.
-- `hashCode()`.
-- `toString()`.
-
-Também foram adicionados testes específicos no arquivo
-`MensagemInputTest.java` para validar esses comportamentos.
-
-Esse processo permitiu utilizar os resultados da análise
-estática como apoio à revisão e à melhoria do código.
-
-### 10.2 Tratamento dos apontamentos
-
-Os apontamentos identificados durante as análises
-foram avaliados considerando:
-
-- O impacto sobre a qualidade do código.
-- O comportamento existente da aplicação.
-- A necessidade de preservar os contratos utilizados.
-- A relação com as refatorações realizadas.
-- A possibilidade de validar as alterações por testes.
-
-As correções foram realizadas nas branches correspondentes
-e submetidas novamente às verificações de qualidade.
-
-### 10.3 Quality Gates
-
-Os Quality Gates estabelecem condições utilizadas para
-avaliar a qualidade do código analisado.
-
-Os resultados podem ser consultados na aba Checks
-das Pull Requests do GitHub.
-
-Durante o processo de refatoração e revisão, foram
-realizadas novas execuções das análises após as
-correções dos apontamentos.
-
-A confirmação dos resultados finais dos Quality Gates
-de todas as Pull Requests deverá ser realizada antes
-da entrega do projeto.
-
-### 10.4 Relação entre Checkstyle e SonarQube Cloud
-
-| Ferramenta | Utilização no projeto |
+| Evidência | Alteração |
 |---|---|
-| Checkstyle | Verificação das regras e convenções de código configuradas localmente e na integração contínua. |
-| SonarQube Cloud | Análise complementar de qualidade, manutenibilidade, confiabilidade e segurança nas Pull Requests. |
+| [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Unificação dos serviços de mensagens. |
+| [Commit a79c174](https://github.com/HianRick/pisciclean-backend-cleancode/commit/a79c174) | Correção dos apontamentos do SonarQube. |
+| [Commit 7522f26](https://github.com/HianRick/pisciclean-backend-cleancode/commit/7522f26) | Inclusão dos testes de MensagemInput. |
+| [Commit a29c08d](https://github.com/HianRick/pisciclean-backend-cleancode/commit/a29c08d) | Atualização das evidências. |
 
-As duas ferramentas possuem responsabilidades
-complementares e foram utilizadas para acompanhar
-a qualidade das alterações realizadas.
+Os resultados dos Quality Gates podem ser consultados nos checks das Pull Requests.
 
-**Evidências:**
+A confirmação consolidada dos resultados finais dos Quality Gates permanece pendente.
 
-- [Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
-- [PR #9 — Unificação dos serviços](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9)
-- [Evidências da unificação dos serviços](evidencias/04-unificacao-servicos/)
-- [Testes automatizados](../src/test/java/)
+## 9. Análise de dependências — OWASP Dependency Check
 
-## 11. Análise de dependências — OWASP Dependency Check
+O OWASP Dependency Check está configurado no `pom.xml` por meio do plugin `dependency-check-maven`, na versão 8.4.0.
 
-O OWASP Dependency Check está configurado no `pom.xml`
-por meio do plugin `dependency-check-maven`.
+Sua finalidade é identificar vulnerabilidades conhecidas nas dependências utilizadas pelo projeto.
 
-Sua finalidade é identificar vulnerabilidades conhecidas
-nas dependências utilizadas pelo projeto.
-
-A ferramenta complementa as verificações de qualidade
-do código-fonte, direcionando a análise para as bibliotecas
-e dependências externas.
-
-No workflow de integração contínua, a execução desse
-plugin é desabilitada por meio do parâmetro:
+Entretanto, sua execução foi desabilitada no CI e na validação final por meio do parâmetro:
 
 ```text
 -Ddependency-check.skip=true
 ```
 
-Portanto, a aprovação do pipeline não representa
-uma validação das vulnerabilidades das dependências.
+**Situação:** ferramenta configurada, mas sem resultados de execução registrados nesta documentação.
 
-**Situação:** plugin configurado, mas sem resultados
-de execução registrados nesta documentação.
+Portanto, o sucesso do build não comprova a ausência de vulnerabilidades nas dependências.
 
-A presença do plugin não significa que todas as
-dependências estejam livres de vulnerabilidades.
+## 10. Utilização de inteligência artificial
 
-## 12. Utilização de inteligência artificial
+Ferramentas de inteligência artificial foram utilizadas como apoio à análise, planejamento, refatoração, implementação de testes e elaboração da documentação.
 
-Durante o desenvolvimento do trabalho, ferramentas de
-inteligência artificial foram utilizadas como apoio
-à análise, refatoração, implementação de testes
-e elaboração da documentação.
-
-### 12.1 Ferramentas e modelos utilizados
+### 10.1 Ferramentas e modelos
 
 | Ferramenta | Desenvolvedor | Modelo | Finalidade |
 |---|---|---|---|
-| ChatGPT | OpenAI | Versão a confirmar | Apoio na análise de smells, refatorações, testes e documentação. |
+| ChatGPT | OpenAI | Versão a confirmar | Apoio na análise de smells, refatorações, testes, interpretação de erros e documentação. |
 | Claude | Anthropic | Versão a confirmar | Apoio no planejamento, configuração das ferramentas e elaboração do CI. |
 
-As versões específicas dos modelos deverão ser confirmadas
-pelos integrantes responsáveis pela utilização de cada
-ferramenta.
+As versões específicas dos modelos deverão ser confirmadas pelos integrantes responsáveis pela utilização de cada ferramenta.
 
-### 12.2 Atividades realizadas com apoio de IA
+### 10.2 Atividades realizadas com apoio de IA
 
 | Atividade | Aplicação |
 |---|---|
-| Diagnóstico inicial | Apoio na identificação e classificação dos code smells. |
-| Planejamento | Sugestão de técnicas de refatoração e organização das etapas. |
-| Refatoração | Sugestão de alterações estruturais nas classes e métodos. |
-| Testes automatizados | Apoio na elaboração e adaptação dos testes de caracterização. |
-| Análise de erros | Interpretação de falhas de compilação, testes e ferramentas de qualidade. |
-| Configuração de ferramentas | Apoio na configuração do H2, Checkstyle, JaCoCo e integração contínua. |
-| Code review | Apoio na interpretação dos comentários e na elaboração das correções. |
-| Controle de versão | Auxílio na resolução de conflitos e organização das branches. |
-| Documentação | Organização das informações, indicadores e evidências das refatorações. |
+| Diagnóstico | Identificação e classificação de code smells. |
+| Planejamento | Seleção das técnicas de refatoração e organização das etapas. |
+| Refatoração | Sugestões de alterações estruturais nas classes e métodos. |
+| Testes | Elaboração e adaptação dos testes de caracterização. |
+| Análise de erros | Interpretação de falhas de compilação e execução. |
+| Configuração de ferramentas | Apoio na configuração do H2, Checkstyle, JaCoCo e CI. |
+| Code review | Interpretação dos comentários e elaboração das correções. |
+| Controle de versão | Apoio na organização das branches e resolução de conflitos. |
+| Documentação | Organização das informações, indicadores e evidências. |
 
-### 12.3 Revisão e validação do código gerado
+### 10.3 Revisão e validação das sugestões
 
-Considerando as orientações relacionadas ao uso de
-inteligência artificial estudadas no Tópico 15, as sugestões
-geradas pelas ferramentas não foram consideradas
-automaticamente corretas.
+Conforme as orientações do Tópico 15, as sugestões produzidas pelas ferramentas de IA não foram consideradas automaticamente corretas.
 
 O processo de validação envolveu:
 
-1. Análise do código existente e de suas responsabilidades.
-2. Avaliação das sugestões apresentadas pela ferramenta.
-3. Adequação das sugestões ao contexto do projeto.
-4. Verificação das dependências e dos contratos existentes.
-5. Implementação das alterações em branches específicas.
-6. Execução dos testes automatizados.
-7. Análise dos relatórios do Checkstyle e JaCoCo.
-8. Verificação dos apontamentos do SonarQube.
-9. Revisão das alterações por meio de Pull Requests.
-10. Correção dos apontamentos identificados pelos integrantes.
-11. Execução das verificações automatizadas no GitHub Actions.
+1. Conferência das sugestões em relação ao código existente.
+2. Avaliação dos impactos nas funcionalidades e dependências.
+3. Adaptação das sugestões ao contexto do projeto.
+4. Implementação em branches específicas.
+5. Execução dos testes automatizados e das ferramentas de qualidade.
+6. Revisão por outros integrantes e correção dos apontamentos.
+7. Submissão às verificações da integração contínua.
 
-A responsabilidade pela aceitação das alterações permanece
-com os integrantes da equipe.
+A responsabilidade pela aceitação e integração das alterações permaneceu com os integrantes da equipe.
 
-### 12.4 Exemplos de limitações encontradas
+### 10.4 Limitações e tratamento
 
 | Limitação | Impacto | Tratamento |
 |---|---|---|
-| Sugestões incompatíveis com o código existente | Possibilidade de erros de compilação e incompatibilidade entre classes. | Conferência das assinaturas dos métodos e adaptação ao projeto. |
-| Alterações que poderiam modificar regras de negócio | Risco de introduzir mudanças funcionais fora do escopo. | Utilização dos testes de caracterização e revisão das sugestões. |
-| Dependência de informações sobre o ambiente | Sugestões podem não considerar configurações locais e dependências disponíveis. | Análise dos erros reais de execução e dos arquivos de configuração. |
-| Código sujeito a apontamentos de análise estática | Uma solução funcional pode não atender a todas as regras de qualidade. | Revisão dos resultados do SonarQube e Checkstyle. |
-| Sugestões de refatorações desnecessárias | Possibilidade de aumentar a complexidade ou ampliar o escopo. | Avaliação dos benefícios e dos riscos antes da implementação. |
-| Informações desatualizadas sobre branches e arquivos | Possibilidade de alterar arquivos incorretos ou gerar links inválidos. | Conferência do estado do Git e da estrutura real do repositório. |
+| Sugestões incompatíveis com o código existente | Possibilidade de erros de compilação. | Conferência das assinaturas e adaptação das sugestões. |
+| Alterações nas regras de negócio | Possibilidade de regressões ou ampliação do escopo. | Testes de caracterização e revisão humana. |
+| Desconhecimento do ambiente local | Sugestões incompatíveis com as dependências disponíveis. | Análise dos erros reais e arquivos de configuração. |
+| Código sujeito a violações de qualidade | Soluções funcionais podem apresentar problemas de manutenibilidade. | Execução do Checkstyle e SonarQube. |
+| Refatorações desnecessárias | Aumento da complexidade ou do escopo. | Avaliação dos benefícios antes da implementação. |
+| Informações incorretas sobre arquivos e branches | Possibilidade de referências inválidas ou alterações inadequadas. | Conferência da estrutura e do histórico do Git. |
 
-### 12.5 Exemplos práticos de revisão das sugestões
+### 10.5 Exemplos práticos de validação
 
-Um exemplo ocorreu durante a implementação do objeto
-`MensagemInput`, em que a utilização de um array dentro
-de um record exigiu ajustes adicionais após a análise
-do SonarQube.
+| Caso | Problema identificado | Tratamento | Evidência |
+|---|---|---|---|
+| MensagemInput | Necessidade de tratamento específico do atributo `byte[]` no record. | Adaptação dos métodos equals, hashCode e toString e inclusão de testes. | [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) |
+| Ambiente de testes | Dependência do PostgreSQL para carregar o contexto. | Configuração do H2 com perfil específico de testes. | [Configuração do H2](../src/test/resources/application-test.properties) |
+| Cadastro de clientes | Exposição da senha no DTO de resposta. | Criação de DTO de saída sem senha e adaptação dos testes. | [Code review do PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11#discussion_r4747353882) |
+| Relatório do Checkstyle | Relatório inicialmente apresentado sem arquivos contabilizados. | Conferência do XML, remoção do cache e nova geração do relatório. | [Relatório final](evidencias/07-validacao-final/checkstyle-summary.png) |
 
-Outro exemplo foi a necessidade de configurar o H2 após
-identificar que o teste de carregamento do contexto
-dependia de uma instância ativa do PostgreSQL.
+Esses exemplos demonstram a necessidade de complementar o uso de IA com inspeção do código, testes, ferramentas de qualidade e revisão humana.
 
-Durante o code review do PR #11, também foi identificada
-a exposição da senha no DTO inicialmente utilizado
-como resposta do cadastro.
+## 11. Ferramentas previstas e não adotadas
 
-Após a análise do apontamento, foi criado um DTO
-específico de saída, acompanhado pela adaptação
-dos testes automatizados.
-
-Esses casos demonstram que as sugestões produzidas
-com apoio de IA precisam ser verificadas por meio
-do código-fonte, dos testes, das ferramentas de
-qualidade e da revisão realizada pelos integrantes.
-
-## 13. Ferramentas previstas e não utilizadas
-
-O PMD foi considerado durante o planejamento inicial
-como ferramenta complementar de análise estática
-e medição de complexidade ciclomática.
-
-Entretanto, não foi integrado às etapas de refatoração
-realizadas até o momento.
-
-O Checkstyle e o SonarQube Cloud foram utilizados
-como ferramentas de análise estática, enquanto o JaCoCo
-forneceu os indicadores de cobertura.
-
-A decisão de não adicionar o PMD evitou a inclusão
-de uma ferramenta adicional sem necessidade comprovada
-para o escopo atual do projeto.
-
-A utilização do Spotless permanece sujeita à confirmação
-da configuração final.
-
-## 14. Resumo da utilização das ferramentas
-
-| Recurso | Ferramenta | Situação |
+| Ferramenta | Finalidade prevista | Justificativa para não adoção |
 |---|---|---|
-| Análise estática local | Checkstyle | Implementado |
-| Supressões justificadas | Checkstyle | PR #16; validação final a confirmar |
-| Formatação automática | Spotless | A confirmar |
-| Testes automatizados | JUnit, Mockito e AssertJ | Implementado |
-| Banco de dados de testes | H2 | Implementado |
-| Verificação da representação JSON | Jackson | Utilizado |
-| Cobertura de código | JaCoCo | Implementado |
-| Hooks do Git | Husky | Implementado |
-| Validação local de commits | Commitlint | Implementado |
-| Validação de commits no CI | Commitlint e GitHub Actions | Implementado |
-| Testes e linter no CI | GitHub Actions | Implementado |
-| Publicação de relatórios de cobertura | GitHub Actions | Implementado no workflow |
-| Análise complementar de qualidade | SonarQube Cloud | Utilizado |
-| Análise de dependências | OWASP Dependency Check | Configurado; execução não comprovada |
-| Apoio de inteligência artificial | ChatGPT e Claude | Utilizados |
+| PMD | Análise estática complementar e medição de complexidade ciclomática. | O Checkstyle e o SonarQube Cloud atenderam às necessidades de análise do escopo, evitando a inclusão de outra ferramenta sem necessidade comprovada. |
+| Spotless / google-java-format | Formatação automática e padronização dos arquivos Java. | A reformatação global ao final do projeto produziria um diff amplo, dificultando a identificação e revisão das refatorações. |
 
-Os resultados definitivos das ferramentas deverão
-ser registrados após a conclusão das configurações
-e a execução da validação final do projeto.
+A complexidade ciclomática foi contemplada pelas regras do Checkstyle, enquanto o JaCoCo disponibilizou indicadores adicionais relacionados à complexidade e à cobertura.
+
+Não foi realizada uma medição independente de complexidade utilizando o PMD.
+
+## 12. Resumo da validação final
+
+A validação final foi realizada em 01/12/2026.
+
+```powershell
+.\mvnw.cmd clean verify "-Ddependency-check.skip=true"
+```
+
+| Indicador | Resultado |
+|---|---|
+| Testes executados | 80 |
+| Falhas | 0 |
+| Erros | 0 |
+| Testes ignorados | 0 |
+| Cobertura de instruções | 91% |
+| Cobertura de linhas | 90,9% |
+| Cobertura de branches | 86% |
+| Violações do Checkstyle antes das refatorações | 34 |
+| Violações após as refatorações | 13 |
+| Violações não suprimidas na validação final | 0 |
+| Checkstyle bloqueante | Ativado |
+| Tempo total do build local | 13,339 segundos |
+| Resultado do build | BUILD SUCCESS |
+
+Os resultados demonstram a evolução dos indicadores de qualidade dentro do escopo das refatorações e das verificações realizadas.
+
+Permanecem pendentes a conferência administrativa dos checks obrigatórios, a consolidação dos resultados dos Quality Gates e a confirmação das versões específicas dos modelos de IA utilizados.
 
 ## Evidências
 
 ### Arquivos de configuração
 
-- [pom.xml](../pom.xml)
-- [checkstyle.xml](../checkstyle.xml)
-- [package.json](../package.json)
-- [package-lock.json](../package-lock.json)
-- [commitlint.config.js](../commitlint.config.js)
+- [Configuração Maven](../pom.xml)
+- [Checkstyle](../checkstyle.xml)
+- [Supressões do Checkstyle](../checkstyle-suppressions.xml)
+- [Dependências npm](../package.json)
+- [Package lock](../package-lock.json)
+- [Commitlint](../commitlint.config.js)
 - [Hook pre-commit](../.husky/pre-commit)
 - [Hook commit-msg](../.husky/commit-msg)
 - [Configuração do H2](../src/test/resources/application-test.properties)
-- [Configuração do Maven Wrapper](../.mvn/wrapper/maven-wrapper.properties)
+- [Maven Wrapper](../.mvn/wrapper/maven-wrapper.properties)
+- [Workflow de CI](../.github/workflows/ci.yml)
 - [Template de Pull Request](../.github/pull_request_template.md)
-- [Workflow de integração contínua](../.github/workflows/ci.yml)
 
-### Relatórios
+### Relatórios das refatorações
 
-- [Baseline do Checkstyle](evidencias/00-baseline-original/baseline-checkstyle.txt)
-- [Medições iniciais](evidencias/01-antes-das-refatoracoes/)
-- [Dead Code e Comments](evidencias/02-dead-code-comments/)
-- [Centralização dos mappers](evidencias/03-centralizacao-mappers/)
-- [Unificação dos serviços](evidencias/04-unificacao-servicos/)
-- [Large Class e Message Chains](evidencias/05-large-class-message-chains/)
-- [Primitive Obsession e Inappropriate Intimacy](evidencias/06-controller-primitive-obsession/)
-
-### Pull Requests
-
-| Pull Request | Evidência |
+| Etapa | Evidência |
 |---|---|
-| [PR #9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Correções relacionadas ao SonarQube e inclusão de testes do MensagemInput. |
-| [PR #10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) | Extração de constantes e reorganização das responsabilidades dos serviços. |
-| [PR #11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Correção da exposição da senha e atualização dos testes. |
-| [PR #15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Configuração do GitHub Actions e inclusão de timeout nos jobs. |
-| [PR #16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) | Configuração de supressões justificadas do Checkstyle. |
+| Baseline original | [Relatório inicial do Checkstyle](evidencias/00-baseline-original/baseline-checkstyle.txt) |
+| Baseline dos testes | [Medições iniciais](evidencias/01-antes-das-refatoracoes/) |
+| Dead Code e Comments | [Relatórios](evidencias/02-dead-code-comments/) |
+| Centralização dos mappers | [Relatórios](evidencias/03-centralizacao-mappers/) |
+| Unificação dos serviços | [Relatórios](evidencias/04-unificacao-servicos/) |
+| Large Class e Message Chains | [Relatórios](evidencias/05-large-class-message-chains/) |
+| Primitive Obsession e Inappropriate Intimacy | [Relatórios](evidencias/06-controller-primitive-obsession/) |
+| Validação final | [Relatórios finais](evidencias/07-validacao-final/) |
 
-### Repositório
+### Evidências finais
+
+- [Relatório final do Checkstyle](evidencias/07-validacao-final/checkstyle-summary.png)
+- [Resultado do Checkstyle no terminal](evidencias/07-validacao-final/checkstyle-terminal1.png)
+- [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
+- [Resultado do build e dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
+
+### Pull Requests relacionadas às ferramentas
+
+| PR | Alteração |
+|---|---|
+| [#2](https://github.com/HianRick/pisciclean-backend-cleancode/pull/2) | Configuração inicial do Checkstyle, JaCoCo, Commitlint e hooks. |
+| [#9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) | Correção dos apontamentos do SonarQube e testes de MensagemInput. |
+| [#10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) | Reorganização dos serviços e extração de constantes. |
+| [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Correção da exposição da senha e adaptação dos testes. |
+| [#15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Configuração do CI e inclusão dos timeouts. |
+| [#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) | Supressões justificadas do Checkstyle. |
+
+### Repositório e integração contínua
 
 - [Histórico de commits](https://github.com/HianRick/pisciclean-backend-cleancode/commits/main/)
-- [Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
-- [Código-fonte dos testes](../src/test/java/)
+- [Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
+- [Código-fonte dos testes](../src/test/java/)
 
-### Comandos de validação
-
-Instalar as dependências das ferramentas locais:
-
-```powershell
-npm ci
-```
-
-Executar os testes e verificações de qualidade:
-
-```powershell
-.\mvnw.cmd clean test jacoco:report checkstyle:check
-```
-
-Gerar o relatório HTML do Checkstyle:
-
-```powershell
-.\mvnw.cmd checkstyle:checkstyle
-```
-
-Executar a validação utilizada no CI:
-
-```powershell
-.\mvnw.cmd -B verify "-Ddependency-check.skip=true"
-```
-
-### Relatórios gerados
+### Localização dos relatórios gerados
 
 | Relatório | Localização |
 |---|---|
-| Checkstyle | `target/reports/checkstyle.html` |
-| JaCoCo | `target/site/jacoco/index.html` |
+| Checkstyle HTML | `target/reports/checkstyle.html` |
+| Checkstyle XML | `target/checkstyle-result.xml` |
+| JaCoCo HTML | `target/site/jacoco/index.html` |
+| JaCoCo CSV | `target/site/jacoco/jacoco.csv` |
 | Testes automatizados | `target/surefire-reports/` |
 | Artefato de cobertura do CI | `jacoco-report` |
 
 ## Roteiro de 1 minuto
 
-Durante o desenvolvimento do projeto, utilizamos diferentes
-ferramentas para acompanhar e melhorar a qualidade do código.
+Durante o desenvolvimento, utilizamos ferramentas para acompanhar a qualidade do código e validar as refatorações.
 
-O Checkstyle foi utilizado como linter, permitindo identificar
-violações de nomenclatura, organização e estrutura do código.
-Após as refatorações estruturais, reduzimos essas violações
-de 34 para 13.
+O Checkstyle foi utilizado como linter, permitindo reduzir as violações de 34 para 13. As ocorrências remanescentes receberam supressões justificadas, permitindo ativar o modo bloqueante e obter zero violações não suprimidas.
 
-Utilizamos JUnit, Mockito e AssertJ para os testes automatizados,
-JaCoCo para acompanhar a cobertura e H2 para eliminar
-a dependência do PostgreSQL durante os testes.
+Utilizamos JUnit, Mockito e AssertJ para os testes, JaCoCo para medir a cobertura e H2 para executar os testes sem depender do PostgreSQL.
 
-Também configuramos o Husky e o Commitlint para integrar
-verificações ao fluxo de commits.
+Também configuramos o Husky e o Commitlint, integrando as verificações ao fluxo local e ao GitHub Actions.
 
-Implementamos um pipeline de integração contínua com
-GitHub Actions, automatizando os testes, o Checkstyle,
-a geração dos relatórios de cobertura e a validação
-das mensagens de commit.
+Na validação final, executamos 80 testes com sucesso e alcançamos 90,9% de cobertura de linhas.
 
-O SonarQube Cloud foi utilizado como ferramenta complementar
-de análise das Pull Requests.
-
-Além disso, utilizamos inteligência artificial como apoio
-às refatorações, revisando as sugestões por meio da análise
-do código, execução dos testes e ferramentas de qualidade.
-
-Durante a apresentação, serão demonstrados os arquivos de
-configuração, os relatórios de qualidade e os mecanismos
-de verificação do repositório.
+Além disso, utilizamos inteligência artificial como apoio às refatorações, validando suas sugestões por meio da inspeção do código, dos testes, das ferramentas de qualidade e dos code reviews.
