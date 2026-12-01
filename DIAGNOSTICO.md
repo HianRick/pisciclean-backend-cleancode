@@ -477,10 +477,10 @@ Conferidos em 01/12/2026:
 - Checks obrigatórios antes do merge: Build, testes e Checkstyle e Commitlint ([05 §8.2](docs/05-repositorio.md)).
 - Execuções do GitHub Actions e Quality Gates do SonarQube Cloud: aprovados ([03 §7 e §8](docs/03-ferramentas.md)).
 - Modelos de inteligência artificial: registrados em [03 §10.1](docs/03-ferramentas.md).
+- Levantamento de autorias, revisões e commits: atualizado para as PRs #1 a #22 ([05 §4, §6 e §9](docs/05-repositorio.md)).
 
-Permanecem para a etapa final:
+Permanece para a etapa final:
 
-- Atualização do levantamento de autorias e revisões após as últimas PRs.
 - Comprovação da validação manual das funcionalidades com o aplicativo e Postman.
 
 Os resultados e as limitações relacionados ao processo de desenvolvimento estão detalhados em [Organização do Repositório](docs/05-repositorio.md).

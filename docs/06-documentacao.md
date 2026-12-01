@@ -714,7 +714,7 @@ As limitações devem ser consideradas antes de uma eventual utilização da apl
 | Conferência administrativa das proteções | Confirmada ([05 §8](05-repositorio.md#8-proteção-das-branches)) |
 | Conferência formal das discussões | Confirmada |
 | Consolidação das execuções do CI e Quality Gates | Confirmadas ([03 §7.4 e §8](03-ferramentas.md)) |
-| Atualização das métricas de autoria e revisão | Levantamento histórico registrado; PRs posteriores a complementar |
+| Atualização das métricas de autoria e revisão | Atualizada para as PRs #1 a #22 ([05 §6](05-repositorio.md)) |
 
 A documentação reúne os registros técnicos e organizacionais do projeto, preservando os resultados efetivamente obtidos. A atualização das métricas de autoria e revisão após as últimas PRs está registrada no [bloco 05](05-repositorio.md).
 
