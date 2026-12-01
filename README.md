@@ -106,6 +106,8 @@ na documentação de arquitetura e dependências.
 ```text
 pisciclean-backend-cleancode/
 ├── .github/
+│   ├── workflows/
+│   │   └── ci.yml
 │   └── pull_request_template.md
 ├── .husky/
 │   ├── pre-commit
@@ -113,13 +115,9 @@ pisciclean-backend-cleancode/
 ├── .mvn/
 ├── docs/
 │   ├── evidencias/
-│   ├── README.md
-│   ├── 01-analise-de-smells.md
-│   ├── 02-cobertura-de-testes.md
-│   ├── 03-ferramentas.md
-│   ├── 04-arquitetura-e-dependencias.md
-│   ├── 05-repositorio.md
-│   └── 06-documentacao.md
+│   │   └── 00-baseline-original/
+│   │       └── baseline-checkstyle.txt
+│   └── README.md
 ├── src/
 │   ├── main/
 │   │   ├── java/com/example/backend_piscina/
@@ -138,7 +136,8 @@ pisciclean-backend-cleancode/
 │       ├── java/
 │       └── resources/
 │           └── application-test.properties
-├── baseline-checkstyle.txt
+├── .gitattributes
+├── .gitignore
 ├── checkstyle.xml
 ├── commitlint.config.js
 ├── package.json
@@ -146,9 +145,7 @@ pisciclean-backend-cleancode/
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
-├── DIAGNOSTICO.md
 ├── CHANGELOG.md
-├── LICENSE
 └── README.md
 ```
 
@@ -367,6 +364,7 @@ O relatório de cobertura é disponibilizado em:
 | Commitlint | Validação das mensagens de commit | `commitlint.config.js` |
 | SonarQube Cloud | Análise estática de código | Integração com GitHub |
 | OWASP Dependency Check | Análise de vulnerabilidades em dependências | `pom.xml` |
+| GitHub Actions | Automação da execução dos testes e verificações de qualidade | `.github/workflows/ci.yml` |
 
 ### Executar Checkstyle
 
@@ -538,10 +536,14 @@ O objetivo deste trabalho é melhorar a estrutura interna
 e a qualidade do código, evitando alterações desnecessárias
 nas funcionalidades existentes.
 
+Durante o processo de code review, foi corrigida a exposição
+da senha na resposta do cadastro de clientes, por meio da
+separação dos DTOs de entrada e saída.
+
 Alguns defeitos funcionais e problemas de segurança
-identificados no diagnóstico, relacionados ao cadastro,
-autenticação, autorização e exclusão de clientes, foram
-mantidos fora do escopo das refatorações.
+relacionados ao armazenamento de senhas, autenticação,
+autorização e exclusão de clientes permanecem fora
+do escopo das refatorações.
 
 Esses problemas estão documentados e devem ser tratados
 antes de uma eventual utilização do sistema em produção.
@@ -559,16 +561,12 @@ os seis blocos definidos para a apresentação final.
 
 | Documento | Conteúdo |
 |---|---|
-| [Diagnóstico inicial](DIAGNOSTICO.md) | Análise inicial e planejamento |
 | [Índice da documentação](docs/README.md) | Organização dos documentos |
-| [01 - Análise de smells](docs/01-analise-de-smells.md) | Identificação e refatoração dos smells |
-| [02 - Cobertura de testes](docs/02-cobertura-de-testes.md) | Testes, cobertura e resultados |
-| [03 - Ferramentas](docs/03-ferramentas.md) | Ferramentas de qualidade e uso de IA |
-| [04 - Arquitetura e dependências](docs/04-arquitetura-e-dependencias.md) | Alterações estruturais e acoplamento |
-| [05 - Repositório](docs/05-repositorio.md) | Branches, commits, PRs e revisões |
-| [06 - Documentação](docs/06-documentacao.md) | Instalação, documentação e licença |
 | [Evidências](docs/evidencias/) | Relatórios e registros das refatorações |
 | [Changelog](CHANGELOG.md) | Histórico das alterações realizadas |
+
+Os seis documentos detalhados serão disponibilizados após
+a integração da branch `docs/012-documentacao-final`.
 
 ## Licença
 
