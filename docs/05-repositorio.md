@@ -500,7 +500,7 @@ Os três apontamentos principais bloqueantes, registrados nos PRs #11, #12 e #13
 
 O apontamento do PR #2, encaminhado para implementação posterior, foi tratado na etapa de ativação do Checkstyle bloqueante.
 
-A resolução formal de todas as discussões na interface do GitHub permanece sujeita à conferência.
+A resolução formal das discussões de code review foi confirmada na interface do GitHub.
 
 ### 5.6 Exceções identificadas
 
@@ -1086,7 +1086,7 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 | Aprovação de outro integrante em cada PR | Parcialmente atendido na coleta | 15 de 17 PRs |
 | Comentários substantivos classificados em cada PR | Parcialmente atendido na coleta | 13 de 17 PRs |
 | Pelo menos duas PRs com comentários substantivos por integrante | Atendido | Patricia: 6; Hian: 2; Katleen: 5 |
-| Resolução dos comentários antes do merge | Correções registradas; conferência formal pendente | Seção 5 |
+| Resolução formal das discussões | Confirmada | Histórico de code reviews das Pull Requests |
 | Template de Pull Request | Implementado | `.github/pull_request_template.md` |
 | Proteção administrativa da main | Pendente de conferência | Regras do GitHub |
 | Checks obrigatórios | Pendente de conferência administrativa | Regras do GitHub |
@@ -1225,7 +1225,6 @@ gh api repos/HianRick/pisciclean-backend-cleancode/pulls/comments --paginate --j
 - Conferência administrativa da proteção da branch original.
 - Conferência administrativa da proteção da main.
 - Confirmação dos checks obrigatórios.
-- Conferência formal da resolução das discussões.
 - Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
 - Confirmação da autoria individual dos seis commits com identificação genérica.
 - Confirmação da visibilidade pública do repositório.

@@ -712,7 +712,7 @@ As limitações devem ser consideradas antes de uma eventual utilização da apl
 | Spotless | Não adotado, com justificativa |
 | Integração dos seis documentos à main | Realizada pelo PR #17 |
 | Conferência administrativa das proteções | Pendente |
-| Conferência formal das discussões | Pendente |
+| Conferência formal das discussões | Confirmada |
 | Consolidação das execuções do CI e Quality Gates | Pendente |
 | Atualização das métricas de autoria e revisão | Levantamento histórico registrado; PRs posteriores a complementar |
 
