@@ -255,7 +255,7 @@ A cobertura final superou a meta inicial estabelecida para o projeto.
 | `services` | 99% | 99,3% | 94% |
 | `mappers` | 100% | 100% | 100% |
 | `entities.enums` | 100% | 100% | N/A |
-| Pacote principal | 92% | 83,8% | N/A |
+| Pacote principal | 92% | 83,3% | N/A |
 | **Total** | **91%** | **91,0%** | **86%** |
 
 N/A indica ausência de branches aplicáveis no relatório. Os percentuais de linhas foram calculados a partir das quantidades apresentadas no JaCoCo.

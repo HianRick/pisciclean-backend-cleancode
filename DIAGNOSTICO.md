@@ -68,8 +68,9 @@ Saída do cloc (v2.12), executado sobre `src/main/java` do commit `6c43824`:
 ```text
 Language    files   blank   comment   code
 Java           35     304        20   1118
+```
 
-Evidências: saída do cloc (docs/evidencias/00-baseline-original/cloc-original.txt) · print da execução (docs/evidencias/00-baseline-original/cloc-original.png)
+Evidências: [saída do cloc](docs/evidencias/00-baseline-original/cloc-original.txt) · [print da execução](docs/evidencias/00-baseline-original/cloc-original.png)
 
 ## 2. Baseline — estado anterior à refatoração
 
