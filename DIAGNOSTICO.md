@@ -466,7 +466,6 @@ Os seguintes itens permanecem sujeitos à conferência final:
 
 - Proteção administrativa das branches original e main.
 - Obrigatoriedade dos checks antes do merge.
-- Resolução formal das discussões dos code reviews.
 - Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
 - Atualização do levantamento de autorias e revisões após as últimas PRs.
 - Confirmação das versões específicas dos modelos de inteligência artificial.
