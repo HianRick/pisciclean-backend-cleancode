@@ -8,18 +8,17 @@ desenvolvido na disciplina de Clean Code.
 
 | Documento | Descrição |
 |---|---|
-| 01 - Análise de code smells | Identificação dos smells e técnicas de refatoração aplicadas. |
-| 02 - Cobertura de testes | Testes automatizados, cobertura e comparação dos resultados. |
-| 03 - Ferramentas | Ferramentas de qualidade, automação e utilização de inteligência artificial. |
-| 04 - Arquitetura e dependências | Organização arquitetural, responsabilidades e dependências. |
-| 05 - Repositório | Organização das branches, commits, pull requests e code reviews. |
-| 06 - Documentação | Instalação, execução, licença e decisões arquiteturais. |
-
-Os seis documentos detalhados serão disponibilizados após
-a integração da branch `docs/012-documentacao-final`.
+| [01 - Análise de code smells](01-analise-de-smells.md) | Identificação dos smells e técnicas de refatoração aplicadas. |
+| [02 - Cobertura de testes](02-cobertura-de-testes.md) | Testes automatizados, cobertura e comparação dos resultados. |
+| [03 - Ferramentas](03-ferramentas.md) | Ferramentas de qualidade, automação e utilização de inteligência artificial. |
+| [04 - Arquitetura e dependências](04-arquitetura-e-dependencias.md) | Organização arquitetural, responsabilidades e dependências. |
+| [05 - Repositório](05-repositorio.md) | Organização das branches, commits, pull requests e code reviews. |
+| [06 - Documentação](06-documentacao.md) | Instalação, execução, licença e decisões arquiteturais. |
 
 ## Documentos complementares
 
 - [README principal](../README.md)
+- [Diagnóstico inicial](../DIAGNOSTICO.md)
 - [Changelog](../CHANGELOG.md)
 - [Evidências das refatorações](evidencias/)
+- [Licença](../LICENSE)

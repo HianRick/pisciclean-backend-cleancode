@@ -117,7 +117,13 @@ pisciclean-backend-cleancode/
 │   ├── evidencias/
 │   │   └── 00-baseline-original/
 │   │       └── baseline-checkstyle.txt
-│   └── README.md
+│   ├── README.md
+│   ├── 01-analise-de-smells.md
+│   ├── 02-cobertura-de-testes.md
+│   ├── 03-ferramentas.md
+│   ├── 04-arquitetura-e-dependencias.md
+│   ├── 05-repositorio.md
+│   └── 06-documentacao.md
 ├── src/
 │   ├── main/
 │   │   ├── java/com/example/backend_piscina/
@@ -561,12 +567,16 @@ os seis blocos definidos para a apresentação final.
 
 | Documento | Conteúdo |
 |---|---|
+| [Diagnóstico inicial](DIAGNOSTICO.md) | Análise inicial e planejamento |
 | [Índice da documentação](docs/README.md) | Organização dos documentos |
+| [01 - Análise de smells](docs/01-analise-de-smells.md) | Identificação e refatoração dos smells |
+| [02 - Cobertura de testes](docs/02-cobertura-de-testes.md) | Testes, cobertura e resultados |
+| [03 - Ferramentas](docs/03-ferramentas.md) | Ferramentas de qualidade e uso de IA |
+| [04 - Arquitetura e dependências](docs/04-arquitetura-e-dependencias.md) | Alterações estruturais e acoplamento |
+| [05 - Repositório](docs/05-repositorio.md) | Branches, commits, PRs e revisões |
+| [06 - Documentação](docs/06-documentacao.md) | Instalação, documentação e licença |
 | [Evidências](docs/evidencias/) | Relatórios e registros das refatorações |
 | [Changelog](CHANGELOG.md) | Histórico das alterações realizadas |
-
-Os seis documentos detalhados serão disponibilizados após
-a integração da branch `docs/012-documentacao-final`.
 
 ## Licença
 
