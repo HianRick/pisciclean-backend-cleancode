@@ -471,13 +471,16 @@ A cobertura e os indicadores do linter não garantem a ausência de defeitos fun
 
 ### 10.2 Conferências complementares
 
-Os seguintes itens permanecem sujeitos à conferência final:
+Conferidos em 01/12/2026:
 
-- Proteção administrativa das branches original e main.
-- Obrigatoriedade dos checks antes do merge.
-- Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
+- Proteção das branches original e main: confirmada ([05 §8](docs/05-repositorio.md)).
+- Checks obrigatórios antes do merge: Build, testes e Checkstyle e Commitlint ([05 §8.2](docs/05-repositorio.md)).
+- Execuções do GitHub Actions e Quality Gates do SonarQube Cloud: aprovados ([03 §7 e §8](docs/03-ferramentas.md)).
+- Modelos de inteligência artificial: registrados em [03 §10.1](docs/03-ferramentas.md).
+
+Permanecem para a etapa final:
+
 - Atualização do levantamento de autorias e revisões após as últimas PRs.
-- Confirmação das versões específicas dos modelos de inteligência artificial.
 - Comprovação da validação manual das funcionalidades com o aplicativo e Postman.
 
 Os resultados e as limitações relacionados ao processo de desenvolvimento estão detalhados em [Organização do Repositório](docs/05-repositorio.md).

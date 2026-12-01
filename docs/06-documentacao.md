@@ -707,16 +707,16 @@ As limitações devem ser consideradas antes de uma eventual utilização da apl
 | Registros de decisões arquiteturais | Dez ADRs documentados |
 | Seis documentos e índice | Implementados |
 | Evidências das refatorações | Organizadas por etapa |
-| Indicadores finais de qualidade | Validação local registrada |
+| Indicadores finais de qualidade | Validação local e CI registrado (413/454 linhas, 91,0%) |
 | Checkstyle bloqueante | Ativado |
 | Spotless | Não adotado, com justificativa |
 | Integração dos seis documentos à main | Realizada pelo PR #17 |
-| Conferência administrativa das proteções | Pendente |
+| Conferência administrativa das proteções | Confirmada ([05 §8](05-repositorio.md#8-proteção-das-branches)) |
 | Conferência formal das discussões | Confirmada |
-| Consolidação das execuções do CI e Quality Gates | Pendente |
+| Consolidação das execuções do CI e Quality Gates | Confirmadas ([03 §7.4 e §8](03-ferramentas.md)) |
 | Atualização das métricas de autoria e revisão | Levantamento histórico registrado; PRs posteriores a complementar |
 
-A documentação reúne os registros técnicos e organizacionais do projeto, preservando os resultados efetivamente obtidos e identificando as verificações que ainda dependem de confirmação.
+A documentação reúne os registros técnicos e organizacionais do projeto, preservando os resultados efetivamente obtidos. A atualização das métricas de autoria e revisão após as últimas PRs está registrada no [bloco 05](05-repositorio.md).
 
 ## Evidências
 
