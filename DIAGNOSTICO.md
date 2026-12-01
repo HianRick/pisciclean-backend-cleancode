@@ -61,7 +61,16 @@ A medição inicial considerou os arquivos Java presentes em `src/main/java` da 
 
 A contagem corresponde à versão original, anterior à implementação dos testes de caracterização e às refatorações.
 
-O total registrado supera a faixa de 400 a 800 linhas indicada nas orientações da disciplina. A medição original foi preservada para manter a transparência do diagnóstico.
+O total de 1.118 linhas supera a faixa de 400 a 800 linhas indicada nas orientações. O escopo foi apresentado na Entrega 01 com essa medição e aprovado pelo professor.
+
+Saída do cloc (v2.12), executado sobre `src/main/java` do commit `6c43824`:
+
+```text
+Language    files   blank   comment   code
+Java           35     304        20   1118
+```
+
+Evidências: [saída do cloc](docs/evidencias/00-baseline-original/cloc-original.txt) · [print da execução](docs/evidencias/00-baseline-original/cloc-original.png)
 
 ## 2. Baseline — estado anterior à refatoração
 
@@ -274,7 +283,7 @@ As informações sobre autoria, revisores, aprovações, datas e evidências est
 | SonarQube Cloud | Realizar análise estática complementar nas PRs. | Utilizado |
 | OWASP Dependency Check | Analisar vulnerabilidades nas dependências. | Configurado, sem execução comprovada |
 | Formatador da IDE | Auxiliar na formatação do código. | Utilizado |
-| Postman | Validar manualmente os endpoints. | Validação a confirmar |
+| Postman / requisições HTTP | Validar manualmente os endpoints. | Validado em 01/12/2026 com requisições HTTP (curl) nas duas versões ([original](docs/evidencias/09-validacao-manual/validacao-original.txt) e [refatorada](docs/evidencias/09-validacao-manual/validacao-refatorada.txt)) |
 | ChatGPT e Claude | Auxiliar na análise, refatoração, testes e documentação. | Utilizados |
 
 ### 7.1 Alterações nas ferramentas previstas
@@ -304,7 +313,7 @@ Os detalhes das versões, configurações e evidências estão disponíveis em [
 
 ### 8.2 Limitações
 
-- **Cobertura parcial de testes:** a meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços. A validação final alcançou 90,9% de cobertura de linhas, mas algumas áreas permanecem parcialmente cobertas.
+- **Cobertura parcial de testes:** a meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços. A validação final alcançou 91,0% de cobertura de linhas, mas algumas áreas permanecem parcialmente cobertas.
 
 - **Funcionalidades não consumidas pelo aplicativo:** os endpoints de conversas e mensagens não são utilizados pela versão do frontend descrita no diagnóstico. A validação manual completa desses endpoints permanece sem comprovação registrada.
 
@@ -435,7 +444,7 @@ A validação final foi realizada em 01/12/2026, utilizando:
 |---|---:|---:|
 | Testes automatizados | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 | Cobertura de branches | 80% | 86% |
 | Violações antes das supressões | 34 | 13 |
 | Violações não suprimidas | 34 | 0 |
@@ -462,14 +471,31 @@ A cobertura e os indicadores do linter não garantem a ausência de defeitos fun
 
 ### 10.2 Conferências complementares
 
-Os seguintes itens permanecem sujeitos à conferência final:
+Conferidos em 01/12/2026:
 
-- Proteção administrativa das branches original e main.
-- Obrigatoriedade dos checks antes do merge.
-- Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
-- Atualização do levantamento de autorias e revisões após as últimas PRs.
-- Confirmação das versões específicas dos modelos de inteligência artificial.
-- Comprovação da validação manual das funcionalidades com o aplicativo e Postman.
+- Proteção das branches original e main: confirmada ([05 §8](docs/05-repositorio.md)).
+- Checks obrigatórios antes do merge: Build, testes e Checkstyle e Commitlint ([05 §8.2](docs/05-repositorio.md)).
+- Execuções do GitHub Actions e Quality Gates do SonarQube Cloud: aprovados ([03 §7 e §8](docs/03-ferramentas.md)).
+- Modelos de inteligência artificial: registrados em [03 §10.1](docs/03-ferramentas.md).
+- Levantamento de autorias, revisões e commits: atualizado para as PRs #1 a #22 ([05 §4, §6 e §9](docs/05-repositorio.md)).
+- Validação manual das funcionalidades: a versão original (branch `original`) e a refatorada (`main`) foram executadas lado a lado, com bancos PostgreSQL separados, e receberam a mesma sequência de requisições HTTP.
+
+| Funcionalidade | Requisições | Original | Refatorada |
+|---|---|---|---|
+| Cadastro de cliente | `POST /cliente` | 201 | 201 |
+| Login válido e inválido | `POST /cliente/login` | 200 / 401 | 200 / 401 |
+| Consulta de cliente | `GET /cliente/{id}` | 200 | 200 |
+| Criação de serviço | `POST /servicos` | 201 (`PENDENTE`) | 201 (`PENDENTE`) |
+| Listagem por cliente | `GET /servicos/cliente/{id}` | 200 | 200 |
+| Atualização de status | `PATCH /servicos/{id}/status` | 200 (`AGENDADO`) | 200 (`AGENDADO`) |
+| Conclusão do serviço | `PATCH /servicos/{id}/concluido` | 200 (`CONCLUIDO`) | 200 (`CONCLUIDO`) |
+| Conversa | `POST /conversas/conversas`, `GET .../conversas/ultima` | 201 / 200 | 201 / 200 |
+
+As respostas são equivalentes, com uma diferença intencional: no cadastro, a versão original devolve o campo `senha`, e a refatorada não, em razão da correção bloqueante registrada na PR #11 (`ClienteCadastroOutputDTO`).
+
+Comportamento preservado nas duas versões: a resposta do login apresenta os valores de `login` e `role` invertidos (`"login":"USER","role":"demo"`). O defeito já existia na versão original e foi mantido, pois a refatoração não altera comportamento.
+
+Evidências: [validação da original](docs/evidencias/09-validacao-manual/validacao-original.txt) · [validação da refatorada](docs/evidencias/09-validacao-manual/validacao-refatorada.txt)
 
 Os resultados e as limitações relacionados ao processo de desenvolvimento estão detalhados em [Organização do Repositório](docs/05-repositorio.md).
 

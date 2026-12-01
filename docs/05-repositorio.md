@@ -20,7 +20,7 @@ O trabalho contemplou diagnóstico, configuração das ferramentas de qualidade,
 
 | Recurso | Finalidade |
 |---|---|
-| Issues | Registro e acompanhamento de atividades, quando utilizadas. |
+| Issues |  Não utilizadas. O planejamento ficou no diagnóstico e o acompanhamento, nas Pull Requests. |
 | Branches | Isolamento das alterações de cada etapa. |
 | Commits | Registro incremental das modificações. |
 | Pull Requests | Revisão, validação e integração das alterações. |
@@ -29,9 +29,8 @@ O trabalho contemplou diagnóstico, configuração das ferramentas de qualidade,
 | SonarQube Cloud | Análise estática complementar das PRs. |
 | Documentação Markdown | Registro das decisões, resultados e evidências. |
 
-O planejamento está registrado no [Diagnóstico inicial](../DIAGNOSTICO.md).
 
-A utilização efetiva das Issues permanece sujeita à conferência final.
+As Issues do GitHub não foram utilizadas. As atividades foram planejadas no [Diagnóstico inicial](../DIAGNOSTICO.md) (catálogo de smells, ordem de execução e PRs previstas) e acompanhadas por branches e Pull Requests. O template de PR vincula cada alteração ao ID do smell (CS-01 a CS-09).
 
 - [Issues do projeto](https://github.com/HianRick/pisciclean-backend-cleancode/issues)
 - [Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
@@ -77,7 +76,7 @@ O endereço de e-mail da autora foi omitido da transcrição.
 | Commit registrado no diagnóstico | `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
 | Commit encontrado na branch remota | `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
 | Preservação da versão original | Confirmada na data da coleta |
-| Proteção administrativa contra alterações | Pendente de conferência |
+| Proteção administrativa contra alterações | Confirmada: Lock branch ativo ([print](evidencias/08-configuracoes-repositorio/protecao-original.png)) |
 
 **Evidências:**
 
@@ -88,18 +87,16 @@ O endereço de e-mail da autora foi omitido da transcrição.
 
 A branch main concentra a versão refatorada, incluindo os testes, ferramentas de qualidade, refatorações estruturais, documentação e integração contínua.
 
-O levantamento histórico das PRs e dos commits apresentado neste documento foi realizado em 01/12/2026, utilizando como referência o commit:
+O levantamento das PRs e dos commits apresentado neste documento foi atualizado em 01/12/2026, utilizando como referência o commit:
 
 ```text
-223a4fc Merge pull request #16 from HianRick/chore/014-checkstyle-supressoes
+3ae9eb1 docs: atualiza conferencias finais no diagnostico e no bloco 06
 ```
 
-Esse hash representa o ponto de referência da coleta histórica, não necessariamente o último commit da versão final.
-
-Após essa coleta, foram realizadas atualizações complementares na documentação e a ativação do Checkstyle bloqueante.
+Esse commit corresponde à main após o merge da PR #21, acrescida dos commits da PR #22, coletados antes do seu merge. Uma coleta anterior utilizou o commit `223a4fc` (merge da PR #16).
 
 - [Branch main](https://github.com/HianRick/pisciclean-backend-cleancode/tree/main)
-- [Commit de referência](https://github.com/HianRick/pisciclean-backend-cleancode/commit/223a4fc)
+- [Commit de referência](https://github.com/HianRick/pisciclean-backend-cleancode/commit/3ae9eb1)
 - [Comparação entre original e main](https://github.com/HianRick/pisciclean-backend-cleancode/compare/original...main)
 
 ### 2.3 Branches de desenvolvimento
@@ -263,7 +260,7 @@ Não foi realizada uma reescrita retroativa do histórico, preservando os regist
 
 As alterações foram organizadas em PRs específicas, contendo objetivos, smells relacionados, técnicas aplicadas, testes e resultados das ferramentas de qualidade, quando aplicáveis.
 
-O levantamento histórico foi realizado em 01/12/2026, considerando as PRs #1 a #17.
+O levantamento foi realizado em 01/12/2026, considerando as PRs #1 a #22. A PR #22 estava em revisão no momento da coleta.
 
 ### 4.1 Registro das Pull Requests
 
@@ -286,6 +283,11 @@ O levantamento histórico foi realizado em 01/12/2026, considerando as PRs #1 a 
 | [#15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Integração contínua. | Hian | Patricia | — | Aprovada e mergeada |
 | [#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) | Supressões do Checkstyle. | Hian | Patricia | CS-01 e ocorrências remanescentes | Aprovada e mergeada |
 | [#17](https://github.com/HianRick/pisciclean-backend-cleancode/pull/17) | Integração da documentação. | Patricia | Hian | — | Aprovada e mergeada |
+| [#18](https://github.com/HianRick/pisciclean-backend-cleancode/pull/18) | Evidências de autoria e code review. | Patricia | Katleen | — | Aprovada e mergeada |
+| [#19](https://github.com/HianRick/pisciclean-backend-cleancode/pull/19) | Ativação do Checkstyle bloqueante. | Patricia | Katleen | CS-01 e ocorrências remanescentes | Aprovada e mergeada |
+| [#20](https://github.com/HianRick/pisciclean-backend-cleancode/pull/20) | Consolidação dos resultados finais. | Patricia | Katleen | — | Aprovada e mergeada |
+| [#21](https://github.com/HianRick/pisciclean-backend-cleancode/pull/21) | Registros da validação final. | Patricia | Katleen | — | Aprovada e mergeada |
+| [#22](https://github.com/HianRick/pisciclean-backend-cleancode/pull/22) | Conferência final das evidências e indicadores. | Hian | Em revisão | — | Aberta no momento da coleta |
 
 Os smells associados às PRs de testes representam a relação dos testes com as refatorações posteriores.
 
@@ -314,8 +316,13 @@ Os horários estão apresentados em UTC, conforme retornado pelo GitHub CLI.
 | #15 | 01/12/2026 00:32:18 | 01/12/2026 01:16:28 | 01/12/2026 01:16:45 |
 | #16 | 01/12/2026 02:04:12 | 01/12/2026 03:04:49 | 01/12/2026 03:04:58 |
 | #17 | 01/12/2026 02:56:59 | 01/12/2026 02:58:22 | 01/12/2026 02:58:38 |
+| #18 | 01/12/2026 03:39:36 | 01/12/2026 03:40:19 | 01/12/2026 03:40:39 |
+| #19 | 01/12/2026 03:55:07 | 01/12/2026 03:55:34 | 01/12/2026 03:56:33 |
+| #20 | 01/12/2026 04:32:08 | 01/12/2026 04:33:22 | 01/12/2026 04:33:30 |
+| #21 | 01/12/2026 04:44:41 | 01/12/2026 04:45:37 | 01/12/2026 04:45:46 |
+| #22 | 01/12/2026 12:40:55 | Em revisão | — |
 
-Todas as 15 aprovações válidas identificadas foram realizadas por integrantes diferentes dos autores e ocorreram antes dos respectivos merges.
+Todas as 19 aprovações válidas identificadas foram realizadas por integrantes diferentes dos autores e ocorreram antes dos respectivos merges.
 
 As datas demonstram a sequência incremental das atividades.
 
@@ -351,23 +358,22 @@ Foi configurado um template para padronizar as descrições das PRs, contempland
 - [Template de Pull Request](../.github/pull_request_template.md)
 - [Commit de inclusão do template](https://github.com/HianRick/pisciclean-backend-cleancode/commit/20cbd9e)
 
-### 4.5 Resumo quantitativo da coleta histórica
+### 4.5 Resumo quantitativo
 
 | Indicador | Quantidade |
 |---|---:|
-| Pull Requests registradas | 17 |
-| Pull Requests mergeadas | 17 |
-| Mergeadas diretamente na main | 16 |
+| Pull Requests registradas | 22 |
+| Pull Requests mergeadas | 21 |
+| Mergeadas diretamente na main | 20 |
 | Mergeadas em branch intermediária | 1 |
-| Com aprovação registrada | 15 |
-| Sem aprovação registrada | 2 |
+| Em revisão no momento da coleta | 1 (#22) |
+| Com aprovação registrada | 19 |
+| Sem aprovação registrada | 2 (#1 e #14) |
 | Com comentário substantivo identificado | 13 |
-| Sem comentário substantivo identificado | 4 |
+| Sem comentário substantivo identificado | 8 |
 | PRs de refatoração estrutural | 5 |
 
-Esses valores correspondem exclusivamente ao levantamento das PRs #1 a #17.
-
-As PRs posteriores, relacionadas à consolidação da documentação e à ativação do Checkstyle bloqueante, não estão incluídas nesses quantitativos.
+Os indicadores de aprovação e comentários consideram as 21 PRs mergeadas. A PR #22 não está incluída por estar em revisão no momento da coleta.
 
 ## 5. Code Review
 
@@ -492,7 +498,7 @@ Para a contabilização, foi considerado um apontamento principal classificado p
 | PRs com apontamento principal substantivo | 13 |
 | Apontamentos principais não bloqueantes | 10 |
 | Apontamentos principais bloqueantes | 3 |
-| PRs sem apontamento substantivo identificado | 4 |
+| PRs sem apontamento substantivo identificado | 8 |
 | PRs com commits de correção identificados na coleta | 12 |
 | Apontamentos encaminhados para implementação posterior | 1 |
 
@@ -512,6 +518,7 @@ A resolução formal das discussões de code review foi confirmada na interface 
 | #14 | Mergeada em uma branch intermediária sem revisão ou aprovação registrada. |
 | #16 | Aprovação registrada, mas sem comentário substantivo identificado na coleta. |
 | #17 | Aprovação registrada, mas sem comentário substantivo identificado na coleta. |
+| #18 a #21 | Aprovação registrada, mas sem comentário substantivo. Integradas cerca de um minuto após a abertura, na consolidação final da documentação. |
 
 O PR #14 foi sucedido pelo PR #17, que integrou corretamente a documentação à main e recebeu aprovação de outro integrante.
 
@@ -537,18 +544,18 @@ Conforme os requisitos da disciplina, cada integrante deve ser autor de pelo men
 
 | Integrante | PRs de autoria | PRs aprovadas de colegas | PRs com comentários substantivos |
 |---|---|---|---|
-| Patricia | #7, #8, #9, #10, #11, #12, #13, #14 e #17 | #2, #3, #4, #5, #6, #15 e #16 | #2, #3, #4, #5, #6 e #15 |
-| Hian | #1, #15 e #16 | #10, #11 e #17 | #10 e #11 |
-| Katleen | #2, #3, #4, #5 e #6 | #7, #8, #9, #12 e #13 | #7, #8, #9, #12 e #13 |
+| Patricia | #7, #8, #9, #10, #11, #12, #13, #14, #17, #18, #19, #20 e #21 | #2, #3, #4, #5, #6, #15 e #16 | #2, #3, #4, #5, #6 e #15 |
+| Hian | #1, #15, #16 e #22 | #10, #11 e #17 | #10 e #11 |
+| Katleen | #2, #3, #4, #5 e #6 | #7, #8, #9, #12, #13, #18, #19, #20 e #21 | #7, #8, #9, #12 e #13 |
 
 ### 6.3 Consolidação da participação
 
 | Integrante | PRs de autoria | PRs aprovadas | PRs com comentários substantivos | Mínimo quantitativo |
 |---|---:|---:|---:|---|
-| Patricia | 9 | 7 | 6 | Atendido |
-| Hian | 3 | 3 | 2 | Atendido |
-| Katleen | 5 | 5 | 5 | Atendido |
-| **Total** | **17** | **15** | **13** | — |
+| Patricia | 13 | 7 | 6 | Atendido |
+| Hian | 4 | 3 | 2 | Atendido |
+| Katleen | 5 | 9 | 5 | Atendido |
+| **Total** | **22** | **19** | **13** | — |
 
 Foram contabilizadas PRs distintas, desconsiderando aprovações descartadas, aprovações repetidas e comentários realizados pelos próprios autores.
 
@@ -556,7 +563,7 @@ Os três integrantes atingiram o mínimo quantitativo de autoria e revisão de P
 
 Também foram identificados comentários substantivos de cada integrante em pelo menos duas PRs distintas de colegas.
 
-Os valores correspondem à coleta histórica das PRs #1 a #17 e não incluem as contribuições posteriores.
+Os valores correspondem às PRs #1 a #22. A aprovação e os comentários da PR #22 não estão incluídos, pois ela estava em revisão no momento da coleta.
 
 O atendimento integral dos requisitos qualitativos de revisão deve considerar as exceções registradas na seção 5.6.
 
@@ -665,7 +672,7 @@ Durante a unificação das mensagens, foram realizados ajustes nos métodos `equ
 | [7522f26](https://github.com/HianRick/pisciclean-backend-cleancode/commit/7522f26) | Inclusão dos testes de MensagemInput. |
 | [a29c08d](https://github.com/HianRick/pisciclean-backend-cleancode/commit/a29c08d) | Atualização das evidências. |
 
-A consolidação dos resultados finais dos Quality Gates permanece sujeita à conferência dos checks.
+Nas PRs finais ([#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) a [#21](https://github.com/HianRick/pisciclean-backend-cleancode/pull/21)), todas registraram **Quality Gate passed** ([print da PR #21](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)).
 
 ### 7.6 Supressões e ativação do Checkstyle bloqueante
 
@@ -697,7 +704,7 @@ A validação foi realizada em 01/12/2026.
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Violações iniciais do Checkstyle | 34 |
 | Violações após as refatorações | 13 |
@@ -722,95 +729,112 @@ O Spotless, previsto no diagnóstico, não foi adotado. A formatação global ao
 
 ## 8. Proteção das branches
 
-As branches principais devem possuir mecanismos de proteção destinados à preservação da versão original e à validação das alterações integradas.
-
-A conferência administrativa depende do acesso às configurações do repositório.
+As regras foram conferidas em 01/12/2026 nas configurações do repositório (Settings → Branches).
 
 ### 8.1 Proteção da branch original
 
 | Regra ou verificação | Situação |
 |---|---|
-| Preservação do commit registrado no diagnóstico | Confirmada |
-| Impedir alterações e pushes diretos | Configuração a confirmar |
-| Impedir exclusão | Configuração a confirmar |
-| Impedir force push | Configuração a confirmar |
-
-A preservação do hash original foi comprovada por comandos Git.
-
-Essa comprovação não demonstra, isoladamente, que existam regras administrativas impedindo futuras alterações.
+| Preservação do commit registrado no diagnóstico | Confirmada (`6c43824`) |
+| Impedir alterações e pushes diretos | Confirmada (Lock branch) |
+| Impedir exclusão | Confirmada |
+| Impedir force push | Confirmada |
+| Aplicar as regras também a administradores | Não configurada |
 
 ### 8.2 Proteção da branch main
 
 | Regra | Situação |
 |---|---|
-| Exigir Pull Request | Obrigatoriedade administrativa a confirmar |
-| Exigir pelo menos uma aprovação de outro integrante | Utilizada nas PRs revisadas; obrigatoriedade a confirmar |
-| Invalidar aprovações após novas alterações | Comportamento identificado no histórico |
-| Exigir resolução das discussões | Configuração a confirmar |
-| Exigir aprovação dos checks | CI implementado; obrigatoriedade a confirmar |
-| Exigir atualização da branch antes do merge | Atualizações realizadas; obrigatoriedade a confirmar |
-| Impedir force push | Configuração a confirmar |
-| Impedir exclusão | Configuração a confirmar |
+| Exigir Pull Request | Confirmada |
+| Exigir pelo menos uma aprovação de outro integrante | Confirmada (1 aprovação) |
+| Invalidar aprovações após novas alterações | Confirmada (dismiss stale reviews) |
+| Exigir resolução das discussões | Confirmada |
+| Exigir aprovação dos checks | Confirmada: **Build, testes e Checkstyle** e **Commitlint** |
+| Exigir atualização da branch antes do merge | Não configurada; as atualizações foram feitas manualmente (Update branch) |
+| Impedir force push | Confirmada |
+| Impedir exclusão | Confirmada |
+| Aplicar as regras também a administradores | Não configurada |
+
+Mesmo sem a regra para administradores, todas as alterações na `main` foram integradas por Pull Request, conforme o histórico da seção 9.
 
 ### 8.3 Checks de qualidade
 
 | Check ou mecanismo | Situação |
 |---|---|
-| Build | Configurado no GitHub Actions |
+| Build | Check obrigatório no GitHub Actions |
 | Testes automatizados | Integrados ao build |
-| Checkstyle | Integrado e configurado em modo bloqueante |
-| Commitlint | Configurado em job específico |
-| JaCoCo | Integrado ao build e à publicação de relatórios |
-| SonarQube Cloud | Utilizado nas análises das PRs |
+| Checkstyle | Integrado ao build, em modo bloqueante |
+| Commitlint | Check obrigatório, em job específico |
+| JaCoCo | Integrado ao build e publicado como artefato |
+| SonarQube Cloud | Quality Gate comentado nas PRs (não obrigatório) |
 | Spotless | Não adotado |
 
-A implementação do workflow não significa que todos os checks sejam obrigatórios para realização do merge.
+**Evidências:**
 
-A confirmação das regras administrativas e a coleta das respectivas evidências ficaram sob responsabilidade do integrante com acesso às configurações do repositório.
-
-**Referências:**
-
-- [Configurações de proteção de branches](https://github.com/HianRick/pisciclean-backend-cleancode/settings/branches)
-- [Rulesets](https://github.com/HianRick/pisciclean-backend-cleancode/settings/rules)
+- [Proteção da main: PR e aprovações](evidencias/08-configuracoes-repositorio/protecao-main-1.png)
+- [Proteção da main: checks e conversas](evidencias/08-configuracoes-repositorio/protecao-main-2.png)
+- [Proteção da original: Lock branch](evidencias/08-configuracoes-repositorio/protecao-original.png)
+- [Execução em PR com os dois checks](evidencias/08-configuracoes-repositorio/actions-pr.png)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
 
 ## 9. Histórico de desenvolvimento
 
 O histórico do Git permite acompanhar a evolução incremental e identificar as contribuições realizadas desde a versão original.
 
-Os dados desta seção foram coletados em 01/12/2026, considerando a main no commit `223a4fc`.
+Os dados desta seção foram atualizados em 01/12/2026, considerando o commit `3ae9eb1`: a main após o merge do PR #21 (`ad30f7c`) acrescida dos commits do PR #22, coletados antes do seu merge.
 
 ### 9.1 Histórico de commits
 
 Comando utilizado:
 
 ```powershell
-git --no-pager log --oneline --graph origin/original..origin/main
+git --no-pager log --oneline --graph --no-decorate origin/original..3ae9eb1
 ```
 
 Saída obtida:
 
 ```text
-*   223a4fc (origin/main, origin/HEAD) Merge pull request #16 from HianRick/chore/014-checkstyle-supressoes
+* 3ae9eb1 docs: atualiza conferencias finais no diagnostico e no bloco 06
+* 1ea5ffd docs: confirma protecoes das branches, issues e quality gate
+* dd54dbd docs: registra checks obrigatorios, quality gate e modelos de ia
+* 4b09bbb docs: registra evidencias do cloc e das configuracoes do repositorio
+* 7ec77a3 docs: corrige cobertura de linhas para 413/454 conforme CI
+*   ad30f7c Merge pull request #21 from HianRick/docs/018-complementa-evidencias-finais
 |\
-| *   d82fb46 (origin/chore/014-checkstyle-supressoes) Merge remote-tracking branch 'origin/main' into chore/014-checkstyle-supressoes
+| * db50eed docs: complementa registros da validacao final
+|/
+*   fecb68f Merge pull request #20 from HianRick/docs/017-consolida-resultados-finais
+|\
+| * adbe9c4 docs: consolida resultados finais e simplifica documentacao
+|/
+*   c3dfe70 Merge pull request #19 from HianRick/chore/016-checkstyle-bloqueante
+|\
+| * 2a79cd7 chore: ativa checkstyle bloqueante e registra evidencias finais
+|/
+*   8170a69 Merge pull request #18 from HianRick/docs/015-evidencias-repositorio
+|\
+| * 254f4de docs: complementa evidencias de autoria e code review
+|/
+*   223a4fc Merge pull request #16 from HianRick/chore/014-checkstyle-supressoes
+|\
+| *   d82fb46 Merge remote-tracking branch 'origin/main' into chore/014-checkstyle-supressoes
 | |\
 | |/
 |/|
 * |   7fdd346 Merge pull request #17 from HianRick/docs/014-integra-documentacao-final
 |\ \
-| * | e44fde2 (HEAD -> docs/014-integra-documentacao-final, origin/docs/014-integra-documentacao-final) docs: integra documentacao final e restaura referencias
+| * | e44fde2 docs: integra documentacao final e restaura referencias
 |/ /
 * |   2023d87 Merge pull request #13 from HianRick/patriciamrs-patch-2
 |\ \
-| * | 8b3d65d (origin/patriciamrs-patch-2, patriciamrs-patch-2) docs: corrige referencias e inconsistencias do diagnostico
+| * | 8b3d65d docs: corrige referencias e inconsistencias do diagnostico
 | * |   69e1cb6 Merge remote-tracking branch 'origin/main' into patriciamrs-patch-2
-| |\
+| |\ \
 | |/ /
 |/| |
-* | |   49fed42 (main) Merge pull request #12 from HianRick/patriciamrs-patch-1
+* | |   49fed42 Merge pull request #12 from HianRick/patriciamrs-patch-1
 |\ \ \
-| * | | 9f7c59d (origin/patriciamrs-patch-1, patriciamrs-patch-1) docs: corrige estrutura do projeto e adiciona indice
+| * | | 9f7c59d docs: corrige estrutura do projeto e adiciona indice
 | * | |   31b1059 Merge remote-tracking branch 'origin/main' into patriciamrs-patch-1
 | |\ \ \
 | |/ / /
@@ -823,7 +847,7 @@ Saída obtida:
 |/|
 * |   1fd929c Merge pull request #15 from HianRick/ci/013-github-actions
 |\ \
-| * | 84cf89f (origin/ci/013-github-actions) ci: adiciona timeout aos jobs do workflow
+| * | 84cf89f ci: adiciona timeout aos jobs do workflow
 | * | b36f3e8 ci: adiciona timeout aos jobs do workflow
 | * | dea478f docs: registra workflow de CI no changelog
 | * | 2138571 ci: adiciona workflow de testes, checkstyle e commitlint
@@ -832,15 +856,15 @@ Saída obtida:
 | |/ /
 |/| |
 | * |   f4ce4be Merge remote-tracking branch 'origin/main' into refactor/011-desacopla-controller
-| |\
+| |\ \
 | |/ /
 |/| |
 * | |   f691774 Merge pull request #10 from HianRick/refactor/010-servico-responsabilidades
 |\ \ \
-| * | | b226247 (origin/refactor/010-servico-responsabilidades, refactor/010-servico-responsabilidades) refactor: extrai constantes textuais do ResumoChatGenerator
+| * | | b226247 refactor: extrai constantes textuais do ResumoChatGenerator
 | | * | 140c6f4 fix: remove exposicao da senha na resposta do cadastro
 | | * |   8da2836 Merge remote-tracking branch 'origin/refactor/010-servico-responsabilidades' into refactor/011-desacopla-controller
-| | |\
+| | |\ \
 | | |/ /
 | |/| |
 | * | |   8d86eef merge: integra main e resolve conflito no MensagemService
@@ -849,15 +873,15 @@ Saída obtida:
 |/| | |
 * | | |   e042a65 Merge pull request #9 from HianRick/refactor/009-unifica-mensagens
 |\ \ \ \
-| * | | | a848322 (origin/refactor/009-unifica-mensagens, refactor/009-unifica-mensagens) refactor: centraliza validacao de propriedade da conversa
+| * | | | a848322 refactor: centraliza validacao de propriedade da conversa
 * | | | |   2491a3f Merge pull request #8 from HianRick/refactor/008-centraliza-mappers
 |\ \ \ \ \
-| * | | | | 00b606c (origin/refactor/008-centraliza-mappers, refactor/008-centraliza-mappers) style: ajusta organizacao e indentacao do ConversaMapper
+| * | | | | 00b606c style: ajusta organizacao e indentacao do ConversaMapper
 * | | | | |   01f1a6c Merge pull request #7 from HianRick/refactor/007-dead-code-comments
-|\ \ \ \ \
+|\ \ \ \ \ \
 | |_|_|_|_|/
 |/| | | | |
-| * | | | | 322743c (origin/refactor/007-dead-code-comments, refactor/007-dead-code-comments) refactor: remove metodo nao utilizado do ClienteRepository
+| * | | | | 322743c refactor: remove metodo nao utilizado do ClienteRepository
 | | | | | * 3878676 docs: adiciona evidencias das refatoracoes Primitive Obsession e Inappropriate Intimacy
 | | | | | * 175b7cc refactor: desacopla ClienteController e introduz enum Role
 | | | | |/
@@ -897,30 +921,30 @@ Saída obtida:
 |/
 *   d84b8eb test: adiciona testes do ClienteController (#6)
 |\
-| *   4076ba6 (origin/feat/006-test, feat/006-test) Merge remote-tracking branch 'origin/main' into feat/006-test
+| *   4076ba6 Merge remote-tracking branch 'origin/main' into feat/006-test
 | |\
 | |/
 |/|
 * |   336e5fd test: adiciona testes do ConversaService e MensagemService (#5)
 |\ \
-| * \   6b81fa6 (origin/feat/005-test, feat/005-test) Merge remote-tracking branch 'origin/main' into feat/005-test
-| |\
+| * \   6b81fa6 Merge remote-tracking branch 'origin/main' into feat/005-test
+| |\ \
 | |/ /
 |/| |
-* | |   abdda5a (feat/004-test) test: adiciona testes do ClienteService e mappers (#4)
+* | |   abdda5a test: adiciona testes do ClienteService e mappers (#4)
 |\ \ \
-| * \ \   f15453e (origin/feat/004-test) Merge remote-tracking branch 'origin/main' into feat/004-test
-| |\ \
+| * \ \   f15453e Merge remote-tracking branch 'origin/main' into feat/004-test
+| |\ \ \
 | |/ / /
 |/| | |
 * | | |   ca91341 test: adiciona testes do ServicoService (#3)
 |\ \ \ \
-| * \ \ \   c9ec05d (origin/feat/003-test) Merge remote-tracking branch 'origin/main' into feat/003-test
-| |\
+| * \ \ \   c9ec05d Merge remote-tracking branch 'origin/main' into feat/003-test
+| |\ \ \ \
 | |/ / / /
 |/| | | |
 * | | | |   23d5853 chore: configura ferramentas de qualidade (#2)
-|\ \ \ \
+|\ \ \ \ \
 | | * | | | 01c2092 test: substitui concatenacao de strings por text block
 | | * | | | f0e0b06 test(servico): encadeia assertions sobre o resumo conforme revisão
 | | | * | | f8db8b0 test(mapper): limita o timestamp ao intervalo da chamada conforme revisão
@@ -934,44 +958,44 @@ Saída obtida:
 | | |/
 | | * 3a7370f test: adiciona testes de caracterização do ServicoService
 | |/
-| * d2b0e1d (origin/feat/002) chore: configura Checkstyle, JaCoCo, commitlint e hooks
+| * d2b0e1d chore: configura Checkstyle, JaCoCo, commitlint e hooks
 |/
 * 20cbd9e docs: adiciona template de pull request
 * 770aabb Adicionei arquivos CHANGELOG E LICENSE
 * 7489514 Merge pull request #1 from HianRick/docs/diagnostico-inicial
-* 364547c (origin/docs/diagnostico-inicial) docs: adicionar diagnóstico inicial e plano de refatoração
+* 364547c docs: adicionar diagnóstico inicial e plano de refatoração
 ```
 
 O histórico demonstra o desenvolvimento incremental, incluindo diagnóstico, configuração das ferramentas, implementação dos testes, refatorações, correções de review, documentação e integração contínua.
 
-As referências locais presentes na saída correspondem ao ambiente utilizado durante a coleta.
+A opção `--no-decorate` omite as referências de branches locais, que variam conforme o ambiente de cada integrante. O commit de merge do próprio PR #22 não aparece na saída, pois a coleta foi feita antes da integração.
 
 ### 9.2 Quantidade de commits por autor
 
 Comando utilizado:
 
 ```powershell
-git shortlog -sn origin/original..origin/main
+git shortlog -sn origin/original..3ae9eb1
 ```
 
 Saída obtida:
 
 ```text
-    46  patricia
+    50  patricia
+    11  Katleenmm
     10  Patricia Morais
      9  “Katleenmm”
-     7  Katleenmm
+     6  HianRick
      6  Your Name
      4  Hian
-     1  HianRick
 ```
 
-Foram contabilizados 83 commits, incluindo commits de merge.
+Foram contabilizados 96 commits, incluindo commits de merge.
 
 Também foi utilizado o comando:
 
 ```powershell
-git shortlog -sne origin/original..origin/main
+git shortlog -sne origin/original..3ae9eb1
 ```
 
 A consulta permitiu associar os registros `patricia` e `Patricia Morais`, assim como `Hian` e `HianRick`.
@@ -985,15 +1009,15 @@ Seis commits foram registrados com a identidade `Your Name` e o endereço genér
 Comando utilizado:
 
 ```powershell
-git --no-pager log origin/original..origin/main --author="you@example.com" --oneline
+git --no-pager log origin/original..3ae9eb1 --author="you@example.com" --oneline --no-decorate
 ```
 
 Resultado:
 
 ```text
-d82fb46 (origin/chore/014-checkstyle-supressoes) Merge remote-tracking branch 'origin/main' into chore/014-checkstyle-supressoes
+d82fb46 Merge remote-tracking branch 'origin/main' into chore/014-checkstyle-supressoes
 86bcf14 chore: adiciona supressoes justificadas ao checkstyle
-84cf89f (origin/ci/013-github-actions) ci: adiciona timeout aos jobs do workflow
+84cf89f ci: adiciona timeout aos jobs do workflow
 b36f3e8 ci: adiciona timeout aos jobs do workflow
 dea478f docs: registra workflow de CI no changelog
 2138571 ci: adiciona workflow de testes, checkstyle e commitlint
@@ -1008,23 +1032,18 @@ dea478f docs: registra workflow de CI no changelog
 | `dea478f` | Registro do CI no Changelog. | #15 |
 | `2138571` | Configuração do workflow de CI. | #15 |
 
-As duas PRs são de autoria de Hian Rick.
-
-Entretanto, a autoria individual desses seis commits necessita de confirmação, pois foram registrados com uma identidade genérica.
+As duas PRs são de autoria de Hian Rick, que confirmou a autoria dos seis commits. A identidade genérica decorreu da ausência de `user.name` e `user.email` configurados no Git da máquina utilizada.
 
 Não foi realizada uma reescrita retroativa do histórico.
 
 ### 9.4 Consolidação dos commits
 
-| Integrante ou identificação | Quantidade |
-|---|---:|
-| Patricia Morais | 56 |
-| Katleen Martins | 16 |
-| Hian Rick | 5 |
-| Identificação genérica associada às PRs #15 e #16 | 6 |
-| **Total** | **83** |
-
-Caso Hian confirme a autoria dos seis commits genéricos, a distribuição corresponderá a 56 commits de Patricia, 16 de Katleen e 11 de Hian.
+| Integrante | Registros no shortlog | Quantidade |
+|---|---|---:|
+| Patricia Morais | `patricia` (50) e `Patricia Morais` (10) | 60 |
+| Katleen Martins | `Katleenmm` (11) e `“Katleenmm”` (9) | 20 |
+| Hian Rick | `HianRick` (6), `Hian` (4) e `Your Name` (6) | 16 |
+| **Total** | | **96** |
 
 A quantidade de commits complementa a análise de participação, mas não substitui os critérios de autoria e revisão das PRs.
 
@@ -1048,29 +1067,27 @@ A quantidade de commits complementa a análise de participação, mas não subst
 | #15 | [1fd929c](https://github.com/HianRick/pisciclean-backend-cleancode/commit/1fd929c) | Integração contínua |
 | #16 | [223a4fc](https://github.com/HianRick/pisciclean-backend-cleancode/commit/223a4fc) | Supressões do Checkstyle |
 | #17 | [7fdd346](https://github.com/HianRick/pisciclean-backend-cleancode/commit/7fdd346) | Integração da documentação |
+| #18 | [8170a69](https://github.com/HianRick/pisciclean-backend-cleancode/commit/8170a69) | Evidências de autoria e code review |
+| #19 | [c3dfe70](https://github.com/HianRick/pisciclean-backend-cleancode/commit/c3dfe70) | Checkstyle bloqueante |
+| #20 | [fecb68f](https://github.com/HianRick/pisciclean-backend-cleancode/commit/fecb68f) | Consolidação dos resultados finais |
+| #21 | [ad30f7c](https://github.com/HianRick/pisciclean-backend-cleancode/commit/ad30f7c) | Registros da validação final |
 
 O PR #14 não consta entre os commits de integração direta à main, pois foi mergeado em uma branch intermediária. Seu conteúdo foi recuperado posteriormente pelo PR #17.
 
 ### 9.6 Atualização do levantamento
 
-Após a coleta histórica, foram desenvolvidas alterações complementares nas branches:
+A primeira coleta, associada ao commit `223a4fc`, registrou 17 PRs e 83 commits. Após ela, foram integradas as PRs #18 a #21 e aberta a PR #22 (conferência final).
 
-- `docs/015-evidencias-repositorio`.
-- `chore/016-checkstyle-bloqueante`.
-- `docs/017-consolida-resultados-finais`.
-
-Os quantitativos de 17 PRs e 83 commits permanecem como registros da coleta associada ao commit `223a4fc`.
-
-A atualização dos quantitativos pode ser realizada mediante nova execução dos comandos Git e GitHub CLI apresentados na seção de evidências.
+Os quantitativos desta seção e das seções 4 e 6 foram atualizados para 22 PRs e 96 commits, coletados no commit `3ae9eb1`, antes do merge da PR #22.
 
 ## 10. Atendimento aos requisitos do repositório
 
 | Requisito | Situação | Evidência |
 |---|---|---|
-| Repositório público | Visibilidade a confirmar | GitHub |
+| Repositório público | Confirmado | [Repositório](https://github.com/HianRick/pisciclean-backend-cleancode) |
 | Branch original criada | Atendido | Branch original |
 | Preservação do commit original | Confirmada | Hash `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
-| Proteção da original contra push | Pendente de conferência administrativa | Configurações do GitHub |
+| Proteção da original contra push | Confirmada (Lock branch) | Seção 8.1 |
 | Main contendo a versão refatorada | Atendido | PRs #7 a #11 |
 | Conventional Commits | Adotado, com exceções históricas | Histórico de commits |
 | Commitlint no hook commit-msg | Configurado | `.husky/commit-msg` |
@@ -1080,16 +1097,16 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 | Formatação do código | Formatador da IDE e verificação pelo Checkstyle | Decisão registrada |
 | Formatador automatizado Spotless | Não adotado | Documento 03 |
 | Uma PR por etapa principal de refatoração | Cinco etapas documentadas | PRs #7 a #11 |
-| Pelo menos seis PRs no total | Atendido | 17 PRs na coleta histórica |
-| Pelo menos duas PRs de autoria por integrante | Atendido | Patricia: 9; Hian: 3; Katleen: 5 |
-| Pelo menos duas revisões por integrante | Mínimo quantitativo atendido | Patricia: 7; Hian: 3; Katleen: 5 aprovações |
-| Aprovação de outro integrante em cada PR | Parcialmente atendido na coleta | 15 de 17 PRs |
-| Comentários substantivos classificados em cada PR | Parcialmente atendido na coleta | 13 de 17 PRs |
+| Pelo menos seis PRs no total | Atendido | 22 PRs |
+| Pelo menos duas PRs de autoria por integrante | Atendido | Patricia: 13; Hian: 4; Katleen: 5 |
+| Pelo menos duas revisões por integrante | Mínimo quantitativo atendido | Patricia: 7; Hian: 3; Katleen: 9 aprovações |
+| Aprovação de outro integrante em cada PR | Parcialmente atendido | 19 de 21 PRs mergeadas (exceções: #1 e #14) |
+| Comentários substantivos classificados em cada PR | Parcialmente atendido | 13 de 21 PRs mergeadas (exceções na seção 5.6) |
 | Pelo menos duas PRs com comentários substantivos por integrante | Atendido | Patricia: 6; Hian: 2; Katleen: 5 |
 | Resolução formal das discussões | Confirmada | Histórico de code reviews das Pull Requests |
 | Template de Pull Request | Implementado | `.github/pull_request_template.md` |
-| Proteção administrativa da main | Pendente de conferência | Regras do GitHub |
-| Checks obrigatórios | Pendente de conferência administrativa | Regras do GitHub |
+| Proteção administrativa da main | Confirmada | Seção 8.2 |
+| Checks obrigatórios | Confirmados (Build e Commitlint) | Seção 8.2 |
 | Histórico incremental | Atendido | Datas, commits e merges |
 | Saída do git log --oneline --graph | Registrada | Seção 9.1 |
 | Saída do git shortlog -sn | Registrada | Seção 9.2 |
@@ -1098,11 +1115,11 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 | Integração contínua | Implementada | PR #15 |
 | Supressões justificadas | Implementadas | PR #16 |
 | Checkstyle bloqueante | Ativado | `pom.xml` e validação final |
-| Resultados finais dos Quality Gates | Conferência pendente | Checks das PRs |
+| Resultados finais dos Quality Gates |  Quality Gate passed (#16 a #21) |  Seção 7.5 |
 
 Os três integrantes atingiram os requisitos quantitativos individuais de autoria e revisão.
 
-As exceções identificadas no processo de revisão e as configurações administrativas ainda não verificadas foram registradas de forma transparente.
+As exceções identificadas no processo de revisão foram registradas de forma transparente na seção 5.6.
 
 ## Evidências
 
@@ -1112,7 +1129,7 @@ As exceções identificadas no processo de revisão e as configurações adminis
 - [Branch original](https://github.com/HianRick/pisciclean-backend-cleancode/tree/original)
 - [Branch main](https://github.com/HianRick/pisciclean-backend-cleancode/tree/main)
 - [Commit original](https://github.com/HianRick/pisciclean-backend-cleancode/commit/6c43824b5ad28168fea1ef32f2d9c9f144392468)
-- [Commit de referência da coleta](https://github.com/HianRick/pisciclean-backend-cleancode/commit/223a4fc)
+- [Commit de referência da coleta](https://github.com/HianRick/pisciclean-backend-cleancode/commit/3ae9eb1)
 - [Histórico de commits](https://github.com/HianRick/pisciclean-backend-cleancode/commits/main/)
 - [Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
 - [Issues](https://github.com/HianRick/pisciclean-backend-cleancode/issues)
@@ -1130,6 +1147,14 @@ As exceções identificadas no processo de revisão e as configurações adminis
 - [Configuração Maven](../pom.xml)
 - [Dependências npm](../package.json)
 - [Workflow de CI](../.github/workflows/ci.yml)
+
+### Configurações do repositório
+
+- [Proteção da main: PR e aprovações](evidencias/08-configuracoes-repositorio/protecao-main-1.png)
+- [Proteção da main: checks e conversas](evidencias/08-configuracoes-repositorio/protecao-main-2.png)
+- [Proteção da original](evidencias/08-configuracoes-repositorio/protecao-original.png)
+- [Execuções do CI](evidencias/08-configuracoes-repositorio/actions-lista.png)
+- [Quality Gate do SonarQube Cloud](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)
 
 ### Relatórios das refatorações
 
@@ -1164,12 +1189,12 @@ git rev-parse origin/original
 Histórico incremental:
 
 ```powershell
-git --no-pager log --oneline --graph origin/original..origin/main
-git shortlog -sn origin/original..origin/main
-git shortlog -sne origin/original..origin/main
+git --no-pager log --oneline --graph --no-decorate origin/original..3ae9eb1
+git shortlog -sn origin/original..3ae9eb1
+git shortlog -sne origin/original..3ae9eb1
 ```
 
-Reprodução do recorte histórico associado ao commit `223a4fc`:
+Reprodução da coleta anterior, associada ao commit `223a4fc`:
 
 ```powershell
 git --no-pager log --oneline --graph origin/original..223a4fc
@@ -1179,7 +1204,7 @@ git shortlog -sn origin/original..223a4fc
 Identificação dos commits genéricos:
 
 ```powershell
-git --no-pager log origin/original..origin/main --author="you@example.com" --oneline
+git --no-pager log origin/original..3ae9eb1 --author="you@example.com" --oneline --no-decorate
 ```
 
 Comparação entre as versões:
@@ -1198,7 +1223,7 @@ gh pr list --state all --limit 100 --json number,title,author,state,createdAt,me
 Levantamento histórico das revisões:
 
 ```powershell
-1..17 | ForEach-Object {
+1..22 | ForEach-Object {
     gh pr view $_ --json number,title,author,reviews,baseRefName,url
 }
 ```
@@ -1220,22 +1245,11 @@ gh api repos/HianRick/pisciclean-backend-cleancode/pulls/comments --paginate --j
 - [Documentação do Projeto](06-documentacao.md)
 - [Changelog](../CHANGELOG.md)
 
-### Evidências complementares pendentes
-
-- Conferência administrativa da proteção da branch original.
-- Conferência administrativa da proteção da main.
-- Confirmação dos checks obrigatórios.
-- Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
-- Confirmação da autoria individual dos seis commits com identificação genérica.
-- Confirmação da visibilidade pública do repositório.
-- Conferência da utilização das Issues.
-- Atualização dos quantitativos de PRs, commits e revisões posteriores à coleta histórica.
-
 ## Roteiro de 1 minuto
 
 O desenvolvimento foi organizado utilizando Git e GitHub, mantendo a branch original preservada no commit registrado no diagnóstico e a main destinada à versão refatorada.
 
-No levantamento histórico, foram registradas 17 Pull Requests e 83 commits. Os três integrantes atingiram o mínimo de duas PRs de autoria e duas revisões de colegas.
+No levantamento final, foram registradas 22 Pull Requests e 96 commits. Os três integrantes atingiram o mínimo de duas PRs de autoria e duas revisões de colegas.
 
 Os comentários foram classificados como bloqueantes ou não bloqueantes. Um exemplo foi a identificação da exposição da senha na resposta do cadastro, corrigida por meio da criação de um DTO específico de saída.
 

@@ -210,7 +210,7 @@ O JaCoCo foi integrado ao Maven para acompanhar a cobertura de instruções, lin
 | Quantidade de testes | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
 | Cobertura de branches | 80% | 86% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 
 Na execução final, os 80 testes foram concluídos sem falhas, erros ou testes ignorados.
 
@@ -402,7 +402,7 @@ flowchart TD
     L --> M[Merge na main]
 ```
 
-A obrigatoriedade dos checks para realização do merge depende das regras de proteção da branch main, cuja conferência administrativa permanece pendente.
+O merge na `main` exige que os checks **Build, testes e Checkstyle** e **Commitlint** estejam aprovados, conforme a regra de proteção da branch ([print da configuração](evidencias/08-configuracoes-repositorio/protecao-main-2.png)).
 
 **Evidências:**
 
@@ -411,6 +411,22 @@ A obrigatoriedade dos checks para realização do merge depende das regras de pr
 - [Commit da correção](https://github.com/HianRick/pisciclean-backend-cleancode/commit/84cf89f)
 - [Workflow de CI](../.github/workflows/ci.yml)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
+- [Lista de execuções do CI](evidencias/08-configuracoes-repositorio/actions-lista.png)
+- [Execução em Pull Request com os dois jobs](evidencias/08-configuracoes-repositorio/actions-pr.png)
+- [Execução na main com avisos e artefato](evidencias/08-configuracoes-repositorio/actions-main-avisos.png)
+
+### 7.5 Avisos de descontinuação
+
+As execuções do workflow registram dois avisos, sem impacto no resultado:
+
+| Aviso | Origem | Situação |
+|---|---|---|
+| Node.js 20 is deprecated | `actions/checkout@v4`, `actions/setup-java@v4`, `actions/upload-artifact@v4` | O GitHub executa as actions em Node.js 24 automaticamente. |
+| setup-java v4 is deprecated | `actions/setup-java@v4` | Migração para `actions/setup-java@v5` registrada como melhoria futura. |
+
+A atualização não foi realizada para não alterar o workflow após a validação final.
+
+**Evidência:** [Annotations da execução na main](evidencias/08-configuracoes-repositorio/actions-main-avisos.png)
 
 ## 8. Análise complementar — SonarQube Cloud
 
@@ -431,9 +447,9 @@ Foram realizadas adaptações nos métodos `equals()`, `hashCode()` e `toString(
 | [Commit 7522f26](https://github.com/HianRick/pisciclean-backend-cleancode/commit/7522f26) | Inclusão dos testes de MensagemInput. |
 | [Commit a29c08d](https://github.com/HianRick/pisciclean-backend-cleancode/commit/a29c08d) | Atualização das evidências. |
 
-Os resultados dos Quality Gates podem ser consultados nos checks das Pull Requests.
+Os resultados dos Quality Gates são publicados como comentário nas Pull Requests. Nas PRs finais ([#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) a [#21](https://github.com/HianRick/pisciclean-backend-cleancode/pull/21)), todas registraram **Quality Gate passed**. Na PR #21: 0 novos issues e 0 security hotspots.
 
-A confirmação consolidada dos resultados finais dos Quality Gates permanece pendente.
+**Evidência:** [Quality Gate da PR #21](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)
 
 ## 9. Análise de dependências — OWASP Dependency Check
 
@@ -459,10 +475,9 @@ Ferramentas de inteligência artificial foram utilizadas como apoio à análise,
 
 | Ferramenta | Desenvolvedor | Modelo | Finalidade |
 |---|---|---|---|
-| ChatGPT | OpenAI | Versão a confirmar | Apoio na análise de smells, refatorações, testes, interpretação de erros e documentação. |
-| Claude | Anthropic | Versão a confirmar | Apoio no planejamento, configuração das ferramentas e elaboração do CI. |
+| ChatGPT | OpenAI | Modelo padrão da interface web (nov/2026) | Apoio na análise de smells, refatorações, testes, interpretação de erros e documentação. |
+| Claude | Anthropic |  Claude Opus 5.5 (via Claude Code) | Apoio no planejamento, configuração das ferramentas, elaboração do CI e conferência final da documentação. |
 
-As versões específicas dos modelos deverão ser confirmadas pelos integrantes responsáveis pela utilização de cada ferramenta.
 
 ### 10.2 Atividades realizadas com apoio de IA
 
@@ -542,7 +557,7 @@ A validação final foi realizada em 01/12/2026.
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Violações do Checkstyle antes das refatorações | 34 |
 | Violações após as refatorações | 13 |
@@ -553,7 +568,7 @@ A validação final foi realizada em 01/12/2026.
 
 Os resultados demonstram a evolução dos indicadores de qualidade dentro do escopo das refatorações e das verificações realizadas.
 
-Permanecem pendentes a conferência administrativa dos checks obrigatórios, a consolidação dos resultados dos Quality Gates e a confirmação das versões específicas dos modelos de IA utilizados.
+Os checks obrigatórios, os Quality Gates do SonarQube Cloud e os modelos de IA utilizados foram conferidos em 01/12/2026 (seções 7.4, 8 e 10.1).
 
 ## Evidências
 
@@ -592,6 +607,13 @@ Permanecem pendentes a conferência administrativa dos checks obrigatórios, a c
 - [Relatório final do JaCoCo](evidencias/07-validacao-final/jacoco.png)
 - [Resultado do build e dos testes](evidencias/07-validacao-final/checkstyle-terminal2.png)
 
+### Configurações do repositório
+
+- [Proteção da main: PR, aprovações](evidencias/08-configuracoes-repositorio/protecao-main-1.png)
+- [Proteção da main: checks obrigatórios e conversas](evidencias/08-configuracoes-repositorio/protecao-main-2.png)
+- [Proteção da original: Lock branch](evidencias/08-configuracoes-repositorio/protecao-original.png)
+- [Quality Gate do SonarQube Cloud](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)
+
 ### Pull Requests relacionadas às ferramentas
 
 | PR | Alteração |
@@ -602,6 +624,8 @@ Permanecem pendentes a conferência administrativa dos checks obrigatórios, a c
 | [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) | Correção da exposição da senha e adaptação dos testes. |
 | [#15](https://github.com/HianRick/pisciclean-backend-cleancode/pull/15) | Configuração do CI e inclusão dos timeouts. |
 | [#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) | Supressões justificadas do Checkstyle. |
+| [#19](https://github.com/HianRick/pisciclean-backend-cleancode/pull/19) | Ativação do Checkstyle bloqueante. |
+
 
 ### Repositório e integração contínua
 
@@ -631,6 +655,6 @@ Utilizamos JUnit, Mockito e AssertJ para os testes, JaCoCo para medir a cobertur
 
 Também configuramos o Husky e o Commitlint, integrando as verificações ao fluxo local e ao GitHub Actions.
 
-Na validação final, executamos 80 testes com sucesso e alcançamos 90,9% de cobertura de linhas.
+Na validação final, executamos 80 testes com sucesso e alcançamos 91,0% de cobertura de linhas.
 
 Além disso, utilizamos inteligência artificial como apoio às refatorações, validando suas sugestões por meio da inspeção do código, dos testes, das ferramentas de qualidade e dos code reviews.

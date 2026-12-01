@@ -1,0 +1,53 @@
+# Validação manual - Versão original (http://localhost:8081)
+# Data: 01/12/2026 10:07
+
+### POST /cliente
+Body: {"login":"demo","senha":"123","name":"Cliente Demo","telefone":"11999999999"}
+{"idCliente":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","senha":"123","name":"Cliente Demo","telefone":"11999999999","role":"USER"}
+HTTP 201
+
+### POST /cliente/login
+Body: {"login":"demo","senha":"123"}
+{"idCliente":"2273b619-e9a1-4b84-825b-16ff9095bfcd","name":"Cliente Demo","login":"USER","role":"demo"}
+HTTP 200
+
+### POST /cliente/login
+Body: {"login":"demo","senha":"errada"}
+
+HTTP 401
+
+### GET /cliente/2273b619-e9a1-4b84-825b-16ff9095bfcd
+{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}
+HTTP 200
+
+### POST /servicos
+Body: {"descricao":"Limpeza da piscina","endereco":"Rua A, 10","idCliente":"2273b619-e9a1-4b84-825b-16ff9095bfcd"}
+{"idServico":"acbb158c-dba9-4804-9419-ca574b93d697","concluido":false,"status":"PENDENTE","descricao":"Limpeza da piscina","endereco":"Rua A, 10","idConversa":null,"resumoChat":null,"cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 201
+
+### GET /servicos/cliente/2273b619-e9a1-4b84-825b-16ff9095bfcd
+[{"idServico":"acbb158c-dba9-4804-9419-ca574b93d697","concluido":false,"status":"PENDENTE","descricao":"Limpeza da piscina","endereco":"Rua A, 10","idConversa":null,"resumoChat":null,"cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}]
+HTTP 200
+
+### PATCH /servicos/acbb158c-dba9-4804-9419-ca574b93d697/status
+Body: {"status":"AGENDADO"}
+{"idServico":"acbb158c-dba9-4804-9419-ca574b93d697","concluido":false,"status":"AGENDADO","descricao":"Limpeza da piscina","endereco":"Rua A, 10","idConversa":null,"resumoChat":null,"cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 200
+
+### PATCH /servicos/acbb158c-dba9-4804-9419-ca574b93d697/concluido
+Body: {"concluido":true}
+{"idServico":"acbb158c-dba9-4804-9419-ca574b93d697","concluido":true,"status":"CONCLUIDO","descricao":"Limpeza da piscina","endereco":"Rua A, 10","idConversa":null,"resumoChat":null,"cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 200
+
+### GET /servicos/acbb158c-dba9-4804-9419-ca574b93d697
+{"idServico":"acbb158c-dba9-4804-9419-ca574b93d697","concluido":true,"status":"CONCLUIDO","descricao":"Limpeza da piscina","endereco":"Rua A, 10","idConversa":null,"resumoChat":null,"cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 200
+
+### POST /conversas/conversas
+Body: {"idCliente":"2273b619-e9a1-4b84-825b-16ff9095bfcd"}
+{"idConversa":"e444341d-09a1-4008-97d4-3f80edb2182c","data_conversa":"2026-12-01T10:07:32.722317","cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 201
+
+### GET /conversas/clientes/2273b619-e9a1-4b84-825b-16ff9095bfcd/conversas/ultima
+{"idConversa":"e444341d-09a1-4008-97d4-3f80edb2182c","data_conversa":"2026-12-01T10:07:32.722317","cliente":{"id":"2273b619-e9a1-4b84-825b-16ff9095bfcd","login":"demo","name":"Cliente Demo","telefone":"11999999999"}}
+HTTP 200

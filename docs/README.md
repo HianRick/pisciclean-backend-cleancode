@@ -22,7 +22,7 @@ Esta documentação apresenta o processo de análise, refatoração e melhoria d
 | Grupos de técnicas de refatoração aplicados | 4 |
 | Testes automatizados executados com sucesso | 80 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Violações iniciais do Checkstyle | 34 |
 | Violações após as refatorações | 13 |

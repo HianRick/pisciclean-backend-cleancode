@@ -700,7 +700,7 @@ Durante o code review do PR #11, os testes também foram adaptados para verifica
 | Controllers | 45% | 59,2% | 0% |
 | Services | 99% | 99,3% | 94% |
 | Mappers | 100% | 100% | 100% |
-| **Cobertura geral** | **91%** | **90,9%** | **86%** |
+| **Cobertura geral** | **91%** | **91,0%** | **86%** |
 
 Na validação final, foram executados 80 testes, sem falhas, erros ou testes ignorados.
 

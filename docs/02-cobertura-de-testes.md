@@ -227,7 +227,7 @@ A execução local utilizou Java 21.0.11, com compilação direcionada ao Java 1
 |---|---:|
 | Meta inicial | Aproximadamente 50% |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 
 A cobertura de linhas é calculada pela proporção entre as linhas cobertas e o total de linhas analisadas.
@@ -236,11 +236,11 @@ A cobertura de linhas é calculada pela proporção entre as linhas cobertas e o
 Cobertura de linhas = (linhas cobertas / total de linhas) × 100
 ```
 
-Na medição realizada após as refatorações estruturais, foram registradas 411 linhas cobertas de um total de 452:
+Na validação final (CI da main, commit ad30f7c, artefato jacoco-report), foram registradas 413 linhas cobertas de um total de 454:
 
 ```text
-Cobertura de linhas = (411 / 452) × 100
-Cobertura de linhas ≈ 90,9%
+Cobertura de linhas = (413 / 454) × 100
+Cobertura de linhas ≈ 91,0%
 ```
 
 A cobertura final superou a meta inicial estabelecida para o projeto.
@@ -255,8 +255,8 @@ A cobertura final superou a meta inicial estabelecida para o projeto.
 | `services` | 99% | 99,3% | 94% |
 | `mappers` | 100% | 100% | 100% |
 | `entities.enums` | 100% | 100% | N/A |
-| Pacote principal | 92% | 81,8% | N/A |
-| **Total** | **91%** | **90,9%** | **86%** |
+| Pacote principal | 92% | 83,3% | N/A |
+| **Total** | **91%** | **91,0%** | **86%** |
 
 N/A indica ausência de branches aplicáveis no relatório. Os percentuais de linhas foram calculados a partir das quantidades apresentadas no JaCoCo.
 
@@ -531,7 +531,7 @@ Também configuramos o H2 como banco de dados em memória, eliminando a necessid
 
 A cobertura foi acompanhada pelo JaCoCo. Inicialmente, obtivemos 89% de cobertura de instruções e 80% de branches.
 
-Na validação final, executamos 80 testes, sem falhas, erros ou testes ignorados, alcançando 91% de cobertura de instruções, 90,9% de linhas e 86% de branches.
+Na validação final, executamos 80 testes, sem falhas, erros ou testes ignorados, alcançando 91% de cobertura de instruções, 91,0% de linhas e 86% de branches.
 
 Dessa forma, superamos a meta inicial de aproximadamente 50%, com destaque para a camada de serviços.
 
