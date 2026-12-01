@@ -2,42 +2,31 @@
 
 ## Sobre o projeto
 
-O Pisciclean é um aplicativo mobile desenvolvido para auxiliar
-proprietários de piscinas nos cuidados e na manutenção da água.
+O Pisciclean é um aplicativo mobile desenvolvido para auxiliar proprietários de piscinas nos cuidados e na manutenção da água.
 
-Por meio do aplicativo, os usuários podem enviar imagens de suas
-piscinas, esclarecer dúvidas com o auxílio de inteligência
-artificial, receber orientações de tratamento e solicitar
-serviços de manutenção e limpeza.
+Por meio do aplicativo, os usuários podem enviar imagens de suas piscinas, esclarecer dúvidas com inteligência artificial, receber orientações de tratamento e solicitar serviços de manutenção e limpeza.
 
-Este repositório contém o backend do sistema, desenvolvido
-como uma API REST, responsável pelo gerenciamento de clientes,
-solicitações de serviços e histórico de conversas.
+Este repositório contém o backend do sistema, desenvolvido como uma API REST responsável pelo gerenciamento de clientes, solicitações de serviços e histórico de conversas.
 
-O projeto foi utilizado como objeto de estudo na disciplina
-de Clean Code do curso de Engenharia de Software, com foco
-na identificação de code smells, aplicação de técnicas de
-refatoração e melhoria da qualidade e manutenção do código.
+O projeto foi utilizado na disciplina de Clean Code do curso de Engenharia de Software, com foco na identificação de code smells, aplicação de técnicas de refatoração e melhoria da qualidade do código.
 
 ## Integrantes
 
-| Integrante |
-|---|
-| Patricia Morais da Silva |
-| Hian Rick |
-| Katleen Martins |
+| Integrante | GitHub |
+|---|---|
+| Patricia Morais da Silva | [patriciamrs](https://github.com/patriciamrs) |
+| Hian Rick | [HianRick](https://github.com/HianRick) |
+| Katleen Martins | [Katleenmm](https://github.com/Katleenmm) |
 
 ## Objetivos da refatoração
 
-- Identificar e analisar code smells presentes no código original.
-- Aplicar técnicas de refatoração baseadas no catálogo estudado.
-- Reduzir o acoplamento e a duplicação de código.
-- Melhorar a organização e a separação de responsabilidades.
-- Facilitar a manutenção e a compreensão do código.
-- Implementar uma suíte de testes automatizados.
-- Integrar ferramentas de análise e qualidade de código.
-- Preservar as funcionalidades existentes durante as refatorações,
-  respeitando as limitações documentadas.
+- Identificar e tratar code smells presentes no código original.
+- Aplicar técnicas de refatoração estudadas na disciplina.
+- Reduzir a duplicação e o acoplamento entre componentes.
+- Melhorar a organização, legibilidade e separação de responsabilidades.
+- Implementar testes automatizados e ferramentas de qualidade.
+- Automatizar as verificações por meio da integração contínua.
+- Preservar as funcionalidades existentes, respeitando as alterações intencionais e limitações documentadas.
 
 ## Principais funcionalidades
 
@@ -54,27 +43,22 @@ refatoração e melhoria da qualidade e manutenção do código.
 
 | Tecnologia | Finalidade |
 |---|---|
-| Java 17 | Linguagem de programação |
-| Spring Boot 3.5.6 | Desenvolvimento do backend |
-| Spring Web | Desenvolvimento da API REST |
-| Spring Data JPA | Persistência de dados |
-| Hibernate | Mapeamento objeto-relacional |
-| Spring Security | Recursos de segurança |
-| PostgreSQL | Banco de dados da aplicação |
-| H2 | Banco de dados em memória para testes |
-| Maven | Gerenciamento de dependências e build |
-| Node.js e npm | Gerenciamento das ferramentas de hooks |
-| React Native | Desenvolvimento do aplicativo mobile |
-| Expo | Ambiente de execução do frontend |
+| Java 17 | Linguagem de programação. |
+| Spring Boot 3.5.6 | Desenvolvimento do backend. |
+| Spring Web | Desenvolvimento da API REST. |
+| Spring Data JPA / Hibernate | Persistência e mapeamento objeto-relacional. |
+| Spring Security | Recursos de segurança. |
+| PostgreSQL | Banco de dados da aplicação. |
+| H2 | Banco de dados em memória para testes. |
+| Maven | Gerenciamento de dependências e build. |
+| Node.js e npm | Gerenciamento das ferramentas de desenvolvimento. |
+| React Native e Expo | Desenvolvimento e execução do aplicativo mobile. |
 
-O escopo das refatorações está concentrado no backend.
-O frontend foi mantido fora do escopo de alterações.
+As refatorações foram realizadas exclusivamente no backend.
 
-## Arquitetura do projeto
+## Arquitetura
 
-O backend utiliza uma arquitetura organizada em camadas,
-separando as responsabilidades de comunicação, regras de
-negócio, persistência e representação dos dados.
+O backend utiliza uma arquitetura em camadas, separando as responsabilidades de comunicação HTTP, regras de negócio, persistência e representação dos dados.
 
 ```mermaid
 flowchart TD
@@ -91,17 +75,20 @@ flowchart TD
 
 | Camada | Responsabilidade |
 |---|---|
-| Controllers | Recebimento das requisições e retorno das respostas HTTP |
-| Services | Processamento das regras de negócio |
-| Repositories | Comunicação com o banco de dados |
-| Entities | Representação das entidades do domínio |
-| DTOs | Transferência de dados entre as camadas e a API |
-| Mappers | Conversão entre entidades e DTOs |
+| Controllers | Receber requisições e retornar respostas HTTP. |
+| Services | Processar regras de negócio. |
+| Repositories | Realizar operações de persistência. |
+| Entities | Representar as entidades do domínio. |
+| DTOs | Representar os dados transferidos entre componentes e pela API. |
+| Mappers | Converter entidades e DTOs. |
 
-Os detalhes das alterações arquiteturais estão disponíveis
-na documentação de arquitetura e dependências.
+A arquitetura original foi preservada, com reorganização das responsabilidades e dependências nos pontos identificados.
+
+**Detalhes:** [Arquitetura e Dependências](docs/04-arquitetura-e-dependencias.md).
 
 ## Estrutura do projeto
+
+Estrutura simplificada dos principais arquivos e diretórios:
 
 ```text
 pisciclean-backend-cleancode/
@@ -115,8 +102,6 @@ pisciclean-backend-cleancode/
 ├── .mvn/
 ├── docs/
 │   ├── evidencias/
-│   │   └── 00-baseline-original/
-│   │       └── baseline-checkstyle.txt
 │   ├── README.md
 │   ├── 01-analise-de-smells.md
 │   ├── 02-cobertura-de-testes.md
@@ -130,28 +115,26 @@ pisciclean-backend-cleancode/
 │   │   │   ├── controllers/
 │   │   │   ├── dtos/
 │   │   │   ├── entities/
-│   │   │   │   └── enums/
 │   │   │   ├── mappers/
 │   │   │   ├── repositories/
-│   │   │   ├── services/
-│   │   │   ├── BackendPiscinaApplication.java
-│   │   │   └── CorsConfig.java
+│   │   │   └── services/
 │   │   └── resources/
 │   │       └── application.properties
 │   └── test/
 │       ├── java/
 │       └── resources/
 │           └── application-test.properties
-├── .gitattributes
-├── .gitignore
 ├── checkstyle.xml
+├── checkstyle-suppressions.xml
 ├── commitlint.config.js
 ├── package.json
 ├── package-lock.json
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
+├── DIAGNOSTICO.md
 ├── CHANGELOG.md
+├── LICENSE
 └── README.md
 ```
 
@@ -159,16 +142,13 @@ pisciclean-backend-cleancode/
 
 ### Pré-requisitos
 
-Para executar o projeto localmente, é necessário possuir:
+- Java JDK 17 ou versão compatível com o projeto.
+- Git.
+- PostgreSQL.
+- Node.js e npm para instalação das ferramentas de desenvolvimento.
+- IDE de preferência (opcional).
 
-- Java JDK 17;
-- Git;
-- PostgreSQL;
-- Node.js e npm, para as ferramentas de qualidade;
-- Uma IDE, como Visual Studio Code ou IntelliJ IDEA.
-
-O projeto utiliza Maven Wrapper, portanto não é necessário
-instalar o Maven separadamente.
+O projeto utiliza Maven Wrapper, dispensando a instalação separada do Maven.
 
 ### 1. Clonar o repositório
 
@@ -177,12 +157,13 @@ git clone https://github.com/HianRick/pisciclean-backend-cleancode.git
 cd pisciclean-backend-cleancode
 ```
 
-### 2. Selecionar a versão do projeto
+### 2. Selecionar a versão
 
 Versão refatorada:
 
 ```bash
 git switch main
+git pull --ff-only origin main
 ```
 
 Versão original:
@@ -193,18 +174,17 @@ git switch original
 
 ### 3. Configurar o banco de dados
 
-Com o PostgreSQL em execução, crie um banco de dados
-chamado `piscina`.
+Com o PostgreSQL instalado e em execução, crie o banco de dados:
 
 ```sql
 CREATE DATABASE piscina;
 ```
 
-Configure as credenciais de acesso no arquivo:
+Configure as propriedades de conexão no arquivo:
 
 `src/main/resources/application.properties`
 
-As principais propriedades são:
+Exemplo de configuração local:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/piscina
@@ -214,12 +194,11 @@ spring.jpa.hibernate.ddl-auto=update
 server.port=8080
 ```
 
-Substitua `SUA_SENHA` pela senha configurada no PostgreSQL
-local.
+Substitua as credenciais pelos valores configurados no ambiente local.
 
 Não publique credenciais pessoais no repositório.
 
-### 4. Instalar as ferramentas de qualidade
+### 4. Instalar as ferramentas de desenvolvimento
 
 Na versão refatorada, execute:
 
@@ -227,194 +206,160 @@ Na versão refatorada, execute:
 npm ci
 ```
 
-Esse comando instala as dependências utilizadas pelo Husky
-e pelo Commitlint e prepara os hooks do Git.
+Esse comando instala as dependências utilizadas pelo Husky e pelo Commitlint e prepara os hooks do Git.
 
 ### 5. Executar o backend
 
-No Windows:
+Windows:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-No Linux ou macOS:
+Linux ou macOS:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
+A aplicação também pode ser executada diretamente pela classe `BackendPiscinaApplication.java` em uma IDE.
+
 A API estará disponível em:
 
-http://localhost:8080
-
-Também é possível executar o projeto diretamente pela classe
-`BackendPiscinaApplication.java` em uma IDE.
+`http://localhost:8080`
 
 ## Execução do frontend
 
 O aplicativo mobile está disponível em um repositório separado:
 
-[Repositório do frontend](https://github.com/patriciamrs/projeto-psciclean)
-
-Clone o repositório:
+[Repositório do frontend](https://github.com/patriciamrs/projeto-psciclean).
 
 ```bash
 git clone https://github.com/patriciamrs/projeto-psciclean.git
 cd projeto-psciclean
-```
-
-Instale as dependências:
-
-```bash
 npm install
-```
-
-Inicie o aplicativo:
-
-```bash
 npx expo start
 ```
 
-O aplicativo pode ser executado utilizando:
+Configure a URL da API conforme o ambiente:
 
-- Emulador Android;
-- Dispositivo físico com Expo Go;
-- Navegador, quando houver compatibilidade.
+| Ambiente | Endereço |
+|---|---|
+| Emulador Android | `http://10.0.2.2:8080` |
+| Dispositivo físico | `http://IP_DO_COMPUTADOR:8080` |
 
-É necessário configurar a URL da API de acordo com o
-ambiente de execução e manter o backend em funcionamento.
+O backend e o PostgreSQL devem estar em funcionamento para utilizar as funcionalidades que dependem da API.
 
 ## Principais endpoints
 
 | Método | Endpoint | Funcionalidade |
 |---|---|---|
-| POST | `/cliente` | Cadastrar cliente |
-| POST | `/cliente/login` | Realizar login |
-| GET | `/cliente` | Listar clientes |
-| GET | `/cliente/{id}` | Consultar cliente |
-| PUT | `/cliente/{id}` | Atualizar cliente |
-| DELETE | `/cliente/{id}` | Solicitar exclusão de cliente |
-| POST | `/servicos` | Criar solicitação de serviço |
-| GET | `/servicos` | Listar solicitações |
-| GET | `/servicos/cliente/{idCliente}` | Listar serviços de um cliente |
-| PATCH | `/servicos/{id}/status` | Atualizar status |
-| PATCH | `/servicos/{id}/concluido` | Atualizar conclusão |
-| POST | `/mensagens` | Registrar mensagem |
+| POST | `/cliente` | Cadastrar cliente. |
+| POST | `/cliente/login` | Realizar login. |
+| GET | `/cliente` | Listar clientes. |
+| GET | `/cliente/{id}` | Consultar cliente. |
+| PUT | `/cliente/{id}` | Atualizar cliente. |
+| DELETE | `/cliente/{id}` | Solicitar exclusão de cliente. |
+| POST | `/servicos` | Criar solicitação de serviço. |
+| GET | `/servicos` | Listar solicitações. |
+| GET | `/servicos/cliente/{idCliente}` | Listar serviços de um cliente. |
+| PATCH | `/servicos/{id}/status` | Atualizar status. |
+| PATCH | `/servicos/{id}/concluido` | Atualizar conclusão. |
+| POST | `/mensagens` | Registrar mensagem. |
 
-As operações relacionadas ao histórico do chatbot também
-são disponibilizadas pelos controllers de conversas e
-mensagens.
+As operações relacionadas ao histórico do chatbot também são disponibilizadas pelos controllers de conversas e mensagens.
+
+As limitações funcionais conhecidas estão registradas no [Diagnóstico](DIAGNOSTICO.md).
 
 ## Testes automatizados
 
-A suíte de testes foi desenvolvida utilizando JUnit 5,
-Mockito e AssertJ.
+A suíte foi desenvolvida utilizando JUnit 5, Mockito e AssertJ.
 
-Foram implementados testes de caracterização para registrar
-o comportamento existente antes das refatorações, além de
-testes adicionais para validar as alterações realizadas.
+Foram implementados testes de caracterização antes das refatorações e testes adicionais para validar as alterações realizadas.
 
-Os testes utilizam o H2 como banco de dados em memória,
-permitindo sua execução sem a necessidade de uma instância
-do PostgreSQL ativa.
+Na versão refatorada, os testes unitários utilizam dependências simuladas, enquanto o teste de contexto utiliza H2 como banco de dados em memória. Dessa forma, não é necessário manter o PostgreSQL ativo durante a execução da suíte.
 
-### Executar todos os testes
+### Comandos
 
-Windows:
+| Finalidade | Comando no Windows |
+|---|---|
+| Executar todos os testes | `.\mvnw.cmd clean test` |
+| Executar uma classe específica | `.\mvnw.cmd test "-Dtest=ClienteServiceTest"` |
+| Gerar relatório de cobertura | `.\mvnw.cmd clean test jacoco:report` |
+| Executar Checkstyle | `.\mvnw.cmd checkstyle:check` |
+| Gerar relatório HTML do Checkstyle | `.\mvnw.cmd checkstyle:checkstyle` |
+| Executar a validação completa | `.\mvnw.cmd clean verify "-Ddependency-check.skip=true"` |
 
-```powershell
-.\mvnw.cmd clean test
-```
+No Linux ou macOS, substitua `.\mvnw.cmd` por `./mvnw`.
 
-Linux ou macOS:
+### Relatórios
 
-```bash
-./mvnw clean test
-```
+| Relatório | Localização |
+|---|---|
+| JaCoCo | `target/site/jacoco/index.html` |
+| Checkstyle | `target/reports/checkstyle.html` |
+| Resultados dos testes | `target/surefire-reports/` |
 
-### Executar testes e gerar relatório de cobertura
-
-Windows:
-
-```powershell
-.\mvnw.cmd clean test jacoco:report
-```
-
-Linux ou macOS:
-
-```bash
-./mvnw clean test jacoco:report
-```
-
-O relatório de cobertura é disponibilizado em:
-
-`target/site/jacoco/index.html`
-
-### Executar testes de uma classe específica
+Caso o relatório HTML do Checkstyle seja apresentado sem arquivos contabilizados, remova o cache e gere novamente o relatório:
 
 ```powershell
-.\mvnw.cmd test "-Dtest=ClienteServiceTest"
+Remove-Item target/checkstyle-cachefile -ErrorAction SilentlyContinue
+.\mvnw.cmd checkstyle:checkstyle
 ```
+
+**Detalhes:** [Cobertura de Testes](docs/02-cobertura-de-testes.md).
 
 ## Ferramentas de qualidade
 
 | Ferramenta | Finalidade | Configuração |
 |---|---|---|
-| Checkstyle | Verificação de padrões de código | `checkstyle.xml` e `pom.xml` |
-| JUnit 5 | Execução de testes automatizados | `pom.xml` |
-| Mockito | Simulação de dependências nos testes | `pom.xml` |
-| AssertJ | Validação dos resultados dos testes | `pom.xml` |
-| JaCoCo | Medição de cobertura de testes | `pom.xml` |
-| Husky | Gerenciamento dos hooks do Git | `.husky/` |
-| Commitlint | Validação das mensagens de commit | `commitlint.config.js` |
-| SonarQube Cloud | Análise estática de código | Integração com GitHub |
-| OWASP Dependency Check | Análise de vulnerabilidades em dependências | `pom.xml` |
-| GitHub Actions | Automação da execução dos testes e verificações de qualidade | `.github/workflows/ci.yml` |
+| Checkstyle | Verificação de padrões de código. | [checkstyle.xml](checkstyle.xml) |
+| JUnit 5, Mockito e AssertJ | Testes automatizados. | [pom.xml](pom.xml) |
+| JaCoCo | Medição da cobertura de código. | [pom.xml](pom.xml) |
+| Husky | Gerenciamento dos hooks do Git. | [.husky/](.husky/) |
+| Commitlint | Validação das mensagens de commit. | [commitlint.config.js](commitlint.config.js) |
+| SonarQube Cloud | Análise estática complementar. | Integração com GitHub. |
+| GitHub Actions | Automatização das verificações. | [ci.yml](.github/workflows/ci.yml) |
+| OWASP Dependency Check | Análise de vulnerabilidades em dependências. | [pom.xml](pom.xml) |
 
-### Executar Checkstyle
+O Checkstyle está configurado em modo bloqueante, com supressões justificadas para as ocorrências remanescentes.
 
-Windows:
+O Spotless, previsto inicialmente, não foi adotado para evitar uma reformatação global ao final do projeto. A consistência de estilo ficou a cargo do Checkstyle e do formatador da IDE.
 
-```powershell
-.\mvnw.cmd checkstyle:check
-```
+O PMD também não foi adotado, considerando as ferramentas de análise estática utilizadas.
 
-Linux ou macOS:
+**Detalhes:** [Ferramentas de Qualidade](docs/03-ferramentas.md).
 
-```bash
-./mvnw checkstyle:check
-```
+## Integração contínua
 
-### Gerar relatório HTML do Checkstyle
+O GitHub Actions foi configurado para executar verificações nas Pull Requests direcionadas à main e nos pushes realizados nessa branch.
 
-```powershell
-.\mvnw.cmd checkstyle:checkstyle
-```
+| Job | Responsabilidade |
+|---|---|
+| build | Compilação, testes automatizados, Checkstyle e geração do relatório JaCoCo. |
+| commitlint | Validação das mensagens de commit das Pull Requests. |
 
-O relatório é disponibilizado em:
+As verificações também estão configuradas no ambiente local:
 
-`target/reports/checkstyle.html`
+| Hook | Verificação |
+|---|---|
+| pre-commit | Checkstyle. |
+| commit-msg | Commitlint. |
 
-### Executar a validação de qualidade
-
-Windows:
-
-```powershell
-.\mvnw.cmd clean test jacoco:report checkstyle:check
-```
-
-Linux ou macOS:
+Comando utilizado no job de build:
 
 ```bash
-./mvnw clean test jacoco:report checkstyle:check
+./mvnw -B verify -Ddependency-check.skip=true
 ```
+
+O OWASP Dependency Check é ignorado nesse fluxo. Portanto, o sucesso do build não comprova a ausência de vulnerabilidades nas dependências.
+
+- [Workflow de integração contínua](.github/workflows/ci.yml)
+- [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
 
 ## Code smells identificados
 
-Durante a análise inicial, foram identificados nove code
-smells, distribuídos entre as cinco categorias estudadas
-na disciplina.
+Foram catalogados nove code smells, distribuídos entre as cinco categorias estudadas na disciplina.
 
 | ID | Code smell | Categoria |
 |---|---|---|
@@ -428,162 +373,179 @@ na disciplina.
 | CS-08 | Inappropriate Intimacy | Acopladores |
 | CS-09 | Message Chains | Acopladores |
 
-As evidências, técnicas aplicadas e comparações entre
-os trechos originais e refatorados estão disponíveis na
-documentação detalhada.
+## Principais refatorações
 
-## Principais refatorações realizadas
+| Refatoração | Smells relacionados | Pull Request |
+|---|---|---|
+| Remoção de código morto e comentários obsoletos. | CS-06 e CS-07 | [#7](https://github.com/HianRick/pisciclean-backend-cleancode/pull/7) |
+| Centralização das conversões nos mappers. | CS-04 e CS-05 | [#8](https://github.com/HianRick/pisciclean-backend-cleancode/pull/8) |
+| Unificação das operações de mensagens. | CS-03 e CS-05 | [#9](https://github.com/HianRick/pisciclean-backend-cleancode/pull/9) |
+| Reorganização das responsabilidades e encapsulamento das validações. | CS-01 e CS-09 | [#10](https://github.com/HianRick/pisciclean-backend-cleancode/pull/10) |
+| Desacoplamento do ClienteController e introdução do enum Role. | CS-02 e CS-08 | [#11](https://github.com/HianRick/pisciclean-backend-cleancode/pull/11) |
 
-| Refatoração | Smells relacionados |
-|---|---|
-| Remoção de código morto e comentários desnecessários | CS-06 e CS-07 |
-| Centralização das conversões nos mappers | CS-04 e CS-05 |
-| Unificação das operações de mensagens | CS-03 |
-| Reorganização das responsabilidades dos services | CS-01 e CS-09 |
-| Desacoplamento do ClienteController e criação do enum Role | CS-02 e CS-08 |
+As refatorações contemplaram quatro grupos de técnicas:
 
-As alterações foram desenvolvidas de maneira incremental,
-utilizando branches específicas, pull requests e testes
-automatizados.
+- Composição de métodos.
+- Movimentação de recursos.
+- Organização de dados.
+- Simplificação de chamadas.
 
-## Resultados das refatorações
+Todos os nove smells catalogados receberam intervenções. O Large Class foi parcialmente tratado, permanecendo uma quantidade elevada de dependências no ServicoService.
 
-| Indicador | Antes | Após as refatorações |
+**Detalhes:** [Análise de Code Smells](docs/01-analise-de-smells.md).
+
+## Resultados finais
+
+### Comparação dos indicadores
+
+| Indicador | Baseline | Resultado final |
 |---|---:|---:|
-| Violações do Checkstyle | 34 | 13 |
+| Testes automatizados | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
+| Cobertura de linhas | Não registrada | 90,9% |
 | Cobertura de branches | 80% | 86% |
-| Cobertura de instruções dos services | — | 99% |
-| Cobertura de branches dos services | — | 94% |
+| Violações do Checkstyle antes das supressões | 34 | 13 |
+| Violações não suprimidas | 34 | 0 |
 
-Os resultados demonstram uma redução de aproximadamente
-61,8% nas violações identificadas pelo Checkstyle, além
-do aumento da cobertura de testes.
+O baseline corresponde ao período anterior às refatorações estruturais, após a configuração das ferramentas e a implementação dos testes de caracterização.
 
-As medições iniciais correspondem ao código anterior às
-refatorações, após a preparação das ferramentas e dos
-testes de caracterização.
+As violações do Checkstyle foram reduzidas de 34 para 13 durante as refatorações, representando uma redução de aproximadamente 61,8%.
 
-Os relatórios e as capturas de tela utilizados para
-comprovar os resultados estão disponíveis em:
+As 13 violações remanescentes receberam supressões justificadas. Portanto, o resultado de zero violações não suprimidas não representa a eliminação estrutural de todas as ocorrências.
 
-[Evidencências das refatorações](docs/evidencias/)
+### Validação final — 01/12/2026
+
+| Indicador | Resultado |
+|---|---|
+| Testes executados | 80 |
+| Falhas | 0 |
+| Erros | 0 |
+| Testes ignorados | 0 |
+| Cobertura de linhas dos services | 99,3% |
+| Cobertura de branches dos services | 94% |
+| Cobertura dos mappers | 100% |
+| Checkstyle bloqueante | Ativado |
+| Violações não suprimidas | 0 |
+| Resultado do build local | BUILD SUCCESS |
+
+A cobertura de linhas superou a meta inicial de aproximadamente 50%.
+
+### Evidências
+
+- [Relatório inicial do Checkstyle](docs/evidencias/00-baseline-original/baseline-checkstyle.txt)
+- [Relatório final do JaCoCo](docs/evidencias/07-validacao-final/jacoco.png)
+- [Relatório final do Checkstyle](docs/evidencias/07-validacao-final/checkstyle-summary.png)
+- [Resultado do Checkstyle no terminal](docs/evidencias/07-validacao-final/checkstyle-terminal1.png)
+- [Resultado final dos testes e build](docs/evidencias/07-validacao-final/checkstyle-terminal2.png)
+- [Evidências de todas as etapas](docs/evidencias/)
 
 ## Organização do repositório
 
 | Branch | Finalidade |
 |---|---|
-| `original` | Versão original e congelada do projeto |
-| `main` | Versão refatorada |
-| `refactor/*` | Desenvolvimento das refatorações |
-| `docs/*` | Alterações na documentação, quando utilizadas |
+| `original` | Preservar a versão original do projeto. |
+| `main` | Concentrar a versão refatorada. |
+| `feat/*` | Configuração das ferramentas e implementação dos testes. |
+| `refactor/*` | Desenvolvimento das refatorações. |
+| `docs/*` | Alterações na documentação. |
+| `ci/*` | Configuração da integração contínua. |
+| `chore/*` | Configurações e manutenção. |
 
 A versão original está associada ao commit:
 
-[6c43824b5ad28168fea1ef32f2d9c9f144392468](https://github.com/HianRick/pisciclean-backend-cleancode/commit/6c43824b5ad28168fea1ef32f2d9c9f144392468)
+[6c43824b5ad28168fea1ef32f2d9c9f144392468](https://github.com/HianRick/pisciclean-backend-cleancode/commit/6c43824b5ad28168fea1ef32f2d9c9f144392468).
 
 ### Convenção de commits
 
-O projeto utiliza o padrão Conventional Commits para
-padronizar as mensagens de commit.
+O projeto adota o padrão Conventional Commits, com validação pelo Commitlint no ambiente local e na integração contínua.
 
 Exemplos:
 
 ```text
-feat: adiciona funcionalidade
-fix: corrige comportamento
 refactor: reorganiza responsabilidades
 test: adiciona testes de caracterizacao
+fix: corrige comportamento
 docs: atualiza documentacao
 chore: configura ferramentas de qualidade
+ci: configura integracao continua
 ```
 
-### Pull requests e code review
+### Pull Requests e code review
 
-As alterações são organizadas em pull requests, utilizando
-um template que identifica os smells relacionados, as
-técnicas aplicadas, os testes e as verificações de qualidade.
+As alterações foram organizadas em Pull Requests, utilizando um template com informações sobre os smells, técnicas aplicadas, testes e verificações de qualidade.
 
-Os comentários de revisão são classificados como:
+Os comentários de revisão foram classificados como bloqueantes ou não bloqueantes.
 
-- [BLOQUEANTE]: alteração necessária antes do merge.
-- [NÃO BLOQUEANTE]: sugestão de melhoria que não impede
-  a aprovação.
+O levantamento histórico de autoria, revisões, aprovações, correções e exceções está registrado no documento de organização do repositório.
 
-[Template de Pull Request](.github/pull_request_template.md)
-
-[Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
+- [Template de Pull Request](.github/pull_request_template.md)
+- [Histórico das Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
+- [Comparação entre original e main](https://github.com/HianRick/pisciclean-backend-cleancode/compare/original...main)
+- [Organização do Repositório](docs/05-repositorio.md)
 
 ## Utilização de inteligência artificial
 
-Ferramentas de inteligência artificial, como ChatGPT e
-Claude, foram utilizadas como apoio durante o desenvolvimento
-do trabalho.
+ChatGPT e Claude foram utilizados como ferramentas de apoio nas seguintes atividades:
 
-As principais atividades incluem:
-
-- Apoio na identificação e análise de code smells.
+- Identificação e análise de code smells.
 - Sugestão de técnicas de refatoração.
-- Auxílio na elaboração de testes automatizados.
-- Análise de erros e resultados das ferramentas de qualidade.
-- Apoio na elaboração da documentação técnica.
+- Elaboração e adaptação de testes automatizados.
+- Análise de erros e configuração de ferramentas.
+- Elaboração da documentação técnica.
 
-As sugestões foram avaliadas pelos integrantes por meio da
-inspeção do código, execução dos testes automatizados e
-análise dos relatórios de qualidade.
+As sugestões foram avaliadas pelos integrantes por meio da inspeção do código, testes automatizados, ferramentas de qualidade e code reviews.
 
-Os detalhes sobre os modelos utilizados, as limitações
-encontradas e o processo de revisão estão disponíveis na
-documentação de ferramentas.
+Os detalhes sobre as atividades, limitações e modelos utilizados estão registrados em [Ferramentas de Qualidade](docs/03-ferramentas.md).
 
 ## Limitações e escopo
 
-O objetivo deste trabalho é melhorar a estrutura interna
-e a qualidade do código, evitando alterações desnecessárias
-nas funcionalidades existentes.
+O trabalho possui finalidade acadêmica e foi direcionado à melhoria da estrutura interna do backend.
 
-Durante o processo de code review, foi corrigida a exposição
-da senha na resposta do cadastro de clientes, por meio da
-separação dos DTOs de entrada e saída.
+Durante as refatorações, foram realizadas alterações intencionais de comportamento:
 
-Alguns defeitos funcionais e problemas de segurança
-relacionados ao armazenamento de senhas, autenticação,
-autorização e exclusão de clientes permanecem fora
-do escopo das refatorações.
+- Restrição dos papéis aos valores USER e ADMIN.
+- Definição de USER como papel padrão quando o papel recebido no cadastro é nulo.
+- Remoção da senha da resposta do cadastro por questões de segurança.
 
-Esses problemas estão documentados e devem ser tratados
-antes de uma eventual utilização do sistema em produção.
+Permaneceram fora do escopo:
 
-A adoção do enum Role também restringiu os valores aceitos
-para os papéis dos clientes, conforme documentado nas
-refatorações.
+- Reestruturação completa da autenticação e autorização.
+- Correção do armazenamento de senhas e demais defeitos funcionais registrados no diagnóstico.
+- Implementação da exclusão efetiva de clientes.
+- Padronização das diferenças de comportamento entre os endpoints de mensagens.
+- Refatoração do frontend.
+- Testes específicos de integração com PostgreSQL.
+- Integração de um formatador automatizado ao CI.
 
-O projeto possui finalidade acadêmica.
+A melhoria da cobertura e dos indicadores de qualidade não garante a ausência de defeitos ou vulnerabilidades.
+
+As limitações devem ser consideradas antes de uma eventual utilização do sistema em produção.
+
+**Detalhes:** [Diagnóstico Inicial](DIAGNOSTICO.md) e [CHANGELOG](CHANGELOG.md).
 
 ## Documentação
 
-A documentação das refatorações está organizada conforme
-os seis blocos definidos para a apresentação final.
+A documentação foi organizada conforme os seis blocos definidos pela disciplina.
 
 | Documento | Conteúdo |
 |---|---|
-| [Diagnóstico inicial](DIAGNOSTICO.md) | Análise inicial e planejamento |
-| [Índice da documentação](docs/README.md) | Organização dos documentos |
-| [01 - Análise de smells](docs/01-analise-de-smells.md) | Identificação e refatoração dos smells |
-| [02 - Cobertura de testes](docs/02-cobertura-de-testes.md) | Testes, cobertura e resultados |
-| [03 - Ferramentas](docs/03-ferramentas.md) | Ferramentas de qualidade e uso de IA |
-| [04 - Arquitetura e dependências](docs/04-arquitetura-e-dependencias.md) | Alterações estruturais e acoplamento |
-| [05 - Repositório](docs/05-repositorio.md) | Branches, commits, PRs e revisões |
-| [06 - Documentação](docs/06-documentacao.md) | Instalação, documentação e licença |
-| [Evidências](docs/evidencias/) | Relatórios e registros das refatorações |
-| [Changelog](CHANGELOG.md) | Histórico das alterações realizadas |
+| [Diagnóstico inicial](DIAGNOSTICO.md) | Análise inicial e planejamento das refatorações. |
+| [Índice da documentação](docs/README.md) | Organização dos documentos. |
+| [01 — Análise de Code Smells](docs/01-analise-de-smells.md) | Catálogo, técnicas, exemplos antes e depois e resultados. |
+| [02 — Cobertura de Testes](docs/02-cobertura-de-testes.md) | Estratégia de testes, cobertura e limitações. |
+| [03 — Ferramentas de Qualidade](docs/03-ferramentas.md) | Ferramentas, configurações, CI e utilização de IA. |
+| [04 — Arquitetura e Dependências](docs/04-arquitetura-e-dependencias.md) | Diagramas, alterações estruturais e acoplamento. |
+| [05 — Organização do Repositório](docs/05-repositorio.md) | Branches, commits, PRs e code reviews. |
+| [06 — Documentação do Projeto](docs/06-documentacao.md) | Instalação, execução, licença e decisões arquiteturais. |
+| [Evidências](docs/evidencias/) | Relatórios e registros das refatorações. |
+| [CHANGELOG](CHANGELOG.md) | Histórico das alterações seguindo Keep a Changelog. |
 
 ## Licença
 
 Este projeto está licenciado sob a licença MIT.
 
-A licença foi escolhida por permitir o uso, estudo,
-modificação e distribuição do código, mantendo os avisos
-de autoria e os termos da licença.
+A licença foi escolhida por permitir o uso, estudo, modificação e distribuição do código com poucas restrições, favorecendo a colaboração e a reutilização em projetos acadêmicos.
+
+Devem ser preservados os avisos de autoria e os termos da licença.
 
 Para mais informações, consulte o arquivo [LICENSE](LICENSE).
