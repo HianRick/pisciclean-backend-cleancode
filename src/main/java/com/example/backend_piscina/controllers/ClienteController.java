@@ -1,11 +1,8 @@
 package com.example.backend_piscina.controllers;
 
 import java.util.Collections;
-import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -18,12 +15,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.example.backend_piscina.dtos.ClienteCadastroOutputDTO;
+import com.example.backend_piscina.dtos.ClienteCadastroDTO;
 import com.example.backend_piscina.dtos.ClienteDTO;
 import com.example.backend_piscina.dtos.ClienteLoginDTO;
+import com.example.backend_piscina.dtos.ClienteLoginRequestDTO;
 import com.example.backend_piscina.dtos.ClienteOutputDTO;
-import com.example.backend_piscina.entities.Cliente;
-import com.example.backend_piscina.repositories.ClienteRepository;
 import com.example.backend_piscina.services.ClienteService;
 
 @RestController
@@ -31,12 +28,9 @@ import com.example.backend_piscina.services.ClienteService;
 public class ClienteController {
 
     private final ClienteService clienteService;
-    private final ClienteRepository clienteRepository;
 
-    @Autowired
-    public ClienteController(ClienteService clienteService, ClienteRepository clienteRepository){
+    public ClienteController(ClienteService clienteService) {
         this.clienteService = clienteService;
-        this.clienteRepository = clienteRepository;
     }
 
     @GetMapping
@@ -50,42 +44,35 @@ public class ClienteController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ClienteLoginDTO> login(@RequestBody Map<String, String> loginRequest) {
-        String login = loginRequest.get("login");
-        String senha = loginRequest.get("senha");
+    public ResponseEntity<ClienteLoginDTO> login(
+            @RequestBody ClienteLoginRequestDTO dto) {
 
-        Optional<Cliente> cliente = clienteRepository.findByLoginAndSenha(login, senha);
-
-        if (cliente.isPresent()) {
-            Cliente c = cliente.get();
-
-            ClienteLoginDTO dto = new ClienteLoginDTO(
-                    c.getIdCliente(),
-                    c.getName(),
-                    c.getRole(),
-                    c.getLogin()
-            );
-
-            return ResponseEntity.ok(dto);
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
+        return clienteService.login(dto)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity
+                        .status(HttpStatus.UNAUTHORIZED).build());
     }
 
-
-
     @PostMapping
-    public ResponseEntity<?> cadastrarCliente(@RequestBody Cliente cliente) {
-        if (cliente.getLogin() == null || cliente.getSenha() == null) {
-            return ResponseEntity.badRequest().body(Collections.singletonMap("error", "Login e senha são obrigatórios"));
-        }
+    public ResponseEntity<?> cadastrarCliente(
+            @RequestBody ClienteCadastroDTO dto) {
 
-        Cliente salvo = clienteRepository.save(cliente);
-        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+        try {
+            ClienteCadastroOutputDTO salvo = clienteService.cadastrarCliente(dto);
+
+            return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest()
+                    .body(Collections.singletonMap("error", e.getMessage()));
+        }
     }
 
     @PutMapping("/{id}")
-    public ClienteOutputDTO updateCliente(@PathVariable UUID id, @RequestBody ClienteDTO clienteDTO){
+    public ClienteOutputDTO updateCliente(
+            @PathVariable UUID id,
+            @RequestBody ClienteDTO clienteDTO) {
+
         return clienteService.updateCliente(id, clienteDTO);
     }
 
