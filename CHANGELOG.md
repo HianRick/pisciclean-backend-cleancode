@@ -8,3 +8,4 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 - Template de pull request com checklist (smell, técnica, teste, lint, cobertura).
+- Workflow de CI no GitHub Actions executando testes, Checkstyle, JaCoCo e commitlint.
