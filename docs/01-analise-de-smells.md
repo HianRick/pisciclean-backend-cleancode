@@ -536,7 +536,7 @@ A validação final foi realizada em 01/12/2026, utilizando:
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Arquivos contabilizados no relatório HTML do Checkstyle | 42 |
 | Violações não suprimidas | 0 |
@@ -630,4 +630,4 @@ Todos os smells catalogados receberam intervenções, sendo que o Large Class fo
 
 As violações do Checkstyle foram reduzidas de 34 para 13, representando uma redução de 61,8%. As ocorrências remanescentes receberam supressões justificadas.
 
-Na validação final, os 80 testes foram executados com sucesso, alcançando 90,9% de cobertura de linhas e 86% de cobertura de branches, além de zero violações não suprimidas do Checkstyle.
+Na validação final, os 80 testes foram executados com sucesso, alcançando 91,0% de cobertura de linhas e 86% de cobertura de branches, além de zero violações não suprimidas do Checkstyle.

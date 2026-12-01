@@ -402,7 +402,7 @@ Todos os nove smells catalogados receberam intervenções. O Large Class foi par
 |---|---:|---:|
 | Testes automatizados | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 | Cobertura de branches | 80% | 86% |
 | Violações do Checkstyle antes das supressões | 34 | 13 |
 | Violações não suprimidas | 34 | 0 |

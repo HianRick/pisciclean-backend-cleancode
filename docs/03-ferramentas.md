@@ -210,7 +210,7 @@ O JaCoCo foi integrado ao Maven para acompanhar a cobertura de instruções, lin
 | Quantidade de testes | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
 | Cobertura de branches | 80% | 86% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 
 Na execução final, os 80 testes foram concluídos sem falhas, erros ou testes ignorados.
 
@@ -542,7 +542,7 @@ A validação final foi realizada em 01/12/2026.
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Violações do Checkstyle antes das refatorações | 34 |
 | Violações após as refatorações | 13 |
@@ -631,6 +631,6 @@ Utilizamos JUnit, Mockito e AssertJ para os testes, JaCoCo para medir a cobertur
 
 Também configuramos o Husky e o Commitlint, integrando as verificações ao fluxo local e ao GitHub Actions.
 
-Na validação final, executamos 80 testes com sucesso e alcançamos 90,9% de cobertura de linhas.
+Na validação final, executamos 80 testes com sucesso e alcançamos 91,0% de cobertura de linhas.
 
 Além disso, utilizamos inteligência artificial como apoio às refatorações, validando suas sugestões por meio da inspeção do código, dos testes, das ferramentas de qualidade e dos code reviews.

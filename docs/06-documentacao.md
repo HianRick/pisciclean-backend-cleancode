@@ -616,7 +616,7 @@ A validação final foi realizada em 01/12/2026 utilizando:
 |---|---:|---:|
 | Quantidade de testes | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 | Cobertura de branches | 80% | 86% |
 | Violações do Checkstyle antes das supressões | 34 | 13 |
 
@@ -629,7 +629,7 @@ A validação final foi realizada em 01/12/2026 utilizando:
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Redução de violações pelas refatorações | 61,8% |
 | Violações não suprimidas do Checkstyle | 0 |

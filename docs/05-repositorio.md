@@ -697,7 +697,7 @@ A validação foi realizada em 01/12/2026.
 | Erros | 0 |
 | Testes ignorados | 0 |
 | Cobertura de instruções | 91% |
-| Cobertura de linhas | 90,9% |
+| Cobertura de linhas | 91,0% |
 | Cobertura de branches | 86% |
 | Violações iniciais do Checkstyle | 34 |
 | Violações após as refatorações | 13 |

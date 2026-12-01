@@ -61,7 +61,15 @@ A medição inicial considerou os arquivos Java presentes em `src/main/java` da 
 
 A contagem corresponde à versão original, anterior à implementação dos testes de caracterização e às refatorações.
 
-O total registrado supera a faixa de 400 a 800 linhas indicada nas orientações da disciplina. A medição original foi preservada para manter a transparência do diagnóstico.
+O total de 1.118 linhas supera a faixa de 400 a 800 linhas indicada nas orientações. O escopo foi apresentado na Entrega 01 com essa medição e aprovado pelo professor.
+
+Saída do cloc (v2.12), executado sobre `src/main/java` do commit `6c43824`:
+
+```text
+Language    files   blank   comment   code
+Java           35     304        20   1118
+
+Evidências: saída do cloc (docs/evidencias/00-baseline-original/cloc-original.txt) · print da execução (docs/evidencias/00-baseline-original/cloc-original.png)
 
 ## 2. Baseline — estado anterior à refatoração
 
@@ -304,7 +312,7 @@ Os detalhes das versões, configurações e evidências estão disponíveis em [
 
 ### 8.2 Limitações
 
-- **Cobertura parcial de testes:** a meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços. A validação final alcançou 90,9% de cobertura de linhas, mas algumas áreas permanecem parcialmente cobertas.
+- **Cobertura parcial de testes:** a meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços. A validação final alcançou 91,0% de cobertura de linhas, mas algumas áreas permanecem parcialmente cobertas.
 
 - **Funcionalidades não consumidas pelo aplicativo:** os endpoints de conversas e mensagens não são utilizados pela versão do frontend descrita no diagnóstico. A validação manual completa desses endpoints permanece sem comprovação registrada.
 
@@ -435,7 +443,7 @@ A validação final foi realizada em 01/12/2026, utilizando:
 |---|---:|---:|
 | Testes automatizados | 63 | 80 |
 | Cobertura de instruções | 89% | 91% |
-| Cobertura de linhas | Não registrada | 90,9% |
+| Cobertura de linhas | Não registrada | 91,0% |
 | Cobertura de branches | 80% | 86% |
 | Violações antes das supressões | 34 | 13 |
 | Violações não suprimidas | 34 | 0 |
