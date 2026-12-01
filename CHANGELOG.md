@@ -26,6 +26,7 @@ O formato é baseado no
   no arquivo `docs/evidencias/00-baseline-original/baseline-checkstyle.txt`.
 - Workflow de CI no GitHub Actions executando testes, Checkstyle, JaCoCo e commitlint.
 - Template de pull request com checklist (smell, técnica, teste, lint, cobertura).
+- Supressões justificadas do Checkstyle em `checkstyle-suppressions.xml` para as 13 violações remanescentes (Checkstyle mantido como não bloqueante).
 
 
 #### Testes automatizados
