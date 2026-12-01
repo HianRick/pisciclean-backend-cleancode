@@ -1,9 +1,18 @@
 package com.example.backend_piscina.entities;
 
-import jakarta.persistence.*;
-
 import java.util.List;
 import java.util.UUID;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import com.example.backend_piscina.entities.enums.Role;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 @Entity
 @Table(name = "Cliente")
@@ -15,14 +24,16 @@ public class Cliente {
     private String senha;
     private String name;
     private String telefone;
-    private String role = "USER";
+
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.USER;
 
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 

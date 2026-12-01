@@ -1,4 +1,5 @@
 package com.example.backend_piscina.dtos;
+import com.example.backend_piscina.entities.enums.Role;
 
 import java.util.UUID;
 
@@ -8,7 +9,7 @@ public record ClienteDTO(
         String name,
         String senha,
         String telefone,
-        String role
+        Role role
 ) {
 }
 

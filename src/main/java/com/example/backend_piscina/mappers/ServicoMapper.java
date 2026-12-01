@@ -10,15 +10,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class ServicoMapper {
 
-    public ServicoDTO toDTO(Servico servico) {
-        Cliente cliente = servico.getCliente();
+    private final ClienteMapper clienteMapper;
 
-        ClienteOutputDTO clienteDTO = new ClienteOutputDTO(
-                cliente.getIdCliente(),
-                cliente.getLogin(),
-                cliente.getName(),
-                cliente.getTelefone()
-        );
+    public ServicoMapper(ClienteMapper clienteMapper) {
+        this.clienteMapper = clienteMapper;
+    }
+
+    public ServicoDTO toDTO(Servico servico) {
+        ClienteOutputDTO clienteDTO =
+            clienteMapper.toOutputDTO(servico.getCliente());
 
         return new ServicoDTO(
                 servico.getIdServico(),
@@ -37,7 +37,7 @@ public class ServicoMapper {
         servico.setDescricao(dto.getDescricao());
         servico.setEndereco(dto.getEndereco());
         servico.setCliente(cliente);
-        servico.setStatus(com.example.backend_piscina.entities.enums.StatusServico.PENDENTE); // ✅ default
+        servico.setStatus(com.example.backend_piscina.entities.enums.StatusServico.PENDENTE);
         return servico;
     }
 }
