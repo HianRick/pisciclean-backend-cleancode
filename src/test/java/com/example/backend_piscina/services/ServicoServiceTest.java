@@ -57,14 +57,15 @@ class ServicoServiceTest {
 
     private ServicoService service;
 
-    @BeforeEach
-    void setUp() {
-        service = new ServicoService(
-                servicoRepository,
-                clienteRepository,
-                new ServicoMapper(new ClienteMapper()),
-                conversaRepository,
-                mensagemRepository);
+@BeforeEach
+void setUp() {
+    service = new ServicoService(
+            servicoRepository,
+            clienteRepository,
+            new ServicoMapper(new ClienteMapper()),
+            conversaRepository,
+            mensagemRepository,
+            new ResumoChatGenerator());
     }
 
 

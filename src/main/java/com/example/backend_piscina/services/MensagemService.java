@@ -85,7 +85,7 @@ public class MensagemService {
         Conversa conversa = conversaRepository.findById(idConversa)
                 .orElseThrow(() -> new RuntimeException(CONVERSA_NAO_ENCONTRADA));
 
-        if (!conversa.getCliente().getIdCliente().equals(idCliente)) {
+        if (!conversa.pertenceAo(idCliente)) {
             throw new RuntimeException("Conversa não pertence ao cliente");
         }
 
