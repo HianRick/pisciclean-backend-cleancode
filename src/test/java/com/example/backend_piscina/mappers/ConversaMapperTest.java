@@ -17,7 +17,8 @@ import org.junit.jupiter.api.Test;
  */
 class ConversaMapperTest {
 
-    private final ConversaMapper mapper = new ConversaMapper();
+    private final ConversaMapper mapper =
+            new ConversaMapper(new ClienteMapper());
 
     @Test
     @DisplayName("toDTO copia a conversa e monta o ClienteOutputDTO")

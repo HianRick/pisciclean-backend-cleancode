@@ -6,7 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-
+import com.example.backend_piscina.mappers.ClienteMapper;
 import com.example.backend_piscina.dtos.ServicoCreateDTO;
 import com.example.backend_piscina.dtos.ServicoDTO;
 import com.example.backend_piscina.entities.Cliente;
@@ -57,17 +57,17 @@ class ServicoServiceTest {
 
     private ServicoService service;
 
-    @BeforeEach
-    void setUp() {
-        service = new ServicoService(
-                servicoRepository,
-                clienteRepository,
-                new ServicoMapper(),
-                conversaRepository,
-                mensagemRepository);
+@BeforeEach
+void setUp() {
+    service = new ServicoService(
+            servicoRepository,
+            clienteRepository,
+            new ServicoMapper(new ClienteMapper()),
+            conversaRepository,
+            mensagemRepository,
+            new ResumoChatGenerator());
     }
 
-    // ---------- helpers ----------
 
     private Cliente criarCliente(UUID id) {
         Cliente cliente = new Cliente();
@@ -111,8 +111,6 @@ class ServicoServiceTest {
         when(servicoRepository.save(any(Servico.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
     }
-
-    // ---------- consultas ----------
 
     @Test
     @DisplayName("getById retorna o serviço quando existe")
@@ -181,8 +179,6 @@ class ServicoServiceTest {
         assertThat(dto.getIdServico()).isEqualTo(id);
         assertThat(dto.getStatus()).isEqualTo(StatusServico.PENDENTE);
     }
-
-    // ---------- create ----------
 
     @Test
     @DisplayName("create sem conversa grava o serviço como PENDENTE e sem resumo")
@@ -269,7 +265,7 @@ class ServicoServiceTest {
         assertThat(dto.getResumoChat()).isEqualTo("""
                    cliente: Minha água está verde
                    bot: Tente aplicar cloro
-                   desconhecido: \s
+                   desconhecido:\s
                    """);
     }
 
@@ -318,8 +314,6 @@ class ServicoServiceTest {
             .hasSize(2503)
             .endsWith("...");
     }
-
-    // ---------- status ----------
 
     @Test
     @DisplayName("updateConcluidoDTO(true) marca o serviço como CONCLUIDO")
