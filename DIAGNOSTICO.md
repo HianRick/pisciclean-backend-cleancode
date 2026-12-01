@@ -95,7 +95,7 @@ meio do PMD.
 
 **Evidências:**
 
-- [Relatório inicial do Checkstyle](baseline-checkstyle.txt)
+- [Relatório inicial do Checkstyle](docs/evidencias/00-baseline-original/baseline-checkstyle.txt)
 - [Evidências das medições iniciais](docs/evidencias/01-antes-das-refatoracoes/)
 
 ### 3. Catálogo inicial de smells
@@ -270,9 +270,9 @@ Para auxiliar na análise, refatoração e validação do código, serão utiliz
 | AssertJ | Validar os resultados dos testes. | Implementado |
 | JaCoCo | Medir a cobertura de testes. | Implementado |
 | H2 | Disponibilizar um banco de dados em memória para os testes. | Implementado |
-| GitHub Actions | Automatizar lint, testes, cobertura e validação de commits. | Pendente |
+| GitHub Actions | Automatizar lint, testes, cobertura e validação de commits. | Implementado |
 | Husky | Gerenciar os hooks do Git. | Implementado |
-| Commitlint | Validar mensagens de commit. | Implementado no hook |
+| Commitlint | Validar mensagens de commit. | Implementado no hook e na CI |
 | SonarQube Cloud | Realizar análise estática e verificações de qualidade nas PRs. | Utilizado |
 | Postman | Validar manualmente os endpoints. | Validação a confirmar |
 | ChatGPT e Claude | Auxiliar na análise, refatoração, testes e documentação. | Utilizados |
@@ -301,8 +301,7 @@ O trabalho terá como foco a melhoria da qualidade interna do código do backend
 
 As principais limitações são:
 
-- **Cobertura parcial de testes:** a meta será atingir aproximadamente 50% de cobertura, priorizando a camada de serviços.
-- **Dependência de serviços externos:** o banco PostgreSQL será simulado com mocks nos testes unitários.
+- **Cobertura parcial de testes:** a meta inicial foi atingir aproximadamente 50% de cobertura, priorizando a camada de serviços.
 - **Funcionalidades não consumidas pelo app:** os endpoints de conversas e mensagens não são chamados pela versão atual do aplicativo (o chat chama a OpenAI diretamente), por isso serão validados via testes e Postman.
 - **Dependência de serviços externos:** as dependências de
   persistência são simuladas com Mockito nos testes unitários.
@@ -330,6 +329,14 @@ Essas alterações representam diferenças pontuais em relação ao
 comportamento original e estão associadas à refatoração do
 smell Primitive Obsession (CS-02).
 
+Durante o processo de code review do PR #11, foi corrigida
+a exposição da senha na resposta do cadastro de clientes,
+por meio da criação do ClienteCadastroOutputDTO e da
+separação dos dados de entrada e saída.
+
+Essa correção representa uma alteração pontual no contrato
+da API, devidamente justificada por questões de segurança.
+
 Os demais defeitos funcionais e de segurança identificados
 permaneceram fora do escopo das refatorações.
 
@@ -347,3 +354,9 @@ Os itens abaixo não são code smells, mas foram encontrados durante a análise.
 | Inconsistência nas validações das operações de mensagens | `ConversaService.java` e `MensagemService.java` (versão original) | As validações de propriedade da conversa e o tratamento de imagens variam conforme o endpoint utilizado. |
 
 O objetivo será preservar as funcionalidades existentes, concentrando as modificações na organização, legibilidade, modularização e manutenibilidade do código.
+
+**Atualização após as refatorações:** o defeito relacionado
+à exposição da senha na resposta do cadastro foi corrigido
+durante o code review do PR #11. Os demais defeitos
+permanecem registrados como limitações conhecidas do sistema.
+
