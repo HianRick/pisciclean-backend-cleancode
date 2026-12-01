@@ -20,7 +20,7 @@ O trabalho contemplou diagnóstico, configuração das ferramentas de qualidade,
 
 | Recurso | Finalidade |
 |---|---|
-| Issues | Registro e acompanhamento de atividades, quando utilizadas. |
+| Issues |  Não utilizadas. O planejamento ficou no diagnóstico e o acompanhamento, nas Pull Requests. |
 | Branches | Isolamento das alterações de cada etapa. |
 | Commits | Registro incremental das modificações. |
 | Pull Requests | Revisão, validação e integração das alterações. |
@@ -29,9 +29,8 @@ O trabalho contemplou diagnóstico, configuração das ferramentas de qualidade,
 | SonarQube Cloud | Análise estática complementar das PRs. |
 | Documentação Markdown | Registro das decisões, resultados e evidências. |
 
-O planejamento está registrado no [Diagnóstico inicial](../DIAGNOSTICO.md).
 
-A utilização efetiva das Issues permanece sujeita à conferência final.
+As Issues do GitHub não foram utilizadas. As atividades foram planejadas no [Diagnóstico inicial](../DIAGNOSTICO.md) (catálogo de smells, ordem de execução e PRs previstas) e acompanhadas por branches e Pull Requests. O template de PR vincula cada alteração ao ID do smell (CS-01 a CS-09).
 
 - [Issues do projeto](https://github.com/HianRick/pisciclean-backend-cleancode/issues)
 - [Histórico de Pull Requests](https://github.com/HianRick/pisciclean-backend-cleancode/pulls?q=is%3Apr)
@@ -77,7 +76,7 @@ O endereço de e-mail da autora foi omitido da transcrição.
 | Commit registrado no diagnóstico | `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
 | Commit encontrado na branch remota | `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
 | Preservação da versão original | Confirmada na data da coleta |
-| Proteção administrativa contra alterações | Pendente de conferência |
+| Proteção administrativa contra alterações | Confirmada: Lock branch ativo ([print](evidencias/08-configuracoes-repositorio/protecao-original.png)) |
 
 **Evidências:**
 
@@ -665,7 +664,7 @@ Durante a unificação das mensagens, foram realizados ajustes nos métodos `equ
 | [7522f26](https://github.com/HianRick/pisciclean-backend-cleancode/commit/7522f26) | Inclusão dos testes de MensagemInput. |
 | [a29c08d](https://github.com/HianRick/pisciclean-backend-cleancode/commit/a29c08d) | Atualização das evidências. |
 
-A consolidação dos resultados finais dos Quality Gates permanece sujeita à conferência dos checks.
+Nas PRs finais ([#16](https://github.com/HianRick/pisciclean-backend-cleancode/pull/16) a [#21](https://github.com/HianRick/pisciclean-backend-cleancode/pull/21)), todas registraram **Quality Gate passed** ([print da PR #21](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)).
 
 ### 7.6 Supressões e ativação do Checkstyle bloqueante
 
@@ -722,56 +721,52 @@ O Spotless, previsto no diagnóstico, não foi adotado. A formatação global ao
 
 ## 8. Proteção das branches
 
-As branches principais devem possuir mecanismos de proteção destinados à preservação da versão original e à validação das alterações integradas.
-
-A conferência administrativa depende do acesso às configurações do repositório.
+As regras foram conferidas em 01/12/2026 nas configurações do repositório (Settings → Branches).
 
 ### 8.1 Proteção da branch original
 
 | Regra ou verificação | Situação |
 |---|---|
-| Preservação do commit registrado no diagnóstico | Confirmada |
-| Impedir alterações e pushes diretos | Configuração a confirmar |
-| Impedir exclusão | Configuração a confirmar |
-| Impedir force push | Configuração a confirmar |
-
-A preservação do hash original foi comprovada por comandos Git.
-
-Essa comprovação não demonstra, isoladamente, que existam regras administrativas impedindo futuras alterações.
+| Preservação do commit registrado no diagnóstico | Confirmada (`6c43824`) |
+| Impedir alterações e pushes diretos | Confirmada (Lock branch) |
+| Impedir exclusão | Confirmada |
+| Impedir force push | Confirmada |
+| Aplicar as regras também a administradores | Não configurada |
 
 ### 8.2 Proteção da branch main
 
 | Regra | Situação |
 |---|---|
-| Exigir Pull Request | Obrigatoriedade administrativa a confirmar |
-| Exigir pelo menos uma aprovação de outro integrante | Utilizada nas PRs revisadas; obrigatoriedade a confirmar |
-| Invalidar aprovações após novas alterações | Comportamento identificado no histórico |
-| Exigir resolução das discussões | Configuração a confirmar |
-| Exigir aprovação dos checks | CI implementado; obrigatoriedade a confirmar |
-| Exigir atualização da branch antes do merge | Atualizações realizadas; obrigatoriedade a confirmar |
-| Impedir force push | Configuração a confirmar |
-| Impedir exclusão | Configuração a confirmar |
+| Exigir Pull Request | Confirmada |
+| Exigir pelo menos uma aprovação de outro integrante | Confirmada (1 aprovação) |
+| Invalidar aprovações após novas alterações | Confirmada (dismiss stale reviews) |
+| Exigir resolução das discussões | Confirmada |
+| Exigir aprovação dos checks | Confirmada: **Build, testes e Checkstyle** e **Commitlint** |
+| Exigir atualização da branch antes do merge | Não configurada; as atualizações foram feitas manualmente (Update branch) |
+| Impedir force push | Confirmada |
+| Impedir exclusão | Confirmada |
+| Aplicar as regras também a administradores | Não configurada |
+
+Mesmo sem a regra para administradores, todas as alterações na `main` foram integradas por Pull Request, conforme o histórico da seção 9.
 
 ### 8.3 Checks de qualidade
 
 | Check ou mecanismo | Situação |
 |---|---|
-| Build | Configurado no GitHub Actions |
+| Build | Check obrigatório no GitHub Actions |
 | Testes automatizados | Integrados ao build |
-| Checkstyle | Integrado e configurado em modo bloqueante |
-| Commitlint | Configurado em job específico |
-| JaCoCo | Integrado ao build e à publicação de relatórios |
-| SonarQube Cloud | Utilizado nas análises das PRs |
+| Checkstyle | Integrado ao build, em modo bloqueante |
+| Commitlint | Check obrigatório, em job específico |
+| JaCoCo | Integrado ao build e publicado como artefato |
+| SonarQube Cloud | Quality Gate comentado nas PRs (não obrigatório) |
 | Spotless | Não adotado |
 
-A implementação do workflow não significa que todos os checks sejam obrigatórios para realização do merge.
+**Evidências:**
 
-A confirmação das regras administrativas e a coleta das respectivas evidências ficaram sob responsabilidade do integrante com acesso às configurações do repositório.
-
-**Referências:**
-
-- [Configurações de proteção de branches](https://github.com/HianRick/pisciclean-backend-cleancode/settings/branches)
-- [Rulesets](https://github.com/HianRick/pisciclean-backend-cleancode/settings/rules)
+- [Proteção da main: PR e aprovações](evidencias/08-configuracoes-repositorio/protecao-main-1.png)
+- [Proteção da main: checks e conversas](evidencias/08-configuracoes-repositorio/protecao-main-2.png)
+- [Proteção da original: Lock branch](evidencias/08-configuracoes-repositorio/protecao-original.png)
+- [Execução em PR com os dois checks](evidencias/08-configuracoes-repositorio/actions-pr.png)
 - [Execuções do GitHub Actions](https://github.com/HianRick/pisciclean-backend-cleancode/actions)
 
 ## 9. Histórico de desenvolvimento
@@ -1067,10 +1062,10 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 
 | Requisito | Situação | Evidência |
 |---|---|---|
-| Repositório público | Visibilidade a confirmar | GitHub |
+| Repositório público | Confirmado | [Repositório](https://github.com/HianRick/pisciclean-backend-cleancode) |
 | Branch original criada | Atendido | Branch original |
 | Preservação do commit original | Confirmada | Hash `6c43824b5ad28168fea1ef32f2d9c9f144392468` |
-| Proteção da original contra push | Pendente de conferência administrativa | Configurações do GitHub |
+| Proteção da original contra push | Confirmada (Lock branch) | Seção 8.1 |
 | Main contendo a versão refatorada | Atendido | PRs #7 a #11 |
 | Conventional Commits | Adotado, com exceções históricas | Histórico de commits |
 | Commitlint no hook commit-msg | Configurado | `.husky/commit-msg` |
@@ -1088,8 +1083,8 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 | Pelo menos duas PRs com comentários substantivos por integrante | Atendido | Patricia: 6; Hian: 2; Katleen: 5 |
 | Resolução formal das discussões | Confirmada | Histórico de code reviews das Pull Requests |
 | Template de Pull Request | Implementado | `.github/pull_request_template.md` |
-| Proteção administrativa da main | Pendente de conferência | Regras do GitHub |
-| Checks obrigatórios | Pendente de conferência administrativa | Regras do GitHub |
+| Proteção administrativa da main | Confirmada | Seção 8.2 |
+| Checks obrigatórios | Confirmados (Build e Commitlint) | Seção 8.2 |
 | Histórico incremental | Atendido | Datas, commits e merges |
 | Saída do git log --oneline --graph | Registrada | Seção 9.1 |
 | Saída do git shortlog -sn | Registrada | Seção 9.2 |
@@ -1098,11 +1093,11 @@ A atualização dos quantitativos pode ser realizada mediante nova execução do
 | Integração contínua | Implementada | PR #15 |
 | Supressões justificadas | Implementadas | PR #16 |
 | Checkstyle bloqueante | Ativado | `pom.xml` e validação final |
-| Resultados finais dos Quality Gates | Conferência pendente | Checks das PRs |
+| Resultados finais dos Quality Gates |  Quality Gate passed (#16 a #21) |  Seção 7.5 |
 
 Os três integrantes atingiram os requisitos quantitativos individuais de autoria e revisão.
 
-As exceções identificadas no processo de revisão e as configurações administrativas ainda não verificadas foram registradas de forma transparente.
+As exceções identificadas no processo de revisão foram registradas de forma transparente na seção 5.6.
 
 ## Evidências
 
@@ -1130,6 +1125,14 @@ As exceções identificadas no processo de revisão e as configurações adminis
 - [Configuração Maven](../pom.xml)
 - [Dependências npm](../package.json)
 - [Workflow de CI](../.github/workflows/ci.yml)
+
+### Configurações do repositório
+
+- [Proteção da main: PR e aprovações](evidencias/08-configuracoes-repositorio/protecao-main-1.png)
+- [Proteção da main: checks e conversas](evidencias/08-configuracoes-repositorio/protecao-main-2.png)
+- [Proteção da original](evidencias/08-configuracoes-repositorio/protecao-original.png)
+- [Execuções do CI](evidencias/08-configuracoes-repositorio/actions-lista.png)
+- [Quality Gate do SonarQube Cloud](evidencias/08-configuracoes-repositorio/sonar-quality-gate.png)
 
 ### Relatórios das refatorações
 
@@ -1222,13 +1225,7 @@ gh api repos/HianRick/pisciclean-backend-cleancode/pulls/comments --paginate --j
 
 ### Evidências complementares pendentes
 
-- Conferência administrativa da proteção da branch original.
-- Conferência administrativa da proteção da main.
-- Confirmação dos checks obrigatórios.
-- Consolidação dos resultados das execuções do GitHub Actions e dos Quality Gates.
 - Confirmação da autoria individual dos seis commits com identificação genérica.
-- Confirmação da visibilidade pública do repositório.
-- Conferência da utilização das Issues.
 - Atualização dos quantitativos de PRs, commits e revisões posteriores à coleta histórica.
 
 ## Roteiro de 1 minuto
