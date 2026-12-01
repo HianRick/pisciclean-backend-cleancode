@@ -283,7 +283,7 @@ As informações sobre autoria, revisores, aprovações, datas e evidências est
 | SonarQube Cloud | Realizar análise estática complementar nas PRs. | Utilizado |
 | OWASP Dependency Check | Analisar vulnerabilidades nas dependências. | Configurado, sem execução comprovada |
 | Formatador da IDE | Auxiliar na formatação do código. | Utilizado |
-| Postman | Validar manualmente os endpoints. | Validação a confirmar |
+| Postman / requisições HTTP | Validar manualmente os endpoints. | Validado em 01/12/2026 com requisições HTTP (curl) nas duas versões ([original](docs/evidencias/09-validacao-manual/validacao-original.txt) e [refatorada](docs/evidencias/09-validacao-manual/validacao-refatorada.txt)) |
 | ChatGPT e Claude | Auxiliar na análise, refatoração, testes e documentação. | Utilizados |
 
 ### 7.1 Alterações nas ferramentas previstas
@@ -478,10 +478,24 @@ Conferidos em 01/12/2026:
 - Execuções do GitHub Actions e Quality Gates do SonarQube Cloud: aprovados ([03 §7 e §8](docs/03-ferramentas.md)).
 - Modelos de inteligência artificial: registrados em [03 §10.1](docs/03-ferramentas.md).
 - Levantamento de autorias, revisões e commits: atualizado para as PRs #1 a #22 ([05 §4, §6 e §9](docs/05-repositorio.md)).
+- Validação manual das funcionalidades: a versão original (branch `original`) e a refatorada (`main`) foram executadas lado a lado, com bancos PostgreSQL separados, e receberam a mesma sequência de requisições HTTP.
 
-Permanece para a etapa final:
+| Funcionalidade | Requisições | Original | Refatorada |
+|---|---|---|---|
+| Cadastro de cliente | `POST /cliente` | 201 | 201 |
+| Login válido e inválido | `POST /cliente/login` | 200 / 401 | 200 / 401 |
+| Consulta de cliente | `GET /cliente/{id}` | 200 | 200 |
+| Criação de serviço | `POST /servicos` | 201 (`PENDENTE`) | 201 (`PENDENTE`) |
+| Listagem por cliente | `GET /servicos/cliente/{id}` | 200 | 200 |
+| Atualização de status | `PATCH /servicos/{id}/status` | 200 (`AGENDADO`) | 200 (`AGENDADO`) |
+| Conclusão do serviço | `PATCH /servicos/{id}/concluido` | 200 (`CONCLUIDO`) | 200 (`CONCLUIDO`) |
+| Conversa | `POST /conversas/conversas`, `GET .../conversas/ultima` | 201 / 200 | 201 / 200 |
 
-- Comprovação da validação manual das funcionalidades com o aplicativo e Postman.
+As respostas são equivalentes, com uma diferença intencional: no cadastro, a versão original devolve o campo `senha`, e a refatorada não, em razão da correção bloqueante registrada na PR #11 (`ClienteCadastroOutputDTO`).
+
+Comportamento preservado nas duas versões: a resposta do login apresenta os valores de `login` e `role` invertidos (`"login":"USER","role":"demo"`). O defeito já existia na versão original e foi mantido, pois a refatoração não altera comportamento.
+
+Evidências: [validação da original](docs/evidencias/09-validacao-manual/validacao-original.txt) · [validação da refatorada](docs/evidencias/09-validacao-manual/validacao-refatorada.txt)
 
 Os resultados e as limitações relacionados ao processo de desenvolvimento estão detalhados em [Organização do Repositório](docs/05-repositorio.md).
 
