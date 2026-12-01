@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!-- Supressões justificadas. Cada item é uma decisão consciente, documentada em
+     docs/03-ferramentas.md. Qualquer violação fora desta lista é reportada. -->
+<suppressions>
+
+  <!-- Mensagem: campos id_mensagem e conteudo_texto (e getters/setters).
+       Renomear altera o nome da coluna no banco e/ou o JSON consumido pelo app,
+       fora do escopo (DIAGNOSTICO.md, seção 8.3). -->
+  <suppress files="[\\/]entities[\\/]Mensagem\.java$"
+            checks="MemberName|MethodName|ParameterName"/>
+
+  <!-- Repositórios: o "_" em findByCliente_IdCliente... é a sintaxe do Spring Data
+       para navegar em propriedade aninhada. O nome do método é a própria consulta. -->
+  <suppress files="[\\/]repositories[\\/]\w+Repository\.java$"
+            checks="MethodName"/>
+
+  <!-- ServicoDTO: construtor com 8 campos de transporte de dados. -->
+  <suppress files="[\\/]dtos[\\/]ServicoDTO\.java$"
+            checks="ParameterNumber"/>
+
+  <!-- ServicoService: 6 dependências no construtor. Smell remanescente do CS-01
+       (Large Class), reduzido no PR #10, mas não eliminado. -->
+  <suppress files="[\\/]services[\\/]ServicoService\.java$"
+            checks="ParameterNumber"/>
+
+</suppressions>
